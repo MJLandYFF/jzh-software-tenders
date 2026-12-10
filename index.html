@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1E35" />
+  <meta name="description" content="启东·江浙沪软件招标雷达 — 面向江苏南通启东软件初创团队的江浙沪政府采购与招投标每日追踪、资质差距实时诊断、变更预警与一键联系终端。" />
+  <meta name="format-detection" content="telephone=yes" />
+  <title>启东 · 江浙沪软件招标雷达 | 初创资质诊断与每日标讯终端</title>
+
+  <!-- Fonts: Noto Sans SC & JetBrains Mono with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C1E35'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2310B981' stroke-width='1.8' stroke-opacity='0.45'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%2310B981' stroke-width='1.8' stroke-opacity='0.8'/%3E%3Cpath d='M16 16L23.5 9.5' stroke='%2334D399' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%2334D399'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-workspace" class="skip-link">跳至主内容区</a>
+
+  <!-- Top Yangtze Deep Navy Masthead -->
+  <header class="masthead" role="banner">
+    <div class="masthead-grid-bg" aria-hidden="true"></div>
+    <div class="container masthead-inner">
+      <div class="masthead-top">
+        <!-- Brand Identity -->
+        <div class="brand-block">
+          <div class="radar-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="38" height="38" rx="9" fill="#122B49" stroke="#23456E" stroke-width="1.5" />
+              <circle cx="20" cy="20" r="13" stroke="#10B981" stroke-opacity="0.28" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="8" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.4" />
+              <line x1="20" y1="5" x2="20" y2="35" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" />
+              <line x1="5" y1="20" x2="35" y2="20" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" />
+              <path d="M20 20L29.5 11.5" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="20" cy="20" r="2.6" fill="#34D399" />
+              <circle cx="28.2" cy="12.6" r="2.2" fill="#FBBF24" />
+            </svg>
+            <span class="radar-pulse"></span>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-eyebrow">
+              <span class="coord-tag">31°48′N · 121°39′E 江苏启东基准点</span>
+              <span class="divider-dot">·</span>
+              <span>江浙沪政务软件商情终端</span>
+            </div>
+            <h1 class="brand-title">启东 · 江浙沪软件招标雷达</h1>
+          </div>
+        </div>
+
+        <!-- Desktop Primary View Switcher & Cloud Sync Controls -->
+        <div class="masthead-actions">
+          <nav class="desktop-nav" aria-label="主视图导航">
+            <button type="button" class="desktop-nav-btn is-active" data-nav-view="tenders">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/><path d="M10 10l4.8-4.8" stroke-linecap="round"/></svg>
+              <span>推荐标讯</span>
+              <span class="nav-count-pill" id="desk-count-tenders">0</span>
+            </button>
+            <button type="button" class="desktop-nav-btn" data-nav-view="changes">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v4m0 10v-2M4.9 4.9l2.1 2.1m6 6l2.1 2.1M3 10h3m8 0h3M4.9 15.1L7 13m6-6l2.1-2.1" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5"/></svg>
+              <span>变更警报</span>
+              <span class="nav-count-pill is-amber" id="desk-count-changes">0</span>
+            </button>
+            <button type="button" class="desktop-nav-btn" data-nav-view="saved">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.8l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5-3.6-3.5 5-.7L10 2.8z" stroke-linejoin="round"/></svg>
+              <span>我的跟进</span>
+              <span class="nav-count-pill" id="desk-count-saved">0</span>
+            </button>
+            <button type="button" class="desktop-nav-btn" data-nav-view="portals">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5L10 3l7 4.5v8.5a1 1 0 01-1 1H4a1 1 0 01-1-1V7.5z"/><path d="M7.5 17v-5.5h5V17"/></svg>
+              <span>入门与官网库</span>
+            </button>
+          </nav>
+
+          <div class="sync-capsule">
+            <div class="sync-meta">
+              <span class="sync-dot" id="sync-status-dot" title="数据巡检状态正常"></span>
+              <span class="sync-label">最近巡检</span>
+              <time class="sync-time mono" id="sync-updated-at">加载中...</time>
+            </div>
+            <button type="button" class="btn-sync" id="btn-manual-sync" title="立即从云端拉取最新标讯 JSON 数据">
+              <svg class="icon icon-refresh" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M16.5 10a6.5 6.5 0 11-1.9-4.6M16.5 3.8v3.8h-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>检查最新云端数据</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive KPI Telemetry Strip (Clickable Quick Filters) -->
+      <div class="kpi-strip" role="region" aria-label="江浙沪标讯关键指标概览">
+        <button type="button" class="kpi-card is-home" data-kpi-action="qidong_nantong">
+          <div class="kpi-header">
+            <span class="kpi-title">启东本地 / 南通全域</span>
+            <span class="kpi-tag tag-emerald">同城主场</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-num mono" id="kpi-qidong">0</span>
+            <span class="kpi-unit">启东</span>
+            <span class="kpi-slash">/</span>
+            <span class="kpi-subnum mono" id="kpi-nantong">0</span>
+            <span class="kpi-unit">南通大市</span>
+          </div>
+        </button>
+
+        <button type="button" class="kpi-card" data-kpi-action="low_barrier">
+          <div class="kpi-header">
+            <span class="kpi-title">当前资质可投 / 低门槛</span>
+            <span class="kpi-tag tag-emerald-soft">初创友好</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-num mono text-emerald-bright" id="kpi-low-barrier">0</span>
+            <span class="kpi-unit">条可参与（含补CA可投）</span>
+          </div>
+        </button>
+
+        <button type="button" class="kpi-card" data-kpi-action="all_tenders">
+          <div class="kpi-header">
+            <span class="kpi-title">江浙沪在招软件标</span>
+            <span class="kpi-tag">覆盖40+市县</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-num mono" id="kpi-total">0</span>
+            <span class="kpi-unit">条有效公告</span>
+          </div>
+        </button>
+
+        <button type="button" class="kpi-card" data-kpi-action="today_new">
+          <div class="kpi-header">
+            <span class="kpi-title">今日新发标讯</span>
+            <span class="kpi-tag tag-blue">每日巡检</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-num mono text-blue-bright" id="kpi-today-new">0</span>
+            <span class="kpi-unit">条今日上线</span>
+          </div>
+        </button>
+
+        <button type="button" class="kpi-card is-alert" data-kpi-action="changes">
+          <div class="kpi-header">
+            <span class="kpi-title">官网公告变更 / 延期</span>
+            <span class="kpi-tag tag-amber" id="kpi-unread-pill">待查阅</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-num mono text-amber-bright" id="kpi-changed">0</span>
+            <span class="kpi-unit">条更正对比</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Signature Feature 1: Live Qualification & Stage Calibrator Bar -->
+  <section class="calibrator-bar" aria-label="我的资质与偏好实时校准器">
+    <div class="container">
+      <div class="calibrator-card" id="calibrator-card">
+        <div class="calibrator-summary">
+          <div class="calibrator-summary-left">
+            <div class="calibrator-badge">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M10 2.5l6 2.3v4.7c0 4.2-2.6 7.3-6 8.5-3.4-1.2-6-4.3-6-8.5V4.8l6-2.3z" stroke-linejoin="round"/>
+                <path d="M7.5 10.2l1.8 1.8 3.5-3.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>我的资质与偏好实时校准器</span>
+            </div>
+            <div class="profile-pills" id="profile-summary-pills">
+              <span class="profile-pill pill-location">
+                <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14s4.5-4.2 4.5-7.8A4.5 4.5 0 003.5 6.2C3.5 9.8 8 14 8 14z"/><circle cx="8" cy="6.2" r="1.6"/></svg>
+                <span>江苏·南通·启东市</span>
+              </span>
+              <span class="profile-pill pill-stage" id="summary-cert-pill">已备：营业执照 (1/6)</span>
+              <span class="profile-pill pill-budget" id="summary-budget-pill">目标预算：初创黄金档 (≤50万)</span>
+            </div>
+          </div>
+          <div class="calibrator-summary-right">
+            <span class="recalc-feedback" id="recalc-feedback" aria-live="polite">实时计算匹配度排序</span>
+            <button type="button" class="btn-calibrator-toggle" id="btn-toggle-calibrator" aria-expanded="false" aria-controls="calibrator-drawer">
+              <span id="calibrator-toggle-label">校准资质与预算</span>
+              <svg class="icon icon-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5.5 7.5L10 12l4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Calibrator Controls -->
+        <div class="calibrator-drawer" id="calibrator-drawer" hidden>
+          <div class="calibrator-grid">
+            <!-- Left: Qualification Checkboxes -->
+            <div class="calibrator-col">
+              <div class="calibrator-col-head">
+                <div>
+                  <h2 class="calibrator-title">勾选您当前已具备的资质（勾选后全库实时重算分值与缺口）</h2>
+                  <p class="calibrator-desc">默认按“启东初创团队（无专项认证）”校准；获得新证书后随时勾选，高门槛项目将自动解锁。</p>
+                </div>
+                <div class="calibrator-presets">
+                  <button type="button" class="btn-preset" data-preset="qidong_startup">重置初创默认</button>
+                  <button type="button" class="btn-preset" data-preset="natural_person">个人无执照排摸</button>
+                  <button type="button" class="btn-preset" data-preset="ready_ca_soft">已有政采CA+软著</button>
+                </div>
+              </div>
+
+              <div class="cert-checkbox-grid" id="cert-checkbox-grid">
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="license" checked />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">基础营业执照 <em class="cert-tag">初创必备</em></span>
+                    <span class="cert-hint">软件/科技类公司或工作室（取消勾选可排查允许自然人项目）</span>
+                  </span>
+                </label>
+
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="ca_account" />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">政府采购 CA / 政采云入库 <em class="cert-tag is-easy">1~3天可办</em></span>
+                    <span class="cert-hint">苏采云 / 南通公共资源CA / 沪浙政采云免费供应商账号</span>
+                  </span>
+                </label>
+
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="soft_copyright" />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">软件著作权（1~3项） <em class="cert-tag is-bonus">常见加分项</em></span>
+                    <span class="cert-hint">多数磋商标中作为2~5分商务技术加分项，通常非强制门槛</span>
+                  </span>
+                </label>
+
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="iso" />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">ISO9001 / ISO27001 认证</span>
+                    <span class="cert-hint">质量管理或信息安全体系认证（中大型公开招标常见项）</span>
+                  </span>
+                </label>
+
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="high_tech" />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">高新技术企业 / 专精特新</span>
+                    <span class="cert-hint">科技型中小企业入库或国家高企认定</span>
+                  </span>
+                </label>
+
+                <label class="cert-check-card">
+                  <input type="checkbox" name="cert" value="cmmi" />
+                  <span class="cert-box"></span>
+                  <span class="cert-info">
+                    <span class="cert-name">CMMI3 及以上 / ITSS 运维</span>
+                    <span class="cert-hint">大型政务系统研发成熟度或信息技术服务标准资质</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Natural Person Warning Banner (shown dynamically when license is unchecked) -->
+              <div class="no-license-warning" id="no-license-warning" hidden>
+                <strong>提示：您当前未勾选「基础营业执照」。</strong>
+                95% 以上的政府采购项目要求具备独立法人或个体工商户营业执照。在启东市行政审批局（或江苏政务服务网线上全流程）注册一家软件科技公司/工作室仅需 <strong>1~2 个工作日、零注册资金实缴门槛</strong>，卡片上已为您标注哪些项目支持自然人直投、哪些办照后即可投。
+              </div>
+            </div>
+
+            <!-- Right: Target Budget Mode -->
+            <div class="calibrator-col calibrator-col-budget">
+              <h2 class="calibrator-title">目标承接预算档位</h2>
+              <p class="calibrator-desc">优先把符合团队人效与现金流规模的项目排到最前：</p>
+
+              <div class="budget-mode-list" role="radiogroup" aria-label="目标预算档位">
+                <button type="button" class="budget-mode-btn is-active" data-budget-mode="startup_50" role="radio" aria-checked="true">
+                  <div class="budget-mode-top">
+                    <span class="budget-mode-name">初创黄金档 (≤50万)</span>
+                    <span class="budget-rec-badge">默认推荐</span>
+                  </div>
+                  <span class="budget-mode-sub">磋商/询价为主，流程快、极少卡大型业绩与ISO</span>
+                </button>
+
+                <button type="button" class="budget-mode-btn" data-budget-mode="under_5" role="radio" aria-checked="false">
+                  <div class="budget-mode-top">
+                    <span class="budget-mode-name">零星微标 (≤5万)</span>
+                    <span class="budget-rec-badge is-subtle">快速破冰</span>
+                  </div>
+                  <span class="budget-mode-sub">政采云竞价/自行采购/微应用，周期短回款快，适合首单攒业绩</span>
+                </button>
+
+                <button type="button" class="budget-mode-btn" data-budget-mode="growth_200" role="radio" aria-checked="false">
+                  <div class="budget-mode-top">
+                    <span class="budget-mode-name">成长期项目 (50~200万)</span>
+                  </div>
+                  <span class="budget-mode-sub">定制业务平台与部门级系统，适合3~8人团队深耕</span>
+                </button>
+
+                <button type="button" class="budget-mode-btn" data-budget-mode="all" role="radio" aria-checked="false">
+                  <div class="budget-mode-top">
+                    <span class="budget-mode-name">全部预算范围</span>
+                  </div>
+                  <span class="budget-mode-sub">不限金额，通览江浙沪全量政务与企事业软件需求</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Multi-View Application Workspace -->
+  <main id="main-workspace" class="main-workspace container">
+
+    <!-- ==================== VIEW 1: 推荐标讯 (MAIN RADAR VIEW) ==================== -->
+    <section id="view-tenders" class="app-view is-active" aria-label="推荐软件标讯列表">
+
+      <!-- Inline Official Change Alert Banner (Collapsible Preview) -->
+      <div class="change-alert-strip" id="inline-change-strip" hidden>
+        <div class="change-strip-main">
+          <div class="change-strip-left">
+            <span class="change-pulse-badge">
+              <span class="amber-dot"></span>
+              <span>官网变更警报</span>
+              <strong class="mono" id="strip-unread-count">0</strong>
+            </span>
+            <p class="change-strip-headline" id="strip-headline">检测到官方招标公告发生更正或延期</p>
+          </div>
+          <div class="change-strip-actions">
+            <button type="button" class="btn-strip-expand" id="btn-toggle-inline-diffs" aria-expanded="false">
+              <span>展开变更前后对比</span>
+              <svg class="icon icon-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5.5 7.5L10 12l4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn-strip-link" data-jump-view="changes">进入变更舱 ▸</button>
+          </div>
+        </div>
+        <div class="inline-diffs-drawer" id="inline-diffs-drawer" hidden></div>
+      </div>
+
+      <!-- Signature Feature 3: Qidong-First Geo-Ring Horizontal Scroll Pills -->
+      <div class="filter-deck">
+        <div class="geo-ring-scroll" role="tablist" aria-label="启东优先地理圈层筛选">
+          <button type="button" class="geo-pill is-active" data-geo="recommended" role="tab" aria-selected="true">
+            <span>智能推荐排序 (最适合我)</span>
+            <span class="pill-count mono" id="geo-count-recommended">0</span>
+          </button>
+          <button type="button" class="geo-pill is-home-pill" data-geo="qidong" role="tab" aria-selected="false">
+            <svg class="svg-ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.6z"/></svg>
+            <span>启东本地</span>
+            <span class="pill-count mono" id="geo-count-qidong">0</span>
+          </button>
+          <button type="button" class="geo-pill" data-geo="nantong" role="tab" aria-selected="false">
+            <span>南通大市 (海门/崇川/通州/如东等)</span>
+            <span class="pill-count mono" id="geo-count-nantong">0</span>
+          </button>
+          <button type="button" class="geo-pill" data-geo="cross_river_1h" role="tab" aria-selected="false">
+            <span>1小时跨江圈 (上海/崇明/太仓/常熟)</span>
+            <span class="pill-count mono" id="geo-count-cross_river_1h">0</span>
+          </button>
+          <button type="button" class="geo-pill" data-geo="jiangsu" role="tab" aria-selected="false">
+            <span>江苏全境 (13地市及县市)</span>
+            <span class="pill-count mono" id="geo-count-jiangsu">0</span>
+          </button>
+          <button type="button" class="geo-pill" data-geo="shanghai" role="tab" aria-selected="false">
+            <span>上海全境 (市级及16区)</span>
+            <span class="pill-count mono" id="geo-count-shanghai">0</span>
+          </button>
+          <button type="button" class="geo-pill" data-geo="zhejiang" role="tab" aria-selected="false">
+            <span>浙江全境 (11地市及县市)</span>
+            <span class="pill-count mono" id="geo-count-zhejiang">0</span>
+          </button>
+          <button type="button" class="geo-pill is-change-pill" data-geo="today_changed" role="tab" aria-selected="false">
+            <span>今日新增 / 发生变更</span>
+            <span class="pill-count mono" id="geo-count-today_changed">0</span>
+          </button>
+        </div>
+
+        <!-- Secondary Search & Precision Dropdown Filters -->
+        <div class="secondary-filters">
+          <div class="search-box">
+            <svg class="icon search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="9" cy="9" r="5.8"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="filter-keyword"
+              class="search-input"
+              placeholder="搜标题、城市(如启东/海门/太仓/崇明)、采购单位、小程序/运维..."
+              autocomplete="off"
+              aria-label="搜索招标项目关键词"
+            />
+            <button type="button" class="btn-clear-search" id="btn-clear-search" hidden aria-label="清空搜索词">×</button>
+          </div>
+
+          <div class="select-group">
+            <label class="sr-only" for="filter-city">具体城市或区县</label>
+            <select id="filter-city" class="filter-select">
+              <option value="all">全部城市 / 区县</option>
+            </select>
+
+            <label class="sr-only" for="filter-category">软件项目类型</label>
+            <select id="filter-category" class="filter-select">
+              <option value="all">全部软件类型</option>
+              <option value="软件定制开发">软件定制开发</option>
+              <option value="小程序·APP·H5">小程序·APP·H5</option>
+              <option value="网站与政务轻应用">网站与政务轻应用</option>
+              <option value="信息化运维服务">信息化运维服务</option>
+              <option value="数据与AI应用">数据与AI应用</option>
+            </select>
+
+            <label class="sr-only" for="filter-barrier">资质门槛过滤</label>
+            <select id="filter-barrier" class="filter-select">
+              <option value="all">全部门槛 (智能降序)</option>
+              <option value="low_only">仅看低门槛·初创可投 (无ISO/CMMI)</option>
+              <option value="direct_ready">仅看当前已勾资质100%齐备</option>
+              <option value="sme_only">仅看专门面向中小微</option>
+            </select>
+
+            <label class="sr-only" for="filter-sort">排序方式</label>
+            <select id="filter-sort" class="filter-select">
+              <option value="score_desc">排序：智能匹配度从高到低</option>
+              <option value="distance_asc">排序：距离启东由近到远</option>
+              <option value="publish_desc">排序：最新发布优先</option>
+              <option value="deadline_asc">排序：截止时间最近优先</option>
+              <option value="budget_asc">排序：预算金额从低到高</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div class="results-toolbar">
+          <div class="results-summary" id="results-summary" aria-live="polite">
+            正在为您校准江浙沪软件标讯...
+          </div>
+          <div class="results-toolbar-right">
+            <label class="hide-ignored-toggle">
+              <input type="checkbox" id="toggle-only-biddable" checked />
+              <span>仅看在招可投软件标</span>
+            </label>
+            <label class="hide-ignored-toggle">
+              <input type="checkbox" id="toggle-hide-ignored" checked />
+              <span>隐藏已忽略项</span>
+            </label>
+            <button type="button" class="btn-reset-filters" id="btn-reset-filters" hidden>重置筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split Workspace: Left Tender List + Right Sticky Desktop Detail Inspector -->
+      <div class="radar-split-layout">
+        <!-- Tender Cards Column -->
+        <div class="tender-list-col">
+          <!-- Loading Skeleton State -->
+          <div id="tender-loading-state" class="state-card" hidden>
+            <div class="skeleton-line w-40"></div>
+            <div class="skeleton-line w-85"></div>
+            <div class="skeleton-line w-65"></div>
+          </div>
+
+          <!-- Active Tender List Container -->
+          <div id="tender-list" class="tender-list" role="list"></div>
+
+          <!-- Empty Filter Result State -->
+          <div id="tender-empty-state" class="empty-state-card" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="22" cy="22" r="14" stroke-opacity="0.45"/>
+                <path d="M32 32l10 10" stroke-linecap="round"/>
+                <path d="M17 22h10" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>当前筛选条件下暂无匹配标讯</h3>
+            <p id="empty-state-hint">您可以放宽城市范围、切换为“全部门槛”或重置搜索关键词查看江浙沪更多软件项目。</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" id="btn-empty-reset">恢复全部推荐标讯</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Sticky Inspector Panel (>= 1080px) -->
+        <aside class="desktop-inspector" id="desktop-inspector" aria-label="选中标讯深度资质诊断与联系人">
+          <div id="desktop-inspector-content" class="inspector-surface">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 变更提醒 (OFFICIAL CHANGE DIFF PANEL) ==================== -->
+    <section id="view-changes" class="app-view" hidden aria-label="官网公告变更警报舱">
+      <div class="section-hero-card is-amber-accent">
+        <div class="section-hero-top">
+          <div>
+            <div class="section-eyebrow">DAILY SYNC &amp; CORRIGENDUM MONITOR</div>
+            <h2 class="section-heading">今日更新 &amp; 官网公告变更警报舱</h2>
+            <p class="section-sub">自动追踪江浙沪政府采购网与各地市公共资源交易中心的<strong>更正公告、开标延期、资格门槛放宽、预算调整及流标重招</strong>，结构化对比变更前后差异。</p>
+          </div>
+          <div class="change-hero-actions">
+            <button type="button" class="btn-secondary" id="btn-mark-all-read">全部标为已读</button>
+            <button type="button" class="btn-primary" id="btn-sync-from-changes">
+              <svg class="icon icon-refresh" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M16.5 10a6.5 6.5 0 11-1.9-4.6M16.5 3.8v3.8h-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>立即同步云端变更</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="change-filter-bar">
+          <div class="pill-group" id="change-filter-pills">
+            <button type="button" class="sub-pill is-active" data-chg-filter="all">全部变更记录</button>
+            <button type="button" class="sub-pill" data-chg-filter="unread">仅看未读</button>
+            <button type="button" class="sub-pill" data-chg-filter="home">启东及南通变更</button>
+            <button type="button" class="sub-pill" data-chg-filter="followed">我跟进的项目变更</button>
+          </div>
+          <div class="sync-mode-note" id="change-sync-mode">巡检机制：GitHub Actions 每日自动巡检 + 变更比对</div>
+        </div>
+      </div>
+
+      <div id="changelog-list" class="changelog-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: 我的跟进 (BOOKMARKS & LEAD TRACKING) ==================== -->
+    <section id="view-saved" class="app-view" hidden aria-label="我的投标跟进清单">
+      <div class="section-hero-card">
+        <div class="section-hero-top">
+          <div>
+            <div class="section-eyebrow">LOCAL LEAD PIPELINE · 本地安全存储</div>
+            <h2 class="section-heading">我的投标跟进与电话联络台账</h2>
+            <p class="section-sub">收藏的标讯、跟进阶段（收藏 / 拟投标 / 已联系采购人 / 忽略）与电话沟通备忘均保存在您的手机/电脑本地浏览器中，刷新不丢失。</p>
+          </div>
+          <div class="saved-stats" id="saved-stats-bar"></div>
+        </div>
+
+        <div class="pill-group" id="saved-stage-pills">
+          <button type="button" class="sub-pill is-active" data-saved-filter="active">全部跟进中</button>
+          <button type="button" class="sub-pill" data-saved-filter="bidding">
+            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5l4 4L5 15H1v-4l8.5-8.5z" stroke-linejoin="round"/></svg>
+            <span>拟投标</span>
+          </button>
+          <button type="button" class="sub-pill" data-saved-filter="contacted">
+            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.2 2.5h2.4l1.1 2.7-1.5 1.2a8.5 8.5 0 004.4 4.4l1.2-1.5 2.7 1.1v2.4a1.4 1.4 0 01-1.5 1.4A11.8 11.8 0 011.8 4a1.4 1.4 0 011.4-1.5z" stroke-linejoin="round"/></svg>
+            <span>已联系采购人</span>
+          </button>
+          <button type="button" class="sub-pill" data-saved-filter="starred">
+            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.8l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.4l-3.8 2 .7-4.2-3-3 4.2-.6L8 1.8z" stroke-linejoin="round"/></svg>
+            <span>已收藏待评估</span>
+          </button>
+          <button type="button" class="sub-pill" data-saved-filter="ignored">
+            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.8"/><path d="M4 12L12 4"/></svg>
+            <span>已忽略归档</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="saved-list" class="tender-list"></div>
+
+      <div id="saved-empty-state" class="empty-state-card" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M24 7l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L24 34.1 13.4 39.7l2-11.8-8.6-8.4 11.9-1.7L24 7z" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>暂未添加跟进项目</h3>
+        <p>在标讯卡片上选择 <strong>「收藏 / 标记跟进状态」</strong> 或标记为 <strong>「拟投标 / 已致电」</strong>，即可在此集中管理电话记录与投标截止倒计时。</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-primary" data-jump-view="tenders">前往挑选推荐标讯</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 入门与官网库 (STARTUP GUIDE & PORTALS DIRECTORY) ==================== -->
+    <section id="view-portals" class="app-view" hidden aria-label="启东初创团队投标入门与江浙沪各地官网导航">
+      <!-- Startup Guide Section -->
+      <div class="section-hero-card is-emerald-accent">
+        <div class="section-eyebrow">QIDONG STARTUP BIDDING PLAYBOOK</div>
+        <h2 class="section-heading">启东软件初创团队 · 零基础政采投标 4 步实战清单</h2>
+        <p class="section-sub">针对暂无 ISO / CMMI / 高企证书的个人或初创软件团队，最快 3~5 个工作日即可完成江浙沪主流政府采购电子平台入库并参与低门槛项目。</p>
+
+        <div class="playbook-grid">
+          <article class="playbook-card">
+            <div class="playbook-step mono">STEP 01 · 1~2个工作日</div>
+            <h3>营业执照经营范围标准配置</h3>
+            <p>绝大多数政府采购（磋商/询价/政采云竞价）不支持纯自然人，但<strong>新注册首年小微企业或软件工作室完全可投</strong>。可在启东市行政审批局或“江苏政务服务网”全线上办理。</p>
+            <div class="playbook-tip">
+              <strong>推荐经营范围词条：</strong>软件开发；信息系统集成服务；信息技术咨询服务；信息系统运行维护服务；数据处理和存储支持服务；人工智能应用软件开发。
+            </div>
+          </article>
+
+          <article class="playbook-card">
+            <div class="playbook-step mono">STEP 02 · 主场必办</div>
+            <h3>江苏政采网「苏采云」入库 &amp; 南通CA申领</h3>
+            <p>启东与南通各区县政府采购项目统一使用<strong>江苏政府采购网（苏采云系统）</strong>及<strong>南通市公共资源交易平台（含启东分中心）</strong>全流程电子投标，无需跑现场交纸质标书。</p>
+            <div class="playbook-tip">
+              <strong>减负红利：</strong>江苏省全面推行《政府采购供应商信用承诺制》，初创公司无往年财报或社保记录时，<strong>签署标准信用承诺函 + 中小企业声明函</strong>即可合规替代！
+            </div>
+          </article>
+
+          <article class="playbook-card">
+            <div class="playbook-step mono">STEP 03 · 跨江接单</div>
+            <h3>上海政采云 &amp; 浙江政采云免费入库</h3>
+            <p>启东距上海崇明/浦东/宝山及苏州太仓/常熟仅 1 小时车程。注册<strong>上海政府采购云平台</strong>与<strong>浙江政采云</strong>供应商账号完全免费，且支持长三角共享 CA 远程在线开标。</p>
+            <div class="playbook-tip">
+              <strong>破冰捷径：</strong>重点关注两地 5~30 万的“竞争性磋商”、“询价”与高校/医院/街道办轻量化小程序、网站改版及运维服务。
+            </div>
+          </article>
+
+          <article class="playbook-card">
+            <div class="playbook-step mono">STEP 04 · 赢标策略</div>
+            <h3>首单无业绩如何拿高分？</h3>
+            <p>认真区分招标文件中的<strong>“资格审查项（一票否决）”</strong>与<strong>“综合评分项（仅占几分）”</strong>！本雷达已在每张卡片上为您拆解两者，切勿被非强制的软著/ISO加分项劝退。</p>
+            <div class="playbook-tip">
+              <strong>启东同城杀手锏：</strong>在启东/南通本地磋商标中，制作高保真原型截图演示 + 承诺“汇龙镇/南通同城 1~2 小时驻场响应”，技术与服务分往往远超外地大公司模板标书。
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Crawler Sources Telemetry -->
+      <div class="sources-health-panel">
+        <div class="sources-head">
+          <h3>自动巡检数据源状态监控</h3>
+          <span class="sources-sub" id="sources-summary-text">实时汇总官方站点采集通道</span>
+        </div>
+        <div id="crawler-sources-grid" class="crawler-sources-grid"></div>
+      </div>
+
+      <!-- Official Municipal Portals Directory -->
+      <div class="portals-directory">
+        <div class="portals-dir-head">
+          <div>
+            <h3>江浙沪省市县官方招投标与政府采购直达导航</h3>
+            <p>点击即可直达对应官网核验原文、下载招标文件（含采购需求说明书与评分标准细则）或办理免费供应商注册。</p>
+          </div>
+          <div class="portal-search-wrap">
+            <input type="search" id="portal-search-input" class="search-input" placeholder="筛选地区官网（如：启东、南通、太仓、崇明、苏州、杭州...）" aria-label="搜索各地市官网" />
+          </div>
+        </div>
+        <div id="portals-groups-container" class="portals-groups-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile / Tablet Detail Bottom-Sheet & Modal Drawer (< 1080px, or full focus modal) -->
+  <div class="detail-modal-backdrop" id="detail-modal-backdrop" hidden>
+    <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-sheet-title">
+      <div class="detail-sheet-grabber" aria-hidden="true"><span></span></div>
+      <div class="detail-sheet-topbar">
+        <span class="detail-topbar-label">标讯资质深度诊断 &amp; 一键联络</span>
+        <button type="button" class="btn-close-sheet" id="btn-close-sheet" aria-label="关闭详情面板">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/></svg>
+          <span>关闭</span>
+        </button>
+      </div>
+      <div class="detail-sheet-body" id="detail-sheet-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>启东 · 江浙沪软件招标雷达</strong>
+        <span>专为江苏南通启东软件初创团队打造 · 数据均源自各级政府采购网与公共资源交易中心公开公告，投标请以官网最新原文及招标文件为准。</span>
+      </div>
+      <div class="footer-meta mono" id="footer-sync-info">GitHub Pages Static BI Terminal</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation Bar (< 1024px) -->
+  <nav class="mobile-bottom-nav" aria-label="移动端底部主导航">
+    <button type="button" class="mob-nav-item is-active" data-nav-view="tenders">
+      <svg class="icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9">
+        <circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="3"/><path d="M11 11l5.2-5.2" stroke-linecap="round"/>
+      </svg>
+      <span>推荐标讯</span>
+      <em class="mob-badge" id="mob-badge-tenders" hidden>0</em>
+    </button>
+
+    <button type="button" class="mob-nav-item" data-nav-view="changes">
+      <svg class="icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M11 3.5a5.5 5.5 0 00-5.5 5.5v3.3L3.8 14.5a.8.8 0 00.6 1.3h13.2a.8.8 0 00.6-1.3l-1.7-2.2V9A5.5 5.5 0 0011 3.5z" stroke-linejoin="round"/>
+        <path d="M9 18.2a2.3 2.3 0 004 0" stroke-linecap="round"/>
+      </svg>
+      <span>变更提醒</span>
+      <em class="mob-badge is-amber" id="mob-badge-changes" hidden>0</em>
+    </button>
+
+    <button type="button" class="mob-nav-item" data-nav-view="saved">
+      <svg class="icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M11 3.2l2.4 4.8 5.3.8-3.8 3.7.9 5.3L11 15.3l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8L11 3.2z" stroke-linejoin="round"/>
+      </svg>
+      <span>我的跟进</span>
+      <em class="mob-badge is-emerald" id="mob-badge-saved" hidden>0</em>
+    </button>
+
+    <button type="button" class="mob-nav-item" data-nav-view="portals">
+      <svg class="icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M11 3l7 2.6v5.2c0 4.6-2.9 8-7 9.4-4.1-1.4-7-4.8-7-9.4V5.6L11 3z" stroke-linejoin="round"/>
+        <path d="M8.3 11.2l2 2 3.8-4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>资质与官网</span>
+    </button>
+  </nav>
+
+  <!-- Dual-Mode Data Pipeline: Local Bundle First (supports file://) + Live Cloud Fetch in app.js -->
+  <script src="./data/tenders_bundle.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

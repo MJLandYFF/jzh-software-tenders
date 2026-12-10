@@ -1,0 +1,51 @@
+name: Daily JZH Tender Sync & Change Monitor
+
+on:
+  schedule:
+    # 每天北京时间 08:00 (UTC 00:00) 自动巡检江浙沪各地市官网并检测变更
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "tender-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync-tenders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run JZH Official Tender Crawler & Change Detector
+        run: python scripts/fetch_tenders.py
+
+      - name: Commit and push updated tender data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tenders.json data/tenders_bundle.js
+          if git diff --staged --quiet; then
+            echo "No tender changes detected today."
+          else
+            TIMESTAMP=$(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')
+            git commit -m "chore(data): auto-sync JZH software tenders (${TIMESTAMP} CST)"
+            git push
+          fi
