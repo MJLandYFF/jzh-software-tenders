@@ -155,6 +155,7 @@
      ========================================================================== */
 
   const state = {
+    currentUser: null,
     rawData: null,
     meta: {},
     tenders: [],
@@ -281,8 +282,62 @@
     }
   }
 
+  function scopedStorageKey(baseKey) {
+    if (window.JZHAuth && state.currentUser) {
+      return window.JZHAuth.scopedKey(baseKey, state.currentUser);
+    }
+    return baseKey;
+  }
+
+  function migrateLegacyKeysForYff() {
+    if (state.currentUser !== 'yff') return;
+    [STORAGE_KEYS.PROFILE, STORAGE_KEYS.LEADS, STORAGE_KEYS.READ_CHANGES, STORAGE_KEYS.CALIBRATOR_OPEN].forEach(function (baseKey) {
+      const scoped = scopedStorageKey(baseKey);
+      try {
+        if (localStorage.getItem(scoped) === null) {
+          const legacyVal = localStorage.getItem(baseKey);
+          if (legacyVal !== null) {
+            localStorage.setItem(scoped, legacyVal);
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
+  function syncCalibratorDrawerState() {
+    const btnToggleCal = document.getElementById('btn-toggle-calibrator');
+    const calDrawer = document.getElementById('calibrator-drawer');
+    const calLabel = document.getElementById('calibrator-toggle-label');
+    if (!btnToggleCal || !calDrawer) return;
+    let isOpen = false;
+    try {
+      isOpen = localStorage.getItem(scopedStorageKey(STORAGE_KEYS.CALIBRATOR_OPEN)) === '1';
+    } catch (_) {}
+    calDrawer.hidden = !isOpen;
+    btnToggleCal.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (calLabel) calLabel.textContent = isOpen ? '收起校准面板' : '校准资质与预算';
+  }
+
   function loadPersistedState() {
-    const savedProfile = safeJsonParse(localStorage.getItem(STORAGE_KEYS.PROFILE), null);
+    state.profile = {
+      certs: {
+        license: true,
+        ca_account: false,
+        soft_copyright: false,
+        iso: false,
+        high_tech: false,
+        cmmi: false
+      },
+      budgetMode: 'startup_50'
+    };
+    state.leads = {};
+    state.readChanges = new Set();
+    state.expandedCardQuals = new Set();
+    state.selectedTenderId = null;
+
+    migrateLegacyKeysForYff();
+
+    const savedProfile = safeJsonParse(localStorage.getItem(scopedStorageKey(STORAGE_KEYS.PROFILE)), null);
     if (savedProfile && savedProfile.certs) {
       state.profile.certs = Object.assign({}, state.profile.certs, savedProfile.certs);
       if (BUDGET_MODE_LABELS[savedProfile.budgetMode]) {
@@ -290,32 +345,34 @@
       }
     }
 
-    const savedLeads = safeJsonParse(localStorage.getItem(STORAGE_KEYS.LEADS), {});
+    const savedLeads = safeJsonParse(localStorage.getItem(scopedStorageKey(STORAGE_KEYS.LEADS)), {});
     if (savedLeads && typeof savedLeads === 'object') {
       state.leads = savedLeads;
     }
 
-    const savedReads = safeJsonParse(localStorage.getItem(STORAGE_KEYS.READ_CHANGES), []);
+    const savedReads = safeJsonParse(localStorage.getItem(scopedStorageKey(STORAGE_KEYS.READ_CHANGES)), []);
     if (Array.isArray(savedReads)) {
       state.readChanges = new Set(savedReads);
     }
+
+    syncCalibratorDrawerState();
   }
 
   function saveProfile() {
     try {
-      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+      localStorage.setItem(scopedStorageKey(STORAGE_KEYS.PROFILE), JSON.stringify(state.profile));
     } catch (_) {}
   }
 
   function saveLeads() {
     try {
-      localStorage.setItem(STORAGE_KEYS.LEADS, JSON.stringify(state.leads));
+      localStorage.setItem(scopedStorageKey(STORAGE_KEYS.LEADS), JSON.stringify(state.leads));
     } catch (_) {}
   }
 
   function saveReadChanges() {
     try {
-      localStorage.setItem(STORAGE_KEYS.READ_CHANGES, JSON.stringify(Array.from(state.readChanges)));
+      localStorage.setItem(scopedStorageKey(STORAGE_KEYS.READ_CHANGES), JSON.stringify(Array.from(state.readChanges)));
     } catch (_) {}
   }
 
@@ -2037,17 +2094,240 @@
     renderTenderListAndInspector();
   }
 
+  let eventsBound = false;
+
+  const EYE_OPEN_SVG = '<svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4z" stroke-linejoin="round"/><circle cx="8" cy="8" r="2"/></svg>';
+  const EYE_OFF_SVG = '<svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.2 2.2l11.6 11.6M6.5 6.6A2 2 0 009.4 9.5M4.2 4.9C2.6 6 1.5 8 1.5 8s2.4 4 6.5 4c1.3 0 2.4-.3 3.4-.9M7.2 4.1C7.5 4 7.7 4 8 4c4.1 0 6.5 4 6.5 4s-.8 1.4-2.2 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function togglePasswordInputVisibility(btn) {
+    if (!btn) return;
+    const targetId = btn.getAttribute('data-toggle-pwd');
+    const inp = targetId ? document.getElementById(targetId) : null;
+    if (!inp) return;
+    const nextVisible = inp.type === 'password';
+    inp.type = nextVisible ? 'text' : 'password';
+    btn.classList.toggle('is-visible', nextVisible);
+    btn.setAttribute('aria-pressed', nextVisible ? 'true' : 'false');
+    btn.innerHTML = nextVisible ? EYE_OFF_SVG : EYE_OPEN_SVG;
+  }
+
+  function resetPasswordFieldToggles(container) {
+    if (!container) return;
+    container.querySelectorAll('[data-toggle-pwd]').forEach(function (btn) {
+      const targetId = btn.getAttribute('data-toggle-pwd');
+      const inp = targetId ? document.getElementById(targetId) : null;
+      if (inp) inp.type = 'password';
+      btn.classList.remove('is-visible');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = EYE_OPEN_SVG;
+    });
+  }
+
+  function showInlineError(el, msg) {
+    if (!el) return;
+    if (!msg) {
+      el.textContent = '';
+      el.hidden = true;
+    } else {
+      el.textContent = msg;
+      el.hidden = false;
+    }
+  }
+
+  function openPwdModal() {
+    const backdrop = document.getElementById('pwd-modal-backdrop');
+    const form = document.getElementById('pwd-form');
+    const errEl = document.getElementById('pwd-error');
+    const userEl = document.getElementById('pwd-modal-username');
+    if (!backdrop) return;
+    if (form) form.reset();
+    resetPasswordFieldToggles(backdrop);
+    showInlineError(errEl, '');
+    if (userEl) userEl.textContent = state.currentUser || '--';
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const curInp = document.getElementById('pwd-current');
+    if (curInp) {
+      setTimeout(function () { curInp.focus(); }, 20);
+    }
+  }
+
+  function closePwdModal() {
+    const backdrop = document.getElementById('pwd-modal-backdrop');
+    const form = document.getElementById('pwd-form');
+    const errEl = document.getElementById('pwd-error');
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    if (form) form.reset();
+    resetPasswordFieldToggles(backdrop);
+    showInlineError(errEl, '');
+    const detailBackdrop = document.getElementById('detail-modal-backdrop');
+    if (!detailBackdrop || detailBackdrop.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function enterAuthenticatedApp(session, showDefaultPwdHint) {
+    if (!session || !session.username) return;
+    state.currentUser = session.username;
+
+    const userNameEl = document.getElementById('current-user-name');
+    const modalUserEl = document.getElementById('pwd-modal-username');
+    if (userNameEl) userNameEl.textContent = session.username;
+    if (modalUserEl) modalUserEl.textContent = session.username;
+
+    loadPersistedState();
+
+    const authGate = document.getElementById('auth-gate');
+    const appShell = document.getElementById('app-shell');
+    if (authGate) authGate.hidden = true;
+    if (appShell) appShell.hidden = false;
+    document.body.classList.remove('auth-locked');
+
+    switchView('tenders');
+    resetAllFilters();
+
+    if (window.__TENDER_DATA__ && Array.isArray(window.__TENDER_DATA__.tenders)) {
+      applyDataset(window.__TENDER_DATA__);
+    } else {
+      const loadingEl = document.getElementById('tender-loading-state');
+      if (loadingEl) loadingEl.hidden = false;
+    }
+
+    syncLatestJson(false);
+
+    const loadingEl = document.getElementById('tender-loading-state');
+    if (loadingEl) loadingEl.hidden = true;
+
+    if (showDefaultPwdHint && window.JZHAuth && window.JZHAuth.isUsingDefaultPassword(session.username)) {
+      setTimeout(function () {
+        showToast('当前账号正在使用初始密码，建议点击顶部「修改密码」及时更新', 'amber');
+      }, 650);
+    }
+  }
+
+  function lockToAuthGate(toastMessage) {
+    if (window.JZHAuth) {
+      window.JZHAuth.logout();
+    }
+    closeDetailSheet();
+    closePwdModal();
+
+    state.currentUser = null;
+    state.leads = {};
+    state.readChanges = new Set();
+    state.expandedCardQuals = new Set();
+    state.selectedTenderId = null;
+    state.tenders = [];
+    state.changelog = [];
+
+    const tenderListEl = document.getElementById('tender-list');
+    if (tenderListEl) tenderListEl.innerHTML = '';
+
+    const appShell = document.getElementById('app-shell');
+    const authGate = document.getElementById('auth-gate');
+    if (appShell) appShell.hidden = true;
+    if (authGate) authGate.hidden = false;
+    document.body.classList.add('auth-locked');
+    document.body.style.overflow = '';
+
+    const pwdInp = document.getElementById('login-password');
+    const errEl = document.getElementById('login-error');
+    if (pwdInp) pwdInp.value = '';
+    resetPasswordFieldToggles(authGate);
+    showInlineError(errEl, '');
+
+    const userInp = document.getElementById('login-username');
+    if (userInp) {
+      setTimeout(function () { userInp.focus(); }, 30);
+    }
+
+    if (toastMessage) {
+      showToast(toastMessage);
+    }
+  }
+
   function bindEvents() {
+    if (eventsBound) return;
+    eventsBound = true;
+
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!window.JZHAuth) return;
+        const userInp = document.getElementById('login-username');
+        const pwdInp = document.getElementById('login-password');
+        const remInp = document.getElementById('login-remember');
+        const errEl = document.getElementById('login-error');
+
+        const res = window.JZHAuth.login(
+          userInp ? userInp.value : '',
+          pwdInp ? pwdInp.value : '',
+          remInp ? remInp.checked : true
+        );
+        if (!res.ok) {
+          showInlineError(errEl, res.error || '登录失败，请重试');
+          if (pwdInp) {
+            pwdInp.value = '';
+            pwdInp.focus();
+          }
+          return;
+        }
+        showInlineError(errEl, '');
+        if (pwdInp) pwdInp.value = '';
+        enterAuthenticatedApp(res, true);
+        showToast('登录成功，欢迎回来：' + res.username);
+      });
+    }
+
+    const btnOpenPwd = document.getElementById('btn-open-pwd-modal');
+    const btnClosePwd = document.getElementById('btn-close-pwd-modal');
+    const btnCancelPwd = document.getElementById('btn-cancel-pwd-modal');
+    const pwdBackdrop = document.getElementById('pwd-modal-backdrop');
+    const pwdForm = document.getElementById('pwd-form');
+    const btnLogout = document.getElementById('btn-logout');
+
+    if (btnOpenPwd) btnOpenPwd.addEventListener('click', openPwdModal);
+    if (btnClosePwd) btnClosePwd.addEventListener('click', closePwdModal);
+    if (btnCancelPwd) btnCancelPwd.addEventListener('click', closePwdModal);
+    if (pwdBackdrop) {
+      pwdBackdrop.addEventListener('click', function (e) {
+        if (e.target === pwdBackdrop) closePwdModal();
+      });
+    }
+    if (pwdForm) {
+      pwdForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!window.JZHAuth || !state.currentUser) return;
+        const curInp = document.getElementById('pwd-current');
+        const newInp = document.getElementById('pwd-new');
+        const confirmInp = document.getElementById('pwd-confirm');
+        const errEl = document.getElementById('pwd-error');
+
+        const res = window.JZHAuth.changePassword(
+          state.currentUser,
+          curInp ? curInp.value : '',
+          newInp ? newInp.value : '',
+          confirmInp ? confirmInp.value : ''
+        );
+        if (!res.ok) {
+          showInlineError(errEl, res.error || '修改密码失败');
+          return;
+        }
+        closePwdModal();
+        showToast('密码修改成功！下次登录请使用新密码（当前设备生效）');
+      });
+    }
+    if (btnLogout) {
+      btnLogout.addEventListener('click', function () {
+        lockToAuthGate('已安全退出登录');
+      });
+    }
+
     const btnToggleCal = document.getElementById('btn-toggle-calibrator');
     const calDrawer = document.getElementById('calibrator-drawer');
     const calLabel = document.getElementById('calibrator-toggle-label');
-
-    const savedCalOpen = localStorage.getItem(STORAGE_KEYS.CALIBRATOR_OPEN);
-    if (savedCalOpen === '1' && btnToggleCal && calDrawer) {
-      calDrawer.hidden = false;
-      btnToggleCal.setAttribute('aria-expanded', 'true');
-      if (calLabel) calLabel.textContent = '收起校准面板';
-    }
 
     if (btnToggleCal && calDrawer) {
       btnToggleCal.addEventListener('click', function () {
@@ -2055,7 +2335,7 @@
         calDrawer.hidden = !nextOpen;
         btnToggleCal.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
         if (calLabel) calLabel.textContent = nextOpen ? '收起校准面板' : '校准资质与预算';
-        try { localStorage.setItem(STORAGE_KEYS.CALIBRATOR_OPEN, nextOpen ? '1' : '0'); } catch (_) {}
+        try { localStorage.setItem(scopedStorageKey(STORAGE_KEYS.CALIBRATOR_OPEN), nextOpen ? '1' : '0'); } catch (_) {}
       });
     }
 
@@ -2210,10 +2490,23 @@
       });
     }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeDetailSheet();
+      if (e.key === 'Escape') {
+        const pwdBackdropEl = document.getElementById('pwd-modal-backdrop');
+        if (pwdBackdropEl && !pwdBackdropEl.hidden) {
+          closePwdModal();
+        } else {
+          closeDetailSheet();
+        }
+      }
     });
 
     document.addEventListener('click', function (e) {
+      const togglePwdBtn = e.target.closest('[data-toggle-pwd]');
+      if (togglePwdBtn) {
+        togglePasswordInputVisibility(togglePwdBtn);
+        return;
+      }
+
       const showHistBtn = e.target.closest('[data-show-historical]');
       if (showHistBtn) {
         state.filters.onlyBiddable = false;
@@ -2385,20 +2678,20 @@
      ========================================================================== */
 
   function init() {
-    loadPersistedState();
     bindEvents();
 
-    if (window.__TENDER_DATA__ && Array.isArray(window.__TENDER_DATA__.tenders)) {
-      applyDataset(window.__TENDER_DATA__);
+    const session = window.JZHAuth ? window.JZHAuth.getSession() : null;
+    if (session) {
+      enterAuthenticatedApp(session, false);
     } else {
-      const loadingEl = document.getElementById('tender-loading-state');
-      if (loadingEl) loadingEl.hidden = false;
+      const authGate = document.getElementById('auth-gate');
+      const appShell = document.getElementById('app-shell');
+      if (authGate) authGate.hidden = false;
+      if (appShell) appShell.hidden = true;
+      document.body.classList.add('auth-locked');
+      const userInp = document.getElementById('login-username');
+      if (userInp) userInp.focus();
     }
-
-    syncLatestJson(false);
-
-    const loadingEl = document.getElementById('tender-loading-state');
-    if (loadingEl) loadingEl.hidden = true;
   }
 
   if (document.readyState === 'loading') {
