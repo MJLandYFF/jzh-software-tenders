@@ -8,7 +8,7 @@
 
   const SALT_PREFIX = 'jzh_radar_v1:';
   const API_BASE = 'https://tender-api.qdevan.work';
-  const API_TIMEOUT_MS = 7000;
+  const API_TIMEOUT_MS = 15000;
 
   const DEFAULT_USERS = {
     yff: {
