@@ -21,18 +21,29 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import html as html_lib
+import io
 import json
 import os
 import re
 import sys
 import time
 import urllib.parse
+import xml.etree.ElementTree as ET
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 import urllib3
+
+try:
+    import pymupdf as _pymupdf  # PyMuPDF (fitz replacement)
+except Exception:
+    try:
+        import fitz as _pymupdf
+    except Exception:
+        _pymupdf = None
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -970,6 +981,527 @@ def fetch_epoint_ggzy_site(
 
 
 # ==============================================================================
+# 附件提取、PDF/DOCX 正文解析 & 投标实战情报（废标红线 / 评分要点 / 致电话术）
+# ==============================================================================
+def extract_attachments(raw_html: str, page_url: str) -> List[Dict[str, str]]:
+    if not raw_html:
+        return []
+    seen = set()
+    items: List[Dict[str, str]] = []
+    for m in re.finditer(
+        r'<a[^>]+href=["\']([^"\']*(?:download\.do|\.pdf|\.docx?|\.zip)(?:\?[^"\']*)?)["\'][^>]*>(.*?)</a>',
+        raw_html,
+        re.I | re.S,
+    ):
+        href = html_lib.unescape(m.group(1)).strip()
+        if not href or href.startswith("javascript"):
+            continue
+        full_url = re.sub(r"(?<!:)//+", "/", urllib.parse.urljoin(page_url, href))
+        if full_url in seen:
+            continue
+        seen.add(full_url)
+        label = clean_html_to_text(m.group(2)) or "采购文件附件"
+        lower_chk = (label + " " + full_url).lower()
+        ext = "pdf" if ".pdf" in lower_chk else ("docx" if ".docx" in lower_chk else ("doc" if ".doc" in lower_chk else "file"))
+        items.append({"name": label[:80], "url": full_url, "ext": ext})
+        if len(items) >= 4:
+            break
+    return items
+
+
+def extract_text_from_attachment(att: Dict[str, str]) -> str:
+    ext = att.get("ext", "")
+    if ext not in ("pdf", "docx"):
+        return ""
+    url = att.get("url", "")
+    if not url:
+        return ""
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=(4, 8), stream=True, verify=False)
+        if r.status_code != 200:
+            return ""
+        chunks = []
+        total = 0
+        max_bytes = 5 * 1024 * 1024
+        for chunk in r.iter_content(chunk_size=32768):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > max_bytes:
+                return ""
+            chunks.append(chunk)
+        data = b"".join(chunks)
+        if not data:
+            return ""
+        if ext == "docx" or data[:2] == b"PK":
+            try:
+                with zipfile.ZipFile(io.BytesIO(data)) as zf:
+                    if "word/document.xml" in zf.namelist():
+                        xml_bytes = zf.read("word/document.xml")
+                        root = ET.fromstring(xml_bytes)
+                        texts = [el.text for el in root.iter() if el.tag.endswith("}t") and el.text]
+                        return re.sub(r"\s+", " ", " ".join(texts)).strip()[:12000]
+            except Exception:
+                return ""
+        if (ext == "pdf" or data[:4] == b"%PDF") and _pymupdf is not None:
+            try:
+                doc = _pymupdf.open(stream=data, filetype="pdf")
+                parts = []
+                for idx in range(min(8, len(doc))):
+                    parts.append(doc[idx].get_text("text"))
+                doc.close()
+                return re.sub(r"\s+", " ", " ".join(parts)).strip()[:12000]
+            except Exception:
+                return ""
+    except Exception:
+        return ""
+    return ""
+
+
+def enrich_text_with_attachments(raw_html: str, page_url: str, base_text: str, budget_wan: Optional[float]) -> Tuple[str, List[Dict[str, str]]]:
+    atts = extract_attachments(raw_html, page_url)
+    if not atts:
+        return base_text, []
+    if len(base_text) >= 650 and budget_wan is not None:
+        return base_text, atts
+    # 尝试解析第1个 PDF/DOCX 附件补充预算、截止时间和资格条款
+    for att in atts:
+        if att.get("ext") in ("pdf", "docx"):
+            att_txt = extract_text_from_attachment(att)
+            if len(att_txt) > 60:
+                return f"{base_text} {att_txt}", atts
+    return base_text, atts
+
+
+def build_tender_intel(
+    title: str,
+    text: str,
+    notice_type: str,
+    method: str,
+    purchaser_name: str,
+    is_qidong: bool,
+    is_nantong: bool,
+) -> Dict[str, Any]:
+    disqualify_flags: List[str] = []
+    if "仅限邮寄" in text or "不接收现场递交" in text:
+        disqualify_flags.append("仅限邮寄递交纸质标书，务必提前 2~3 天寄出，逾期/密封破损直接作废")
+    if "不接受联合体" in text:
+        disqualify_flags.append("不接受联合体投标，须以单一营业执照主体独立响应")
+    if "不得转包" in text or "不得分包" in text:
+        disqualify_flags.append("成交后严禁转包或分包，需以签约团队自身交付")
+    if "实质性" in text or "★" in text or "▲" in text:
+        disqualify_flags.append("正文/附件含带星号（★）或实质性条款，须逐条满足响应，缺项可能废标")
+    if "专门面向中小" in text and "非专门面向" not in text:
+        disqualify_flags.append("专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）")
+    if "不见面" in text or "苏采云" in text or "政采云" in text:
+        disqualify_flags.append("电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传")
+    if not disqualify_flags:
+        disqualify_flags.append("常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交")
+
+    scoring_hints: List[str] = []
+    if "市场询价" in title or "采购前询价" in notice_type:
+        scoring_hints.append("当前为采购前市场询价阶段：暂无死板打分表，合理报价 + 清晰的功能清单说明最易建立甲方首轮信任")
+    elif method in ("询价采购", "电子竞价/微标"):
+        scoring_hints.append("询价/竞价重在满足功能底线下的高性价比报价，初创小团队人力成本优势明显")
+    else:
+        scoring_hints.append("中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距")
+    if is_qidong or is_nantong:
+        scoring_hints.append("突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高")
+    scoring_hints.append("清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）")
+
+    unit_short = purchaser_name if purchaser_name and "详见" not in purchaser_name else "贵单位"
+    if "市场询价" in title or "采购前询价" in notice_type:
+        call_script = [
+            f"您好！我们是启东本地的软件开发团队，看到{unit_short}发布的《{title[:22]}》市场询价，想跟您核实下具体功能范围与计划上线时间，方便我们给一份精准报价方案。",
+            "请问目前这套需求是偏向全新定制开发，还是需要对接现有的老系统或第三方接口？我们这边可先免费出一版交互原型供参考。",
+            "方便加个工作微信把需求附件发我们评估下吗？如果有大概的预算控制范围，我们也按这个档位做好分期选型建议。",
+        ]
+    else:
+        call_script = [
+            f"您好！我们是启东本地软件团队，关注到{unit_short}的《{title[:22]}》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+            "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+            "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。",
+        ]
+
+    return {
+        "disqualify_flags": disqualify_flags[:5],
+        "scoring_hints": scoring_hints[:4],
+        "call_script": call_script,
+    }
+
+
+def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """通过南通政府站群 TrueCMS 搜索采集海门/崇川/通州/如东/如皋/海安及南通市级委办局自采软件标讯与成交结果。"""
+    search_api = "http://www.qidong.gov.cn/truecms/searchController/getResult.do"
+    start_35d = (now_beijing() - dt.timedelta(days=35)).strftime("%Y-%m-%d")
+    active_cands: Dict[str, Dict[str, Any]] = {}
+    award_cands: Dict[str, Dict[str, Any]] = {}
+
+    kws = ["软件", "信息系统", "云平台", "信息化", "管理平台", "小程序", "网络安全"]
+    proc_path_re = re.compile(r"/(?:gggs|gggs1|zbcg|zbgg|fscg|ybgs|ggxx|zfcg|zzcg)/content/.*\.html")
+
+    def _run_nt_kw(kw: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+        act_list: List[Dict[str, str]] = []
+        aw_list: List[Dict[str, str]] = []
+        try:
+            r = requests.post(
+                search_api,
+                data={
+                    "flag": "1",
+                    "site": "",
+                    "siteId": "",
+                    "pageSize": "25",
+                    "searchScope": "title",
+                    "order": "time",
+                    "searchStarttime": start_35d,
+                    "query": kw,
+                },
+                headers=HEADERS,
+                timeout=(4, 10),
+            )
+            if r.status_code != 200:
+                return act_list, aw_list
+            r.encoding = "utf-8"
+            m_ul = re.search(r'<ul class="search-list[^>]*>(.*?)</ul>', r.text, re.S)
+            if not m_ul:
+                return act_list, aw_list
+            for href, raw_t, d_str in re.findall(
+                r'<li[^>]*>.*?<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>.*?(\d{4}-\d{2}-\d{2})',
+                m_ul.group(1),
+                re.S,
+            ):
+                if "/qdsrmzf/" in href or not proc_path_re.search(href):
+                    continue
+                if not any(dom in href for dom in [".nantong.gov.cn", "chongchuan.gov.cn", "haimen.gov.cn", "tongzhou.gov.cn", "rugao.gov.cn", "rudong.gov.cn", "haian.gov.cn"]):
+                    continue
+                full_url = re.sub(r"(?<!:)//+", "/", href)
+                title = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", clean_html_to_text(raw_t))
+                if not title:
+                    continue
+                if any(k in title for k in ["成交", "中标", "结果"]):
+                    if any(pos in title for pos in ["软件", "系统", "平台", "网站", "信息化", "运维", "小程序", "数据"]) and not any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
+                        aw_list.append({"title": title, "url": full_url, "date": d_str, "province": "江苏", "default_city": "南通市"})
+                    continue
+                if not is_software_tender(title):
+                    continue
+                act_list.append({"title": title, "url": full_url, "infodate": d_str})
+        except Exception as e:
+            print(f"[WARN] 南通站群检索({kw})失败: {e}", file=sys.stderr)
+        return act_list, aw_list
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for act_batch, aw_batch in pool.map(_run_nt_kw, kws):
+            for rec in act_batch:
+                active_cands[rec["url"]] = rec
+            for rec in aw_batch:
+                award_cands[rec["url"]] = rec
+
+    active_results: List[Dict[str, Any]] = []
+
+    def enrich_bureau(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        raw_html = ""
+        detail_text = ""
+        try:
+            rd = requests.get(item["url"], headers=HEADERS, timeout=(3, 6), verify=False)
+            if rd.status_code == 200:
+                rd.encoding = "utf-8"
+                raw_html = rd.text
+                detail_text = clean_html_to_text(raw_html)
+        except Exception:
+            pass
+
+        title = item["title"]
+        pub_str = item["infodate"] or now_beijing().strftime("%Y-%m-%d")
+        try:
+            pub_dt = dt.datetime.strptime(pub_str[:10], "%Y-%m-%d")
+        except Exception:
+            pub_dt = now_beijing()
+            pub_str = pub_dt.strftime("%Y-%m-%d")
+
+        prov, city, dist, km, ring = infer_region(title, detail_text, "江苏", "南通市", "")
+        if "chongchuan" in item["url"]:
+            dist, km, ring = "崇川区", 78, "nantong"
+        elif "haimen" in item["url"]:
+            dist, km, ring = "海门区", 38, "nantong"
+        elif "tongzhou" in item["url"]:
+            dist, km, ring = "通州区", 68, "nantong"
+        elif "rudong" in item["url"]:
+            dist, km, ring = "如东县", 88, "nantong"
+        elif "rugao" in item["url"]:
+            dist, km, ring = "如皋市", 115, "nantong"
+        elif "haian" in item["url"]:
+            dist, km, ring = "海安市", 138, "nantong"
+
+        is_qd = ring == "qidong"
+        is_nt = True
+
+        budget_wan, budget_text = extract_budget(detail_text)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        if budget_wan is None:
+            budget_wan, budget_text = extract_budget(detail_text)
+
+        notice_type, method, has_change, chg_type = classify_notice_and_method(title, "部门自采", detail_text)
+        deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
+        purchaser, agency = extract_contacts(detail_text)
+        category = classify_category(title)
+
+        qual = diagnose_qualifications(title, detail_text, budget_wan, method, is_qd, is_nt, prov)
+        intel = build_tender_intel(title, detail_text, notice_type, method, purchaser["name"], is_qd, is_nt)
+        score, breakdown, reasons = score_tender_for_qidong_startup(
+            ring, km, budget_wan, qual, category, method, days_left, notice_type
+        )
+
+        tid = "JS-NTB-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:8].upper()
+        summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
+
+        tags = ["南通辖区", "部门自采", category]
+        if qual["barrier_level"] == "low":
+            tags.append("零专项资质门槛")
+
+        return {
+            "id": tid,
+            "title": title,
+            "province": prov,
+            "city": city,
+            "district": dist,
+            "region_label": f"{prov} · {city.replace('市', '')} · {dist}",
+            "is_qidong": is_qd,
+            "is_nantong": is_nt,
+            "geo_ring": ring,
+            "distance_km": km,
+            "notice_type": notice_type,
+            "procurement_method": method,
+            "category": category,
+            "tags": list(dict.fromkeys(tags))[:4],
+            "budget_wan": budget_wan,
+            "budget_text": budget_text,
+            "publish_date": pub_str,
+            "deadline_date": deadline_str,
+            "days_left": days_left,
+            "is_today_new": (now_beijing().date() - pub_dt.date()).days <= 2,
+            "has_change": has_change,
+            "change_type": chg_type,
+            "change_summary": f"{pub_str} 官网发布{notice_type}" if has_change else "",
+            "purchaser": purchaser,
+            "agency": agency,
+            "qualifications": qual,
+            "attachments": attachments,
+            "tender_intel": intel,
+            "base_match_score": score,
+            "score_breakdown": breakdown,
+            "match_reasons": reasons,
+            "summary": summary,
+            "source_id": "nantong_bureaus",
+            "source_name": "南通各委办局及区县自采网",
+            "source_url": item["url"],
+            "is_live_fetched": True,
+        }
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(enrich_bureau, it) for it in list(active_cands.values())[:24]]
+        for f in as_completed(futs):
+            res = f.result()
+            if res:
+                active_results.append(res)
+
+    return active_results, list(award_cands.values())
+
+
+def parse_award_detail(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    raw_html = ""
+    detail_text = ""
+    try:
+        if item.get("zcy_api_url"):
+            rd = requests.get(item["zcy_api_url"], headers={**HEADERS, "Referer": item.get("zcy_base", "") + "/"}, timeout=(3, 6), verify=False)
+            if rd.status_code == 200:
+                d_obj = (rd.json().get("result") or {}).get("data") or {}
+                raw_html = d_obj.get("content") or ""
+                detail_text = clean_html_to_text(raw_html)
+        else:
+            rd = requests.get(item["url"], headers=HEADERS, timeout=(3, 6), verify=False)
+            if rd.status_code == 200:
+                rd.encoding = "utf-8"
+                raw_html = rd.text
+                detail_text = clean_html_to_text(raw_html)
+    except Exception:
+        pass
+
+    title = item["title"]
+    # 若正文过短但存在 PDF/DOCX 附件，解析附件提取中标供应商和成交金额
+    if len(detail_text) < 260 and raw_html:
+        detail_text, _ = enrich_text_with_attachments(raw_html, item["url"], detail_text, None)
+
+    winner = ""
+    for pat in [
+        r"(?:中标|成交)?供应商名称[：:\s]*([\u4e00-\u9fa5A-Za-z0-9（）()·\-]{4,38}?)(?=[；;。,\s]|供应商地址|中标金额|成交金额)",
+        r"(?:中标|成交)(?:单位|人|候选人)[：:\s]*([\u4e00-\u9fa5A-Za-z0-9（）()·\-]{4,38}?)(?=[；;。,\s]|地址|金额)",
+    ]:
+        mw = re.search(pat, detail_text)
+        if mw:
+            cand = mw.group(1).strip()
+            if not any(b in cand for b in ["详见", "公示", "无", "采购人"]):
+                winner = cand
+                break
+
+    win_amount_wan: Optional[float] = None
+    win_amount_text = "详见原文"
+    for pat in [
+        r"(?:成交|中标)金额[^0-9¥￥]{0,28}[¥￥]?\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*(万元|万|元)?",
+        r"金额（(?:人民币)?）[^0-9¥￥]{0,16}[¥￥]?\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*(万元|万|元)?",
+    ]:
+        ma = re.search(pat, detail_text)
+        if ma:
+            try:
+                num = float(ma.group(1).replace(",", ""))
+                unit = ma.group(2) or ("元" if num >= 1000 else "万元")
+                if num > 0:
+                    wan = round(num / 10000.0, 2) if unit == "元" else round(num, 2)
+                    if 0.05 <= wan <= 10000:
+                        win_amount_wan = wan
+                        win_amount_text = f"{wan:.2f} 万元"
+                        break
+            except Exception:
+                continue
+
+    purchaser, _ = extract_contacts(detail_text, item.get("purchaser_hint", ""))
+    prov, city, dist, _, ring = infer_region(title, detail_text, item.get("province", "江苏"), item.get("default_city", "南通市"), item.get("district_hint", ""))
+    if "qdsrmzf" in item.get("url", "") or "启东" in title:
+        prov, city, dist, ring = "江苏", "南通市", "启东市", "qidong"
+
+    if not winner and win_amount_wan is None:
+        return None
+
+    return {
+        "id": "AW-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:8].upper(),
+        "title": title,
+        "province": prov,
+        "city": city,
+        "district": dist,
+        "region_label": f"{prov} · {city.replace('市', '')} · {dist}",
+        "is_qidong": ring == "qidong",
+        "is_nantong": ring in ("qidong", "nantong"),
+        "category": classify_category(title),
+        "award_date": item.get("date") or now_beijing().strftime("%Y-%m-%d"),
+        "purchaser": purchaser.get("name") or "详见官网公告",
+        "winner": winner or "详见官网公告",
+        "win_amount_wan": win_amount_wan,
+        "win_amount_text": win_amount_text,
+        "source_url": item["url"],
+    }
+
+
+def fetch_award_intelligence(extra_nantong_awards: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """采集启东、南通及沪浙近期软件中标/成交结果，建立同行报价与历史成交情报库。"""
+    cands: Dict[str, Dict[str, Any]] = {}
+    for it in extra_nantong_awards:
+        cands[it["url"]] = it
+
+    # 1. 启东政府网历史成交结果（最近60天）
+    search_api = "http://www.qidong.gov.cn/truecms/searchController/getResult.do"
+    start_60d = (now_beijing() - dt.timedelta(days=60)).strftime("%Y-%m-%d")
+    for kw in ["软件", "系统", "平台", "网站", "运维", "信息化"]:
+        try:
+            r = requests.post(
+                search_api,
+                data={
+                    "flag": "1",
+                    "site": "qdsrmzf",
+                    "siteId": "71b523c5-6c16-4055-b93c-d3e8ed683b96",
+                    "pageSize": "20",
+                    "searchScope": "title",
+                    "order": "time",
+                    "searchStarttime": start_60d,
+                    "query": kw,
+                },
+                headers=HEADERS,
+                timeout=(4, 7),
+            )
+            if r.status_code != 200:
+                continue
+            r.encoding = "utf-8"
+            m_ul = re.search(r'<ul class="search-list[^>]*>(.*?)</ul>', r.text, re.S)
+            if not m_ul:
+                continue
+            for href, raw_t, d_str in re.findall(
+                r'<li[^>]*>.*?<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>.*?(\d{4}-\d{2}-\d{2})',
+                m_ul.group(1),
+                re.S,
+            ):
+                if "/zzcg/" not in href or ".html" not in href:
+                    continue
+                title = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", clean_html_to_text(raw_t))
+                if any(k in title for k in ["成交", "中标", "结果"]) and not any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
+                    if any(pos in title for pos in ["软件", "系统", "平台", "网站", "信息化", "运维", "云"]):
+                        full_url = re.sub(r"(?<!:)//+", "/", href)
+                        cands[full_url] = {"title": title, "url": full_url, "date": d_str, "province": "江苏", "default_city": "南通市", "district_hint": "启东市"}
+        except Exception:
+            pass
+
+    # 2. 上海 & 浙江政采云软件开发中标结果（补充江浙沪定价基准）
+    recent_ms = int((time.time() - 20 * 86400) * 1000)
+    for base, prov, dcity in [("http://www.zfcg.sh.gov.cn", "上海", "上海市"), ("https://zfcg.czt.zj.gov.cn", "浙江", "杭州市")]:
+        try:
+            resp = requests.post(
+                f"{base}/portal/category",
+                json={"pageNo": 1, "pageSize": 15, "categoryCode": "ZcyAnnouncement", "keyword": "软件开发", "publishDateBegin": recent_ms},
+                headers={**HEADERS, "Referer": f"{base}/", "Content-Type": "application/json;charset=UTF-8"},
+                timeout=(4, 7),
+                verify=False,
+            )
+            if resp.status_code != 200:
+                continue
+            arr = ((resp.json().get("result") or {}).get("data") or {}).get("data") or []
+            cnt = 0
+            for row in arr:
+                pname = row.get("pathName") or ""
+                if not ("中标" in pname or "成交" in pname):
+                    continue
+                aid = row.get("articleId")
+                title = re.sub(r"\[[^\]]+\]$", "", (row.get("title") or "").strip()).strip()
+                if not aid or not title or any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
+                    continue
+                ts_ms = int(row.get("publishDate") or int(time.time() * 1000))
+                d_str = dt.datetime.fromtimestamp(min(ts_ms / 1000.0, now_beijing().timestamp()), tz=BEIJING_TZ).strftime("%Y-%m-%d")
+                web_url = f"{base}/site/detail?parentId=600007&articleId={urllib.parse.quote(aid)}"
+                api_url = f"{base}/portal/detail?articleId={urllib.parse.quote(aid)}&timestamp={int(time.time())}"
+                cands[web_url] = {
+                    "title": title,
+                    "url": web_url,
+                    "zcy_api_url": api_url,
+                    "zcy_base": base,
+                    "date": d_str,
+                    "province": prov,
+                    "default_city": dcity,
+                    "district_hint": row.get("districtName") or "",
+                    "purchaser_hint": row.get("purchaseName") or "",
+                }
+                cnt += 1
+                if cnt >= 6:
+                    break
+        except Exception:
+            pass
+
+    awards: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(parse_award_detail, it) for it in list(cands.values())[:38]]
+        for f in as_completed(futs):
+            res = f.result()
+            if res:
+                awards.append(res)
+
+    # 去重并按 启东 > 南通 > 日期倒序 排列
+    dedup: Dict[str, Dict[str, Any]] = {}
+    for aw in awards:
+        key = f"{aw['city']}::{aw['title']}"
+        if key not in dedup or (aw["win_amount_wan"] is not None and dedup[key]["win_amount_wan"] is None):
+            dedup[key] = aw
+
+    out = list(dedup.values())
+    out.sort(key=lambda x: (1 if x["is_qidong"] else 0, 1 if x["is_nantong"] else 0, x["award_date"]), reverse=True)
+    return out[:35]
+
+
+# ==============================================================================
 # 数据源 1A：启东市人民政府网（自主采购 / 采购前询价）+ 南通实时库接口
 # ==============================================================================
 def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
@@ -1004,11 +1536,13 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
         except Exception as e:
             print(f"[WARN] 启东政府网栏目 {col_label} 抓取失败: {e}", file=sys.stderr)
 
-    # 2. 通过 TrueCMS 全文检索接口深度挖掘最近 45 天内启东自主采购/采购前询价中的全部软件项目
+    # 2. 通过 TrueCMS 全文检索接口并发挖掘最近 45 天内启东自主采购/采购前询价中的全部软件项目
     search_api = "http://www.qidong.gov.cn/truecms/searchController/getResult.do"
     start_45d = (now_beijing() - dt.timedelta(days=45)).strftime("%Y-%m-%d")
-    qd_queries = ["软件", "系统", "平台", "云平台", "财务云", "信息化", "网络", "运维", "开发", "网站", "小程序", "数据", "智能化", "云"]
-    for kw in qd_queries:
+    qd_queries = ["软件", "系统", "平台", "财务云", "信息化", "网络", "运维", "开发", "网站", "小程序", "智能化"]
+
+    def _run_qd_query(kw: str) -> List[Dict[str, str]]:
+        out: List[Dict[str, str]] = []
         try:
             r = requests.post(
                 search_api,
@@ -1023,14 +1557,14 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
                     "query": kw,
                 },
                 headers=HEADERS,
-                timeout=(4, 8),
+                timeout=(4, 10),
             )
             if r.status_code != 200:
-                continue
+                return out
             r.encoding = "utf-8"
             m_ul = re.search(r'<ul class="search-list[^>]*>(.*?)</ul>', r.text, re.S)
             if not m_ul:
-                continue
+                return out
             for href, raw_t, d_str in re.findall(
                 r'<li[^>]*>.*?<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>.*?(\d{4}-\d{2}-\d{2})',
                 m_ul.group(1),
@@ -1043,25 +1577,33 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
                 if not is_software_tender(title):
                     continue
                 full_url = re.sub(r"(?<!:)//+", "/", href)
-                if full_url not in candidates:
-                    candidates[full_url] = {
-                        "title": title,
-                        "url": full_url,
-                        "infodate": d_str,
-                        "col_label": "采购前询价" if "/cgqxj/" in full_url else "自主采购",
-                    }
+                out.append({
+                    "title": title,
+                    "url": full_url,
+                    "infodate": d_str,
+                    "col_label": "采购前询价" if "/cgqxj/" in full_url else "自主采购",
+                })
         except Exception as e:
             print(f"[WARN] 启东政府网检索({kw})失败: {e}", file=sys.stderr)
+        return out
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for batch in pool.map(_run_qd_query, qd_queries):
+            for rec in batch:
+                if rec["url"] not in candidates:
+                    candidates[rec["url"]] = rec
 
     results: List[Dict[str, Any]] = []
 
     def enrich_qd_item(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        raw_html = ""
         detail_text = ""
         try:
             rd = requests.get(item["url"], headers=HEADERS, timeout=(3, 6))
             if rd.status_code == 200:
                 rd.encoding = "utf-8"
-                detail_text = clean_html_to_text(rd.text)
+                raw_html = rd.text
+                detail_text = clean_html_to_text(raw_html)
         except Exception:
             pass
 
@@ -1082,11 +1624,16 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
             method = "询价采购"
 
         budget_wan, budget_text = extract_budget(detail_text)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        if budget_wan is None:
+            budget_wan, budget_text = extract_budget(detail_text)
+
         deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
         purchaser, agency = extract_contacts(detail_text)
         category = classify_category(title)
 
         qual = diagnose_qualifications(title, detail_text, budget_wan, method, is_qd, is_nt, prov)
+        intel = build_tender_intel(title, detail_text, notice_type, method, purchaser["name"], is_qd, is_nt)
         score, breakdown, reasons = score_tender_for_qidong_startup(
             ring, km, budget_wan, qual, category, method, days_left, notice_type
         )
@@ -1125,6 +1672,8 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
             "purchaser": purchaser,
             "agency": agency,
             "qualifications": qual,
+            "attachments": attachments,
+            "tender_intel": intel,
             "base_match_score": score,
             "score_breakdown": breakdown,
             "match_reasons": reasons,
@@ -1195,12 +1744,14 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
 
     def enrich_nt(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        raw_html = ""
         detail_text = ""
         try:
             rd = requests.get(item["url"], headers=HEADERS, timeout=(3, 5))
             if rd.status_code == 200:
                 rd.encoding = rd.apparent_encoding or "utf-8"
-                detail_text = clean_html_to_text(rd.text)
+                raw_html = rd.text
+                detail_text = clean_html_to_text(raw_html)
         except Exception:
             pass
 
@@ -1218,11 +1769,15 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
 
         notice_type, method, has_change, chg_type = classify_notice_and_method(title, "", detail_text)
         budget_wan, budget_text = extract_budget(detail_text)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        if budget_wan is None:
+            budget_wan, budget_text = extract_budget(detail_text)
         deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
         purchaser, agency = extract_contacts(detail_text)
         category = classify_category(title)
 
         qual = diagnose_qualifications(title, detail_text, budget_wan, method, is_qd, is_nt, prov)
+        intel = build_tender_intel(title, detail_text, notice_type, method, purchaser["name"], is_qd, is_nt)
         score, breakdown, reasons = score_tender_for_qidong_startup(
             ring, km, budget_wan, qual, category, method, days_left, notice_type
         )
@@ -1267,6 +1822,8 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
             "purchaser": purchaser,
             "agency": agency,
             "qualifications": qual,
+            "attachments": attachments,
+            "tender_intel": intel,
             "base_match_score": score,
             "score_breakdown": breakdown,
             "match_reasons": reasons,
@@ -1696,6 +2253,20 @@ def main() -> int:
     })
     print(f"    获取启东市政府网软件标讯: {len(qd_gov_items)} 条", flush=True)
 
+    # 0.5 南通各委办局及区县（崇川/海门/通州/如东/如皋/海安）自采软件标 + 成交情报
+    print(" -> [1.5/5] 正在采集 南通各委办局及区县自采软件标与中标情报...", flush=True)
+    nt_bureau_items, nt_bureau_awards = fetch_nantong_bureaus_self_procurement()
+    collected.extend(nt_bureau_items)
+    sources_meta.append({
+        "id": "nantong_bureaus",
+        "name": "南通各委办局及区县自采网（含崇川/海门/通州/如东等）",
+        "region": "南通市级委办局及各区县",
+        "url": "http://www.nantong.gov.cn/",
+        "status": "online" if nt_bureau_items else "degraded",
+        "count": len(nt_bureau_items),
+    })
+    print(f"    获取南通各局区县自采标讯: {len(nt_bureau_items)} 条 (附带成交线索 {len(nt_bureau_awards)} 条)", flush=True)
+
     # 1. 南通市公共资源交易平台（含启东分中心：实时库接口 + 全文检索库）
     print(" -> [2/5] 正在采集 南通市公共资源交易平台（启东分中心及南通全域）...", flush=True)
     nt_rt_items = fetch_nantong_realtime_api()
@@ -1823,6 +2394,25 @@ def main() -> int:
 
     all_tenders, changelog = build_changelog_and_merge(unique_fresh, prev_data)
 
+    # 统一补齐 tender_intel（确保历史保留记录及沪浙标讯均具备废标红线/评分提示/致电话术）
+    for t in all_tenders:
+        if not t.get("tender_intel"):
+            t["tender_intel"] = build_tender_intel(
+                t.get("title", ""),
+                t.get("summary", ""),
+                t.get("notice_type", ""),
+                t.get("procurement_method", ""),
+                (t.get("purchaser") or {}).get("name", ""),
+                bool(t.get("is_qidong")),
+                bool(t.get("is_nantong")),
+            )
+        if "attachments" not in t:
+            t["attachments"] = []
+
+    print(" -> [情报库] 正在汇总 启东/南通/沪浙近期软件中标成交记录...", flush=True)
+    awards = fetch_award_intelligence(nt_bureau_awards)
+    print(f"    获取中标成交情报: {len(awards)} 条", flush=True)
+
     qidong_count = sum(1 for t in all_tenders if t.get("is_qidong"))
     nantong_count = sum(1 for t in all_tenders if t.get("is_nantong"))
     low_barrier_count = sum(1 for t in all_tenders if t.get("qualifications", {}).get("barrier_level") == "low")
@@ -1832,17 +2422,19 @@ def main() -> int:
     output_payload = {
         "meta": {
             "updated_at": now_beijing().strftime("%Y-%m-%d %H:%M:%S"),
-            "sync_mode": "GitHub Actions 每日 08:00 (北京时间) 自动同步 + 官网变更监测",
+            "sync_mode": "多源官采巡检 + 附件解析 + 中标情报联动",
             "total_count": len(all_tenders),
             "qidong_count": qidong_count,
             "nantong_count": nantong_count,
             "low_barrier_count": low_barrier_count,
             "today_new_count": today_new_count,
             "changed_count": changed_count,
+            "awards_count": len(awards),
             "sources": sources_meta,
         },
         "changelog": changelog,
         "portals": OFFICIAL_PORTALS,
+        "awards": awards,
         "tenders": all_tenders,
     }
 

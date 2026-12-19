@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#0C1E35" />
   <meta name="description" content="启东·江浙沪软件招标雷达 — 面向江苏南通启东软件初创团队的江浙沪政府采购与招投标每日追踪、资质差距实时诊断、变更预警与一键联系终端。" />
   <meta name="format-detection" content="telephone=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="招标雷达" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
   <title>启东 · 江浙沪软件招标雷达 | 初创资质诊断与每日标讯终端</title>
 
   <!-- Fonts: Noto Sans SC & JetBrains Mono with graceful system fallbacks -->
@@ -159,7 +164,7 @@
             </button>
             <button type="button" class="desktop-nav-btn" data-nav-view="portals">
               <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5L10 3l7 4.5v8.5a1 1 0 01-1 1H4a1 1 0 01-1-1V7.5z"/><path d="M7.5 17v-5.5h5V17"/></svg>
-              <span>入门与官网库</span>
+              <span>情报与工具</span>
             </button>
           </nav>
 
@@ -529,6 +534,45 @@
           </div>
         </div>
 
+        <!-- Watchwords Sentinel Strip (Custom Priority Radar Keywords) -->
+        <div class="watchwords-bar" id="watchwords-bar" aria-label="雷达哨兵自定义盯防词">
+          <div class="watchwords-head">
+            <span class="watchwords-label">
+              <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke-linecap="round"/></svg>
+              <span>雷达哨兵盯防词</span>
+            </span>
+            <span class="watchwords-hint">命中的标讯自动加 8 分置顶并高亮提示</span>
+          </div>
+          <div class="watchwords-controls">
+            <div class="watchword-input-group">
+              <input
+                type="text"
+                id="watchword-input"
+                class="watchword-input"
+                maxlength="16"
+                placeholder="输入关键词如：小程序、AI、医院接口"
+                aria-label="添加自定义盯防关键词"
+              />
+              <button type="button" class="btn-add-watchword" id="btn-add-watchword">添加盯防</button>
+            </div>
+            <div class="watchword-presets" aria-label="推荐快捷盯防词">
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="小程序">+ 小程序</button>
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="云平台">+ 云平台</button>
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="AI">+ AI</button>
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="数据大屏">+ 数据大屏</button>
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="接口开发">+ 接口开发</button>
+              <button type="button" class="watchword-preset-chip" data-quick-watchword="网络安全">+ 网络安全</button>
+            </div>
+          </div>
+          <div class="watchwords-active-row" id="watchwords-active-row" hidden>
+            <div class="watchwords-list" id="watchwords-list"></div>
+            <label class="hide-ignored-toggle watchword-only-toggle">
+              <input type="checkbox" id="toggle-only-watchword" />
+              <span>仅看哨兵命中</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Results Status Bar -->
         <div class="results-toolbar">
           <div class="results-summary" id="results-summary" aria-live="polite">
@@ -671,8 +715,89 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: 入门与官网库 (STARTUP GUIDE & PORTALS DIRECTORY) ==================== -->
-    <section id="view-portals" class="app-view" hidden aria-label="启东初创团队投标入门与江浙沪各地官网导航">
+    <!-- ==================== VIEW 4: 情报与工具 (AWARDS INTEL, DOC ANALYZER & PORTALS) ==================== -->
+    <section id="view-portals" class="app-view" hidden aria-label="中标情报库、标书体检工具与江浙沪官方导航">
+      <!-- Tools Sub-Navigation Bar -->
+      <div class="tools-subnav-card">
+        <div class="pill-group" role="tablist" aria-label="情报与工具子视图">
+          <button type="button" class="sub-pill is-active" data-tools-tab="awards" role="tab" aria-selected="true">
+            <span>中标情报库</span>
+            <span class="pill-count mono" id="tools-awards-count">0</span>
+          </button>
+          <button type="button" class="sub-pill" data-tools-tab="analyzer" role="tab" aria-selected="false">
+            <span>标书体检工具</span>
+          </button>
+          <button type="button" class="sub-pill" data-tools-tab="portals" role="tab" aria-selected="false">
+            <span>入门与官网库</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 1: Historical Software Award Intelligence -->
+      <div id="tools-panel-awards" class="tools-panel">
+        <div class="section-hero-card is-emerald-accent">
+          <div class="section-hero-top">
+            <div>
+              <div class="section-eyebrow">AWARD &amp; PRICING INTELLIGENCE</div>
+              <h2 class="section-heading">启东 · 南通 · 沪浙软件中标情报与成交价参考</h2>
+              <p class="section-sub">汇集近期各级政府官网真实成交结果公告，帮助评估报价折扣区间、识别同城活跃竞争对手与采购单位常购品类。</p>
+            </div>
+            <div class="awards-summary-strip" id="awards-summary-strip"></div>
+          </div>
+
+          <div class="awards-filter-row">
+            <input type="search" id="awards-search-input" class="search-input awards-search" placeholder="搜索成交项目、中标供应商、采购单位..." aria-label="搜索中标情报" />
+            <div class="pill-group" id="awards-region-pills">
+              <button type="button" class="sub-pill is-active" data-award-region="all">全部地区</button>
+              <button type="button" class="sub-pill" data-award-region="qidong">启东本地</button>
+              <button type="button" class="sub-pill" data-award-region="nantong">南通大市</button>
+              <button type="button" class="sub-pill" data-award-region="shzj">沪浙参考</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="awards-list-container" class="awards-grid"></div>
+      </div>
+
+      <!-- Sub-Tab 2: Client-Side Tender Document Analyzer (.docx / .txt / paste) -->
+      <div id="tools-panel-analyzer" class="tools-panel" hidden>
+        <div class="section-hero-card">
+          <div class="section-eyebrow">LOCAL ZERO-UPLOAD ANALYZER · 纯本地安全体检</div>
+          <h2 class="section-heading">招标文件 / 采购公告智能体检（废标红线 + 评分拆解）</h2>
+          <p class="section-sub">直接选择官网下载的 <strong>.docx / .txt</strong> 采购文件，或粘贴公告正文，在您的设备本地即时提炼预算、截止期、★实质性废标红线、资格门槛与报价策略（文件不会上传到任何第三方服务器）。</p>
+
+          <div class="doc-analyzer-card">
+            <div class="doc-upload-row">
+              <label class="doc-file-label" for="doc-file-input">
+                <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8 10.5V2.8m0 0L5.2 5.6M8 2.8l2.8 2.8M2.5 11.2v1.6a1 1 0 001 1h9a1 1 0 001-1v-1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>选择 .docx / .txt 文件</span>
+                <input type="file" id="doc-file-input" accept=".docx,.txt,.md,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+              </label>
+              <span class="doc-file-status" id="doc-file-status">未选择文件（也支持直接粘贴正文）</span>
+            </div>
+
+            <textarea
+              id="doc-paste-input"
+              class="doc-paste-textarea"
+              rows="7"
+              placeholder="在此粘贴招标文件 / 竞争性磋商公告 / 市场询价正文内容..."
+              aria-label="招标文件正文内容"
+            ></textarea>
+
+            <div class="doc-analyzer-actions">
+              <button type="button" class="btn-secondary" id="btn-clear-doc">清空内容</button>
+              <button type="button" class="btn-primary" id="btn-analyze-doc">
+                <span>立即智能体检</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="doc-analysis-result" class="analyzer-result-grid" hidden></div>
+      </div>
+
+      <!-- Sub-Tab 3: Startup Guide & Official Portals Directory -->
+      <div id="tools-panel-portals" class="tools-panel" hidden>
       <!-- Startup Guide Section -->
       <div class="section-hero-card is-emerald-accent">
         <div class="section-eyebrow">QIDONG STARTUP BIDDING PLAYBOOK</div>
@@ -740,6 +865,7 @@
         </div>
         <div id="portals-groups-container" class="portals-groups-container"></div>
       </div>
+      </div><!-- /#tools-panel-portals -->
     </section>
 
   </main>
@@ -894,7 +1020,7 @@
         <path d="M11 3l7 2.6v5.2c0 4.6-2.9 8-7 9.4-4.1-1.4-7-4.8-7-9.4V5.6L11 3z" stroke-linejoin="round"/>
         <path d="M8.3 11.2l2 2 3.8-4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span>资质与官网</span>
+      <span>情报与工具</span>
     </button>
   </nav>
   </div><!-- /#app-shell -->

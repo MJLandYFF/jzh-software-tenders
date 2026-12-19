@@ -1,0 +1,19 @@
+{
+  "name": "启东 · 江浙沪软件招标雷达",
+  "short_name": "招标雷达",
+  "description": "面向江苏南通启东软件初创团队的江浙沪官方招标追踪、资质诊断、中标情报与投标实战工具。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0C1E35",
+  "theme_color": "#0C1E35",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

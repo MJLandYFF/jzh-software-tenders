@@ -14,7 +14,8 @@
     PROFILE: 'jzh_radar_profile_v1',
     LEADS: 'jzh_radar_leads_v1',
     READ_CHANGES: 'jzh_radar_read_changes_v1',
-    CALIBRATOR_OPEN: 'jzh_radar_calibrator_open_v1'
+    CALIBRATOR_OPEN: 'jzh_radar_calibrator_open_v1',
+    WATCHWORDS: 'jzh_radar_watchwords_v1'
   };
 
   // Crisp monochrome geometric inline SVGs (14x14, stroke="currentColor") — zero OS color emojis
@@ -159,9 +160,14 @@
     rawData: null,
     meta: {},
     tenders: [],
+    awards: [],
     changelog: [],
     portals: [],
     activeView: 'tenders',
+    toolsTab: 'awards',
+    awardsKeyword: '',
+    awardsRegion: 'all',
+    watchwords: [],
     selectedTenderId: null,
     expandedCardQuals: new Set(),
 
@@ -185,6 +191,7 @@
       barrier: 'all',
       sort: 'score_desc',
       onlyBiddable: true, // Default ON: excludes closed/awarded/terminated/single-source/hardware false positives
+      onlyWatchword: false,
       hideIgnored: true
     },
 
@@ -355,7 +362,16 @@
       state.readChanges = new Set(savedReads);
     }
 
+    const savedWatch = safeJsonParse(localStorage.getItem(scopedStorageKey(STORAGE_KEYS.WATCHWORDS)), []);
+    state.watchwords = Array.isArray(savedWatch) ? savedWatch.map(function (w) { return String(w || '').trim(); }).filter(Boolean) : [];
+
     syncCalibratorDrawerState();
+  }
+
+  function saveWatchwords() {
+    try {
+      localStorage.setItem(scopedStorageKey(STORAGE_KEYS.WATCHWORDS), JSON.stringify(state.watchwords));
+    } catch (_) {}
   }
 
   function saveProfile() {
@@ -652,6 +668,8 @@
       },
       base_match_score: typeof raw.base_match_score === 'number' ? raw.base_match_score : 80,
       match_reasons: Array.isArray(raw.match_reasons) ? raw.match_reasons.map(stripEmojis).filter(Boolean) : [],
+      attachments: Array.isArray(raw.attachments) ? raw.attachments : [],
+      tender_intel: raw.tender_intel && typeof raw.tender_intel === 'object' ? raw.tender_intel : null,
       summary: cleanSummary,
       source_name: stripEmojis(raw.source_name || '官方招投标平台'),
       source_url: raw.source_url || '#',
@@ -819,7 +837,14 @@
       freshScore = Math.min(10, freshScore);
     }
 
-    const rawTotal = geoScore + qualScore + budgetScore + freshScore;
+    // Custom Watchword Sentinel Boost (+8 pts if matched)
+    const haystackForWatch = [t.title, t.summary, t.category, (t.tags || []).join(' ')].join(' ').toLowerCase();
+    const matchedWatchwords = state.watchwords.filter(function (kw) {
+      return kw && haystackForWatch.indexOf(kw.toLowerCase()) !== -1;
+    });
+    const watchBoost = (t.is_biddable && matchedWatchwords.length > 0) ? 8 : 0;
+
+    const rawTotal = geoScore + qualScore + budgetScore + freshScore + watchBoost;
     const liveScore = t.is_biddable
       ? Math.max(12, Math.min(99, Math.round(rawTotal)))
       : Math.max(8, Math.min(35, Math.round(rawTotal)));
@@ -910,6 +935,7 @@
       missingHard: missingHard,
       ownedBonus: ownedBonus,
       missingBonus: missingBonus,
+      matchedWatchwords: matchedWatchwords,
       liveReasons: liveReasons,
       dynamicGapAdvice: dynamicGapAdvice
     };
@@ -978,6 +1004,7 @@
     state.rawData = data;
     state.meta = data.meta || {};
     state.tenders = (Array.isArray(data.tenders) ? data.tenders : []).map(normalizeTender);
+    state.awards = Array.isArray(data.awards) ? data.awards : [];
     state.changelog = (Array.isArray(data.changelog) ? data.changelog : []).map(normalizeChangelogItem);
     state.portals = mergePortals(data.portals);
 
@@ -1100,6 +1127,10 @@
       if (!t.qualifications.sme_exclusive) return false;
     }
 
+    if (f.onlyWatchword && state.watchwords.length > 0) {
+      if (!t._live || !t._live.matchedWatchwords || t._live.matchedWatchwords.length === 0) return false;
+    }
+
     if (kw) {
       const haystack = [
         t.title,
@@ -1169,12 +1200,14 @@
 
   function renderAll() {
     syncCalibratorUI();
+    renderWatchwordsBar();
     renderMastheadAndBadges();
     renderInlineChangeStrip();
     renderGeoCounts();
     renderTenderListAndInspector();
     renderChangelogView();
     renderSavedView();
+    renderAwardsView();
     renderPortalsView();
   }
 
@@ -1514,6 +1547,9 @@
                 (t.qualifications.sme_exclusive ? '<span class="badge badge-sme">专门面向中小微</span>' : '') +
                 (t.is_today_new ? '<span class="badge badge-new">今日新增</span>' : '') +
                 (t.has_change ? '<span class="badge badge-changed">' + ICONS.bolt + '<span>有更正/延期</span></span>' : '') +
+                ((lv.matchedWatchwords && lv.matchedWatchwords.length)
+                  ? '<span class="watchword-hit-badge">哨兵命中: ' + escapeHtml(lv.matchedWatchwords.slice(0, 2).join('/')) + '</span>'
+                  : '') +
               '</div>' +
               '<h3 class="tcard-title">' +
                 '<button type="button" class="tcard-title-btn" data-open-detail="' + escapeHtml(t.id) + '">' +
@@ -1700,6 +1736,12 @@
 
         buildQualThreePartHtml(t) +
 
+        buildAttachmentsHtml(t) +
+
+        buildTacticalIntelHtml(t) +
+
+        buildRelatedAwardsHtml(t) +
+
         '<div class="contact-cards-stack">' +
           '<div class="contact-detail-card">' +
             '<span class="contact-role-tag">采购人 / 甲方单位</span>' +
@@ -1748,10 +1790,15 @@
           '</div>' +
         '</div>' +
 
-        '<a class="btn-official-full" href="' + escapeHtml(t.source_url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span>查看官网原文公告 &amp; 下载招标文件</span>' +
-          ICONS.external +
-        '</a>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+          (t.is_biddable
+            ? '<button type="button" class="btn-ics-export" data-export-ics="' + escapeHtml(t.id) + '" style="flex:1 1 auto;">' + ICONS.clock + '<span>一键导入投标日历 (.ics)</span></button>'
+            : '') +
+          '<a class="btn-official-full" href="' + escapeHtml(t.source_url) + '" target="_blank" rel="noopener noreferrer" style="margin-top:0;flex:2 1 220px;">' +
+            '<span>查看官网原文公告 &amp; 下载招标文件</span>' +
+            ICONS.external +
+          '</a>' +
+        '</div>' +
       '</div>'
     );
   }
@@ -1988,6 +2035,423 @@
   }
 
   /* ==========================================================================
+     7B. WATCHWORDS SENTINEL, TACTICAL INTEL, .ICS EXPORT, AWARDS & DOC ANALYZER
+     ========================================================================== */
+
+  function renderWatchwordsBar() {
+    const row = document.getElementById('watchwords-active-row');
+    const listEl = document.getElementById('watchwords-list');
+    const onlyChk = document.getElementById('toggle-only-watchword');
+    if (!row || !listEl) return;
+
+    if (onlyChk) onlyChk.checked = Boolean(state.filters.onlyWatchword);
+    if (!state.watchwords.length) {
+      row.hidden = true;
+      listEl.innerHTML = '';
+      if (state.filters.onlyWatchword) {
+        state.filters.onlyWatchword = false;
+        if (onlyChk) onlyChk.checked = false;
+      }
+      return;
+    }
+
+    row.hidden = false;
+    listEl.innerHTML = state.watchwords.map(function (kw) {
+      return (
+        '<span class="watchword-pill">' +
+          '<span>' + escapeHtml(kw) + '</span>' +
+          '<button type="button" class="watchword-remove-btn" data-remove-watchword="' + escapeHtml(kw) + '" aria-label="移除盯防词 ' + escapeHtml(kw) + '">×</button>' +
+        '</span>'
+      );
+    }).join('');
+  }
+
+  function addWatchword(raw) {
+    const kw = String(raw || '').trim();
+    if (!kw) return;
+    if (state.watchwords.indexOf(kw) !== -1) {
+      showToast('盯防词「' + kw + '」已在哨兵列表中', 'amber');
+      return;
+    }
+    if (state.watchwords.length >= 12) {
+      showToast('最多支持同时配置 12 个盯防词', 'amber');
+      return;
+    }
+    state.watchwords.push(kw);
+    saveWatchwords();
+    recomputeAllScores(false);
+    renderWatchwordsBar();
+    renderTenderListAndInspector();
+    showToast('已添加盯防词「' + kw + '」，命中项目已自动加 8 分置顶');
+  }
+
+  function removeWatchword(kw) {
+    state.watchwords = state.watchwords.filter(function (x) { return x !== kw; });
+    saveWatchwords();
+    recomputeAllScores(false);
+    renderWatchwordsBar();
+    renderTenderListAndInspector();
+  }
+
+  function buildAttachmentsHtml(t) {
+    if (!Array.isArray(t.attachments) || !t.attachments.length) return '';
+    const rows = t.attachments.map(function (att) {
+      return (
+        '<a class="attachment-link" href="' + escapeHtml(att.url || '#') + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>' + escapeHtml(att.name || '采购文件附件') + '</span>' +
+          '<span class="attachment-ext">' + escapeHtml(att.ext || 'file') + '</span>' +
+        '</a>'
+      );
+    }).join('');
+    return (
+      '<div class="tactical-intel-card">' +
+        '<div class="tactical-intel-head"><h4>官网直达招标文件附件</h4></div>' +
+        '<div class="attachments-list">' + rows + '</div>' +
+      '</div>'
+    );
+  }
+
+  function buildTacticalIntelHtml(t) {
+    const intel = t.tender_intel;
+    if (!intel) return '';
+    const flags = Array.isArray(intel.disqualify_flags) ? intel.disqualify_flags : [];
+    const hints = Array.isArray(intel.scoring_hints) ? intel.scoring_hints : [];
+    const scripts = Array.isArray(intel.call_script) ? intel.call_script : [];
+    const fullScriptText = scripts.join('\n');
+
+    return (
+      '<div class="tactical-intel-card">' +
+        '<div class="tactical-intel-head">' +
+          '<h4>' + ICONS.shield + '<span>投标实战锦囊（废标红线 &amp; 致电话术）</span></h4>' +
+          (scripts.length
+            ? '<button type="button" class="btn-copy-phone" data-copy-script="' + escapeHtml(fullScriptText) + '">复制话术</button>'
+            : '') +
+        '</div>' +
+        (flags.length
+          ? '<div class="intel-subsection"><div class="intel-subsection-title is-warn">废标红线 / 关键注意事项</div><ul class="intel-list">' +
+              flags.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') +
+            '</ul></div>'
+          : '') +
+        (hints.length
+          ? '<div class="intel-subsection"><div class="intel-subsection-title">初创拿分与报价策略</div><ul class="intel-list">' +
+              hints.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') +
+            '</ul></div>'
+          : '') +
+        (scripts.length
+          ? '<div class="intel-subsection"><div class="intel-subsection-title">首次致电采购人参考话术</div><div class="call-script-box">' +
+              scripts.map(function (s, i) { return '<p><strong>' + (i + 1) + '.</strong> ' + escapeHtml(s) + '</p>'; }).join('') +
+            '</div></div>'
+          : '') +
+      '</div>'
+    );
+  }
+
+  function buildRelatedAwardsHtml(t) {
+    if (!Array.isArray(state.awards) || !state.awards.length) return '';
+    const pName = (t.purchaser && t.purchaser.name) || '';
+    const matches = state.awards.filter(function (aw) {
+      if (pName && aw.purchaser && aw.purchaser.indexOf(pName.slice(0, 6)) !== -1) return true;
+      if (t.is_qidong && aw.is_qidong) return true;
+      if (t.is_nantong && aw.is_nantong && aw.category === t.category) return true;
+      return false;
+    }).slice(0, 3);
+    if (!matches.length) return '';
+
+    const rows = matches.map(function (aw) {
+      return (
+        '<div class="related-award-row">' +
+          '<a href="' + escapeHtml(aw.source_url || '#') + '" target="_blank" rel="noopener noreferrer" style="font-weight:600;color:#0F172A;">' +
+            escapeHtml(aw.title) +
+          '</a>' +
+          '<div class="related-award-meta">' +
+            '<span>成交价：<strong class="mono" style="color:#057A55;">' + escapeHtml(aw.win_amount_text || '详见原文') + '</strong></span>' +
+            '<span>中标方：' + escapeHtml(aw.winner || '详见原文') + '</span>' +
+            '<span class="mono">' + escapeHtml(aw.award_date || '') + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="related-awards-box">' +
+        '<div class="intel-subsection-title" style="color:#92400E;margin-bottom:4px;">同区域 / 同类项目历史成交价参考</div>' +
+        rows +
+      '</div>'
+    );
+  }
+
+  function formatIcsDate(dateObj) {
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    return (
+      dateObj.getFullYear() +
+      pad(dateObj.getMonth() + 1) +
+      pad(dateObj.getDate()) +
+      'T' +
+      pad(dateObj.getHours()) +
+      pad(dateObj.getMinutes()) +
+      '00'
+    );
+  }
+
+  function escapeIcsText(s) {
+    return String(s || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
+
+  function exportTenderIcs(tender) {
+    if (!tender) return;
+    const mDate = String(tender.deadline_date || '').match(/(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);
+    const now = new Date();
+    let deadlineDt;
+    if (mDate) {
+      deadlineDt = new Date(
+        Number(mDate[1]),
+        Number(mDate[2]) - 1,
+        Number(mDate[3]),
+        mDate[4] ? Number(mDate[4]) : 9,
+        mDate[5] ? Number(mDate[5]) : 30
+      );
+    } else {
+      deadlineDt = new Date(now.getTime() + 7 * 86400000);
+      deadlineDt.setHours(9, 30, 0, 0);
+    }
+
+    const prepDt = new Date(deadlineDt.getTime() - 2 * 86400000);
+    prepDt.setHours(10, 0, 0, 0);
+    const stamp = formatIcsDate(now);
+    const phoneInfo = (tender.purchaser && tender.purchaser.contact_phone) ? ('联系人电话：' + tender.purchaser.contact_phone) : '';
+    const desc = [
+      '采购单位：' + ((tender.purchaser && tender.purchaser.name) || '详见公告'),
+      '预算：' + (tender.budget_text || '详见正文'),
+      phoneInfo,
+      '官网链接：' + (tender.source_url || '')
+    ].filter(Boolean).join('\n');
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//JZH Software Tender Radar//CN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + tender.id + '-prep@jzh-radar',
+      'DTSTAMP:' + stamp,
+      'DTSTART:' + formatIcsDate(prepDt),
+      'DTEND:' + formatIcsDate(new Date(prepDt.getTime() + 3600000)),
+      'SUMMARY:' + escapeIcsText('[标书核查/邮寄] ' + tender.title),
+      'DESCRIPTION:' + escapeIcsText('距截标仅剩2天！请核对盖章、报价单及邮寄/CA加密上传。\n' + desc),
+      'END:VEVENT',
+      'BEGIN:VEVENT',
+      'UID:' + tender.id + '-deadline@jzh-radar',
+      'DTSTAMP:' + stamp,
+      'DTSTART:' + formatIcsDate(deadlineDt),
+      'DTEND:' + formatIcsDate(new Date(deadlineDt.getTime() + 3600000)),
+      'SUMMARY:' + escapeIcsText('[投标截止] ' + tender.title),
+      'DESCRIPTION:' + escapeIcsText(desc),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = tender.id + '-投标日历提醒.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast('已生成 .ics 日历文件（含截标前2天检查 + 正式截标提醒）');
+  }
+
+  function switchToolsTab(tabName) {
+    state.toolsTab = tabName || 'awards';
+    document.querySelectorAll('[data-tools-tab]').forEach(function (btn) {
+      const active = btn.getAttribute('data-tools-tab') === state.toolsTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    ['awards', 'analyzer', 'portals'].forEach(function (k) {
+      const panel = document.getElementById('tools-panel-' + k);
+      if (panel) panel.hidden = k !== state.toolsTab;
+    });
+  }
+
+  function renderAwardsView() {
+    const countEl = document.getElementById('tools-awards-count');
+    const summaryEl = document.getElementById('awards-summary-strip');
+    const gridEl = document.getElementById('awards-list-container');
+    if (countEl) countEl.textContent = String(state.awards.length || 0);
+    if (!gridEl) return;
+
+    const kw = (state.awardsKeyword || '').trim().toLowerCase();
+    const filtered = state.awards.filter(function (aw) {
+      if (state.awardsRegion === 'qidong' && !aw.is_qidong) return false;
+      if (state.awardsRegion === 'nantong' && !aw.is_nantong) return false;
+      if (state.awardsRegion === 'shzj' && aw.province === '江苏') return false;
+      if (kw) {
+        const hay = [aw.title, aw.winner, aw.purchaser, aw.region_label, aw.category].join(' ').toLowerCase();
+        if (hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+
+    const priced = filtered.filter(function (a) { return typeof a.win_amount_wan === 'number' && a.win_amount_wan > 0; });
+    const avgWan = priced.length
+      ? (priced.reduce(function (s, a) { return s + a.win_amount_wan; }, 0) / priced.length).toFixed(1)
+      : '--';
+    const qdCount = state.awards.filter(function (a) { return a.is_qidong; }).length;
+
+    if (summaryEl) {
+      summaryEl.innerHTML =
+        '<span class="saved-stat-chip">总情报<strong>' + state.awards.length + '</strong></span>' +
+        '<span class="saved-stat-chip">启东本地<strong>' + qdCount + '</strong></span>' +
+        '<span class="saved-stat-chip">当前均价<strong class="mono">' + (avgWan === '--' ? '--' : (avgWan + '万')) + '</strong></span>';
+    }
+
+    document.querySelectorAll('[data-award-region]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-award-region') === state.awardsRegion);
+    });
+
+    if (!filtered.length) {
+      gridEl.innerHTML = '<div class="empty-state-card" style="grid-column:1/-1;"><h3>暂无匹配的历史成交记录</h3><p>可切换为「全部地区」或清空搜索词查看启东、南通及沪浙软件中标报价参考。</p></div>';
+      return;
+    }
+
+    gridEl.innerHTML = filtered.map(function (aw) {
+      return (
+        '<article class="award-card' + (aw.is_qidong ? ' is-home' : '') + '">' +
+          '<div class="award-card-head">' +
+            '<span class="badge ' + (aw.is_qidong ? 'badge-qidong' : 'badge-region') + '">' + escapeHtml(aw.region_label || '江浙沪') + '</span>' +
+            '<span class="mono">' + escapeHtml(aw.award_date || '') + '</span>' +
+          '</div>' +
+          '<h3 class="award-card-title">' + escapeHtml(aw.title) + '</h3>' +
+          '<div class="award-price-row">' +
+            '<span style="font-size:0.76rem;color:#64748B;">中标 / 成交金额</span>' +
+            '<span class="award-price-val">' + escapeHtml(aw.win_amount_text || '详见原文') + '</span>' +
+          '</div>' +
+          '<div class="award-meta-lines">' +
+            '<div>中标供应商：<span class="award-winner-name">' + escapeHtml(aw.winner || '详见原文') + '</span></div>' +
+            '<div>采购单位：' + escapeHtml(aw.purchaser || '详见原文') + '</div>' +
+          '</div>' +
+          '<a href="' + escapeHtml(aw.source_url || '#') + '" target="_blank" rel="noopener noreferrer" style="margin-top:auto;font-size:0.8rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;">' +
+            '<span>查看官方成交公告</span>' + ICONS.external +
+          '</a>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  // Client-side pure-JS DOCX XML reader using native DecompressionStream('deflate-raw')
+  async function parseDocxArrayBuffer(buf) {
+    const view = new DataView(buf);
+    let offset = 0;
+    while (offset + 30 <= view.byteLength) {
+      const sig = view.getUint32(offset, true);
+      if (sig !== 0x04034b50) break;
+      const method = view.getUint16(offset + 8, true);
+      const compSize = view.getUint32(offset + 18, true);
+      const nameLen = view.getUint16(offset + 26, true);
+      const extraLen = view.getUint16(offset + 28, true);
+      const nameBytes = new Uint8Array(buf, offset + 30, nameLen);
+      const fileName = new TextDecoder('utf-8').decode(nameBytes);
+      const dataStart = offset + 30 + nameLen + extraLen;
+      const dataEnd = dataStart + compSize;
+      if (fileName === 'word/document.xml' && compSize > 0 && dataEnd <= view.byteLength) {
+        const compBytes = new Uint8Array(buf, dataStart, compSize);
+        let xmlBytes = compBytes;
+        if (method === 8) {
+          if (typeof DecompressionStream === 'undefined') {
+            throw new Error('当前浏览器版本暂不支持直接解压 .docx，请打开 Word 复制正文粘贴至下方文本框');
+          }
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(compBytes);
+          writer.close();
+          const outBuf = await new Response(ds.readable).arrayBuffer();
+          xmlBytes = new Uint8Array(outBuf);
+        }
+        const xmlStr = new TextDecoder('utf-8').decode(xmlBytes);
+        const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+        const paras = [];
+        const pNodes = xmlDoc.getElementsByTagName('w:p');
+        for (let i = 0; i < pNodes.length; i++) {
+          const tNodes = pNodes[i].getElementsByTagName('w:t');
+          let line = '';
+          for (let j = 0; j < tNodes.length; j++) {
+            line += tNodes[j].textContent || '';
+          }
+          if (line.trim()) paras.push(line.trim());
+        }
+        return paras.join('\n');
+      }
+      if (compSize === 0) break;
+      offset = dataEnd;
+    }
+    throw new Error('未在 .docx 文件中解析出有效正文，请直接复制内容粘贴分析');
+  }
+
+  function analyzeTenderText(rawText) {
+    const text = String(rawText || '').trim();
+    const out = document.getElementById('doc-analysis-result');
+    if (!out) return;
+    if (text.length < 20) {
+      showToast('请先选择 .docx / .txt 文件，或粘贴至少 20 个字的招标正文', 'amber');
+      return;
+    }
+
+    const mBudget = text.match(/(?:预算金额|采购预算|最高限价|控制价)[：:\s（(人民币）)约]*([0-9,.]+)\s*(万元|万|元)/);
+    const budgetStr = mBudget ? (mBudget[1] + ' ' + mBudget[2]) : '未显式写明（请查报价表）';
+    const mDeadline = text.match(/(?:投标截止时间|响应文件(?:提交|递交)截止时间|截止时间|开标时间)(?:[（(][^）)]{0,24}[）)])?[：:\s至为]*([2][0][2][5-9][-年/.][01]?\d[-月/.][0-3]?\d(?:日)?(?:\s*[0-2]?\d[:：点时][0-5]\d分?)?)/);
+    const deadlineStr = mDeadline ? mDeadline[1] : '未识别到明确日期';
+    const mPhone = text.match(/(?:0\d{2,3}[-\s]?\d{7,8}|1[3-9]\d{9})/);
+    const submitMode = /仅限邮寄|不接收现场/.test(text) ? '仅限邮寄递交（注意提前2~3天寄出）' : (/不见面|苏采云|政采云|电子/.test(text) ? '线上电子化不见面开标' : '见递交章节说明');
+
+    const lines = text.split(/[\n。；]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 6; });
+    const redlines = lines.filter(function (s) { return /★|▲|实质性|废标|无效|不接受联合体|不得转包|不得分包|逾期/.test(s); }).slice(0, 8);
+    const quals = lines.filter(function (s) { return /中小企业|小微|软著|著作权|ISO|CMMI|业绩|营业执照|本地|价格分|技术分|评分/.test(s); }).slice(0, 8);
+
+    const hasHeavy = /CMMI|涉密|电子与智能化工程专业承包/.test(text);
+    const hasSme = /专门面向中小|小微企业/.test(text) && !/非专门面向中小/.test(text);
+    const advice = hasHeavy
+      ? '检测到可能包含较重专项资质要求，建议先核实是“资格硬门槛（否决项）”还是“仅评分加分项”。'
+      : (hasSme
+        ? '检测到专门面向中小微企业，大型企业无法参与！初创软件团队可直接准备中小企业声明函与针对性方案冲刺。'
+        : '暂未检测到极端重资质门槛，建议重点核查下方废标红线条款，并优先准备系统原型截图与本地快速响应承诺。');
+
+    out.hidden = false;
+    out.innerHTML =
+      '<div class="analyzer-panel">' +
+        '<h3>1. 核心概况速览</h3>' +
+        '<div class="analyzer-kv-list">' +
+          '<div class="analyzer-kv-row"><span class="analyzer-kv-label">识别预算/限价</span><span class="analyzer-kv-val mono">' + escapeHtml(budgetStr) + '</span></div>' +
+          '<div class="analyzer-kv-row"><span class="analyzer-kv-label">响应截止时间</span><span class="analyzer-kv-val mono">' + escapeHtml(deadlineStr) + '</span></div>' +
+          '<div class="analyzer-kv-row"><span class="analyzer-kv-label">递交方式</span><span class="analyzer-kv-val">' + escapeHtml(submitMode) + '</span></div>' +
+          '<div class="analyzer-kv-row"><span class="analyzer-kv-label">识别联系电话</span><span class="analyzer-kv-val mono">' + escapeHtml(mPhone ? mPhone[0] : '未识别到电话') + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="analyzer-panel is-emerald">' +
+        '<h3>2. 初创团队投标判断建议</h3>' +
+        '<p style="margin:0;font-size:0.86rem;line-height:1.65;color:#065F46;">' + escapeHtml(advice) + '</p>' +
+        '<div style="margin-top:10px;font-size:0.78rem;color:#475569;">共扫描 <strong>' + text.length + '</strong> 字，提取 <strong>' + redlines.length + '</strong> 条红线提示、<strong>' + quals.length + '</strong> 条资质/评分线索。</div>' +
+      '</div>' +
+      '<div class="analyzer-panel is-warn">' +
+        '<h3>3. 废标红线与实质性条款（务必逐条响应）</h3>' +
+        (redlines.length
+          ? '<ul class="intel-list">' + redlines.map(function (r) { return '<li>' + escapeHtml(r.slice(0, 120)) + '</li>'; }).join('') + '</ul>'
+          : '<p style="margin:0;font-size:0.83rem;color:#64748B;">未在文本中检测到 ★/废标/不得转包 等高危关键词，仍请仔细核对封标密封与截止时间要求。</p>') +
+      '</div>' +
+      '<div class="analyzer-panel">' +
+        '<h3>4. 资格门槛与评分权重线索</h3>' +
+        (quals.length
+          ? '<ul class="intel-list">' + quals.map(function (q) { return '<li>' + escapeHtml(q.slice(0, 120)) + '</li>'; }).join('') + '</ul>'
+          : '<p style="margin:0;font-size:0.83rem;color:#64748B;">未匹配到明显评分/资质关键字，请重点关注正文附件中的评审方法表格。</p>') +
+      '</div>';
+  }
+
+  /* ==========================================================================
      8. CLOUD LIVE FETCH (`./data/tenders.json?t=...`)
      ========================================================================== */
 
@@ -2071,6 +2535,7 @@
     state.filters.barrier = 'all';
     state.filters.sort = 'score_desc';
     state.filters.onlyBiddable = true;
+    state.filters.onlyWatchword = false;
 
     const kwInp = document.getElementById('filter-keyword');
     const clearBtn = document.getElementById('btn-clear-search');
@@ -2079,6 +2544,7 @@
     const barSel = document.getElementById('filter-barrier');
     const sortSel = document.getElementById('filter-sort');
     const onlyBiddableChk = document.getElementById('toggle-only-biddable');
+    const onlyWatchChk = document.getElementById('toggle-only-watchword');
 
     if (kwInp) kwInp.value = '';
     if (clearBtn) clearBtn.hidden = true;
@@ -2087,6 +2553,7 @@
     if (barSel) barSel.value = 'all';
     if (sortSel) sortSel.value = 'score_desc';
     if (onlyBiddableChk) onlyBiddableChk.checked = true;
+    if (onlyWatchChk) onlyWatchChk.checked = false;
 
     populateDynamicFilterOptions();
     renderMastheadAndBadges();
@@ -2481,6 +2948,86 @@
       });
     }
 
+    const awardsSearch = document.getElementById('awards-search-input');
+    if (awardsSearch) {
+      awardsSearch.addEventListener('input', function () {
+        state.awardsKeyword = awardsSearch.value;
+        renderAwardsView();
+      });
+    }
+
+    const watchInput = document.getElementById('watchword-input');
+    const btnAddWatch = document.getElementById('btn-add-watchword');
+    if (btnAddWatch && watchInput) {
+      btnAddWatch.addEventListener('click', function () {
+        addWatchword(watchInput.value);
+        watchInput.value = '';
+      });
+      watchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addWatchword(watchInput.value);
+          watchInput.value = '';
+        }
+      });
+    }
+
+    const onlyWatchChk = document.getElementById('toggle-only-watchword');
+    if (onlyWatchChk) {
+      onlyWatchChk.addEventListener('change', function () {
+        state.filters.onlyWatchword = onlyWatchChk.checked;
+        renderTenderListAndInspector();
+      });
+    }
+
+    const docFileInput = document.getElementById('doc-file-input');
+    const docStatus = document.getElementById('doc-file-status');
+    const docPaste = document.getElementById('doc-paste-input');
+    if (docFileInput) {
+      docFileInput.addEventListener('change', function () {
+        const f = docFileInput.files && docFileInput.files[0];
+        if (!f) return;
+        if (docStatus) docStatus.textContent = '正在本地读取：' + f.name + '...';
+        const lowerName = f.name.toLowerCase();
+        if (lowerName.endsWith('.docx')) {
+          f.arrayBuffer().then(parseDocxArrayBuffer).then(function (txt) {
+            if (docPaste) docPaste.value = txt;
+            if (docStatus) docStatus.textContent = '已解析：' + f.name + '（' + txt.length + ' 字）';
+            analyzeTenderText(txt);
+          }).catch(function (err) {
+            if (docStatus) docStatus.textContent = '解析失败：' + (err && err.message ? err.message : '请改用复制粘贴');
+            showToast((err && err.message) || '文件解析失败，请复制正文粘贴', 'amber');
+          });
+        } else {
+          f.text().then(function (txt) {
+            if (docPaste) docPaste.value = txt;
+            if (docStatus) docStatus.textContent = '已读取：' + f.name + '（' + txt.length + ' 字）';
+            analyzeTenderText(txt);
+          }).catch(function () {
+            if (docStatus) docStatus.textContent = '读取失败，请直接复制粘贴正文';
+          });
+        }
+      });
+    }
+
+    const btnAnalyzeDoc = document.getElementById('btn-analyze-doc');
+    if (btnAnalyzeDoc && docPaste) {
+      btnAnalyzeDoc.addEventListener('click', function () {
+        analyzeTenderText(docPaste.value);
+      });
+    }
+
+    const btnClearDoc = document.getElementById('btn-clear-doc');
+    if (btnClearDoc) {
+      btnClearDoc.addEventListener('click', function () {
+        if (docPaste) docPaste.value = '';
+        if (docFileInput) docFileInput.value = '';
+        if (docStatus) docStatus.textContent = '未选择文件（也支持直接粘贴正文）';
+        const out = document.getElementById('doc-analysis-result');
+        if (out) { out.hidden = true; out.innerHTML = ''; }
+      });
+    }
+
     const closeSheetBtn = document.getElementById('btn-close-sheet');
     const backdrop = document.getElementById('detail-modal-backdrop');
     if (closeSheetBtn) closeSheetBtn.addEventListener('click', closeDetailSheet);
@@ -2622,6 +3169,45 @@
         return;
       }
 
+      const copyScriptBtn = e.target.closest('[data-copy-script]');
+      if (copyScriptBtn) {
+        copyToClipboard(copyScriptBtn.getAttribute('data-copy-script'), '首次致电参考话术');
+        return;
+      }
+
+      const exportIcsBtn = e.target.closest('[data-export-ics]');
+      if (exportIcsBtn) {
+        const tid = exportIcsBtn.getAttribute('data-export-ics');
+        const found = state.tenders.find(function (x) { return x.id === tid; });
+        exportTenderIcs(found);
+        return;
+      }
+
+      const quickWatchBtn = e.target.closest('[data-quick-watchword]');
+      if (quickWatchBtn) {
+        addWatchword(quickWatchBtn.getAttribute('data-quick-watchword'));
+        return;
+      }
+
+      const remWatchBtn = e.target.closest('[data-remove-watchword]');
+      if (remWatchBtn) {
+        removeWatchword(remWatchBtn.getAttribute('data-remove-watchword'));
+        return;
+      }
+
+      const toolsTabBtn = e.target.closest('[data-tools-tab]');
+      if (toolsTabBtn) {
+        switchToolsTab(toolsTabBtn.getAttribute('data-tools-tab'));
+        return;
+      }
+
+      const awardRegionBtn = e.target.closest('[data-award-region]');
+      if (awardRegionBtn) {
+        state.awardsRegion = awardRegionBtn.getAttribute('data-award-region') || 'all';
+        renderAwardsView();
+        return;
+      }
+
       const saveNoteBtn = e.target.closest('[data-save-note]');
       if (saveNoteBtn) {
         const tid = saveNoteBtn.getAttribute('data-save-note');
@@ -2679,6 +3265,11 @@
 
   function init() {
     bindEvents();
+
+    // Register lightweight PWA Service Worker on HTTPS / localhost only
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }
 
     const session = window.JZHAuth ? window.JZHAuth.getSession() : null;
     if (session) {
