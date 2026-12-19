@@ -104,6 +104,13 @@
     ignored: { label: '暂忽略 · 归档隐藏', short: '已忽略' }
   };
 
+  const LEAD_OWNER_META = {
+    '': { label: '负责人：未认领', short: '未认领' },
+    yff: { label: '负责人：yff', short: 'yff' },
+    nzy: { label: '负责人：nzy', short: 'nzy' },
+    both: { label: '双方协同跟进', short: '协同' }
+  };
+
   const NANTONG_DISTRICTS = ['启东', '海门', '崇川', '通州', '如东', '如皋', '海安', '南通经济技术开发区', '苏锡通', '通州湾'];
   const CROSS_RIVER_1H_KEYWORDS = ['崇明', '太仓', '常熟', '昆山', '张家港', '宝山', '浦东', '嘉定', '杨浦'];
   const SUNAN_KEYWORDS = ['苏州', '无锡', '常州', '江阴', '宜兴', '溧阳', '吴江', '吴中', '相城', '虎丘'];
@@ -197,7 +204,12 @@
 
     changeFilter: 'all',
     savedFilter: 'active',
+    savedOwnerFilter: 'all',
     portalKeyword: '',
+
+    cloudMode: false,
+    cloudSyncing: false,
+    prefsSyncTimer: null,
 
     leads: {},
     readChanges: new Set()
@@ -372,12 +384,14 @@
     try {
       localStorage.setItem(scopedStorageKey(STORAGE_KEYS.WATCHWORDS), JSON.stringify(state.watchwords));
     } catch (_) {}
+    schedulePrefsSync();
   }
 
   function saveProfile() {
     try {
       localStorage.setItem(scopedStorageKey(STORAGE_KEYS.PROFILE), JSON.stringify(state.profile));
     } catch (_) {}
+    schedulePrefsSync();
   }
 
   function saveLeads() {
@@ -390,6 +404,194 @@
     try {
       localStorage.setItem(scopedStorageKey(STORAGE_KEYS.READ_CHANGES), JSON.stringify(Array.from(state.readChanges)));
     } catch (_) {}
+    schedulePrefsSync();
+  }
+
+  function formatShortIso(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return mm + '-' + dd + ' ' + hh + ':' + mi;
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function buildOwnerOptionsHtml(owner) {
+    const val = owner || '';
+    return ['', 'yff', 'nzy', 'both'].map(function (k) {
+      const sel = val === k ? ' selected' : '';
+      return '<option value="' + k + '"' + sel + '>' + escapeHtml(LEAD_OWNER_META[k].label) + '</option>';
+    }).join('');
+  }
+
+  function buildOwnerChipHtml(lead) {
+    if (!lead || !lead.owner) return '';
+    const meta = LEAD_OWNER_META[lead.owner];
+    if (!meta) return '';
+    return '<span class="lead-owner-chip is-' + escapeHtml(lead.owner) + '">负责: ' + escapeHtml(meta.short) + '</span>';
+  }
+
+  function updateCloudPill(status, labelText) {
+    const pill = document.getElementById('cloud-sync-pill');
+    const lbl = document.getElementById('cloud-sync-label');
+    if (!pill || !lbl) return;
+    pill.classList.remove('is-offline', 'is-syncing');
+    if (status === 'syncing') {
+      pill.classList.add('is-syncing');
+      lbl.textContent = labelText || '同步中';
+    } else if (status === 'online') {
+      lbl.textContent = labelText || '云端协作';
+    } else {
+      pill.classList.add('is-offline');
+      lbl.textContent = labelText || '离线模式';
+    }
+  }
+
+  function schedulePrefsSync() {
+    if (!window.JZHAuth || !window.JZHAuth.isCloudMode() || !state.currentUser) return;
+    if (state.prefsSyncTimer) clearTimeout(state.prefsSyncTimer);
+    state.prefsSyncTimer = setTimeout(function () {
+      window.JZHAuth.apiFetch('/api/collab/prefs', {
+        method: 'PUT',
+        body: {
+          profile: state.profile,
+          watchwords: state.watchwords,
+          readChanges: Array.from(state.readChanges)
+        }
+      }).then(function (res) {
+        if (res.ok) {
+          state.cloudMode = true;
+          updateCloudPill('online', '云端协作');
+        } else if (res.networkError) {
+          state.cloudMode = false;
+          updateCloudPill('offline', '离线暂存');
+        }
+      });
+    }, 600);
+  }
+
+  function pushLeadToCloud(tenderId, leadObj) {
+    if (!window.JZHAuth || !window.JZHAuth.isCloudMode() || !state.currentUser) return;
+    const payload = leadObj
+      ? { status: leadObj.status || '', owner: leadObj.owner || '', note: leadObj.note || '' }
+      : { status: '', owner: '', note: '' };
+    updateCloudPill('syncing', '同步中');
+    window.JZHAuth.apiFetch('/api/collab/leads/' + encodeURIComponent(tenderId), {
+      method: 'PUT',
+      body: payload
+    }).then(function (res) {
+      if (res.ok) {
+        state.cloudMode = true;
+        updateCloudPill('online', '云端协作');
+        if (res.data && res.data.lead) {
+          state.leads[tenderId] = res.data.lead;
+          saveLeads();
+          renderSavedView();
+        }
+      } else if (res.networkError) {
+        state.cloudMode = false;
+        updateCloudPill('offline', '离线暂存');
+        showToast('网络波动，已暂存本地（恢复联网后自动同步）', 'amber');
+      } else if (res.status === 401) {
+        lockToAuthGate('登录凭证已过期，请重新登录');
+      }
+    });
+  }
+
+  async function syncCloudCollabState(showFeedback) {
+    if (!window.JZHAuth || !window.JZHAuth.isCloudMode() || !state.currentUser) {
+      state.cloudMode = false;
+      updateCloudPill('offline', '离线模式');
+      return;
+    }
+    if (state.cloudSyncing) return;
+    state.cloudSyncing = true;
+    updateCloudPill('syncing', '同步中');
+
+    try {
+      const res = await window.JZHAuth.apiFetch('/api/collab/state', { method: 'GET' });
+      if (res.status === 401) {
+        state.cloudSyncing = false;
+        lockToAuthGate('登录凭证已过期，请重新登录');
+        return;
+      }
+      if (!res.ok || !res.data) {
+        state.cloudMode = false;
+        updateCloudPill('offline', '离线模式');
+        if (showFeedback) showToast('暂无法连接云端协作服务，当前使用本地缓存', 'amber');
+        return;
+      }
+
+      state.cloudMode = true;
+      updateCloudPill('online', '云端协作');
+
+      const remoteLeads = (res.data.leads && typeof res.data.leads === 'object') ? res.data.leads : {};
+      const localOnlyIds = [];
+      Object.keys(state.leads).forEach(function (tid) {
+        const l = state.leads[tid];
+        if (!remoteLeads[tid] && l && (l.status || l.note || l.owner)) {
+          localOnlyIds.push(tid);
+        }
+      });
+
+      state.leads = Object.assign({}, state.leads, remoteLeads);
+      // 保留本地独有的旧跟进记录并静默补推至云端，确保历史数据不丢
+      localOnlyIds.forEach(function (tid) {
+        const l = state.leads[tid];
+        window.JZHAuth.apiFetch('/api/collab/leads/' + encodeURIComponent(tid), {
+          method: 'PUT',
+          body: { status: l.status || '', owner: l.owner || '', note: l.note || '' }
+        }).catch(function () {});
+      });
+      try {
+        localStorage.setItem(scopedStorageKey(STORAGE_KEYS.LEADS), JSON.stringify(state.leads));
+      } catch (_) {}
+
+      const remotePrefs = res.data.prefs;
+      if (remotePrefs) {
+        if (remotePrefs.profile && remotePrefs.profile.certs) {
+          state.profile.certs = Object.assign({}, state.profile.certs, remotePrefs.profile.certs);
+          if (BUDGET_MODE_LABELS[remotePrefs.profile.budgetMode]) {
+            state.profile.budgetMode = remotePrefs.profile.budgetMode;
+          }
+          try {
+            localStorage.setItem(scopedStorageKey(STORAGE_KEYS.PROFILE), JSON.stringify(state.profile));
+          } catch (_) {}
+        }
+        if (Array.isArray(remotePrefs.watchwords)) {
+          state.watchwords = remotePrefs.watchwords.map(function (w) { return String(w || '').trim(); }).filter(Boolean);
+          try {
+            localStorage.setItem(scopedStorageKey(STORAGE_KEYS.WATCHWORDS), JSON.stringify(state.watchwords));
+          } catch (_) {}
+        }
+        if (Array.isArray(remotePrefs.readChanges)) {
+          state.readChanges = new Set(remotePrefs.readChanges);
+          try {
+            localStorage.setItem(scopedStorageKey(STORAGE_KEYS.READ_CHANGES), JSON.stringify(remotePrefs.readChanges));
+          } catch (_) {}
+        }
+      } else {
+        schedulePrefsSync();
+      }
+
+      if (state.tenders.length) {
+        recomputeAllScores();
+        renderAll();
+      } else {
+        renderMastheadAndBadges();
+      }
+      if (showFeedback) {
+        showToast('已同步云端最新团队跟进与批注（共 ' + Object.keys(remoteLeads).length + ' 条）');
+      }
+    } finally {
+      state.cloudSyncing = false;
+    }
   }
 
   function extractDialablePhone(phoneStr) {
@@ -1520,13 +1722,23 @@
          '</div>')
       : '';
 
+    const ownerMetaText = (lead.updatedBy || lead.updatedAt)
+      ? ('由 ' + escapeHtml(lead.updatedBy || state.currentUser || '成员') + (lead.updatedAt ? (' 更新于 ' + escapeHtml(formatShortIso(lead.updatedAt))) : ''))
+      : '';
+
     const noteEditorHtml = includeNoteEditor
       ? ('<div class="lead-note-box">' +
-           '<label class="detail-kv-label" for="note-' + escapeHtml(t.id) + '">电话沟通与投标备忘录（自动保存在本机）：</label>' +
-           '<div class="lead-note-row">' +
-             '<input type="text" id="note-' + escapeHtml(t.id) + '" class="lead-note-input" data-note-input="' + escapeHtml(t.id) + '" value="' + escapeHtml(lead.note || '') + '" placeholder="例如：已致电询问需求细节、准备磋商演示原型..." />' +
-             '<button type="button" class="btn-save-note" data-save-note="' + escapeHtml(t.id) + '">保存备忘</button>' +
+           '<div class="lead-collab-row" style="margin-top:0;margin-bottom:6px;">' +
+             '<label class="detail-kv-label" for="note-' + escapeHtml(t.id) + '">团队跟进备忘与分工（云端实时共享）：</label>' +
+             '<select class="lead-owner-select' + (lead.owner ? ' has-owner' : '') + '" data-owner-select="' + escapeHtml(t.id) + '" aria-label="指派跟进负责人">' +
+               buildOwnerOptionsHtml(lead.owner) +
+             '</select>' +
            '</div>' +
+           '<div class="lead-note-row">' +
+             '<input type="text" id="note-' + escapeHtml(t.id) + '" class="lead-note-input" data-note-input="' + escapeHtml(t.id) + '" value="' + escapeHtml(lead.note || '') + '" placeholder="记录致电反馈、准备演示原型或分工安排..." />' +
+             '<button type="button" class="btn-save-note" data-save-note="' + escapeHtml(t.id) + '">保存并同步</button>' +
+           '</div>' +
+           (ownerMetaText ? '<div class="lead-meta-badge" style="margin-top:5px;">' + ownerMetaText + '</div>' : '') +
          '</div>')
       : '';
 
@@ -1547,6 +1759,7 @@
                 (t.qualifications.sme_exclusive ? '<span class="badge badge-sme">专门面向中小微</span>' : '') +
                 (t.is_today_new ? '<span class="badge badge-new">今日新增</span>' : '') +
                 (t.has_change ? '<span class="badge badge-changed">' + ICONS.bolt + '<span>有更正/延期</span></span>' : '') +
+                buildOwnerChipHtml(lead) +
                 ((lv.matchedWatchwords && lv.matchedWatchwords.length)
                   ? '<span class="watchword-hit-badge">哨兵命中: ' + escapeHtml(lv.matchedWatchwords.slice(0, 2).join('/')) + '</span>'
                   : '') +
@@ -1779,10 +1992,18 @@
 
         '<div class="lead-note-box" style="margin-top:14px;">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
-            '<strong style="font-size:0.82rem;color:#0F172A;display:inline-flex;align-items:center;gap:5px;">' + ICONS.bookmark + '<span>我的跟进阶段与联络备忘</span></strong>' +
+            '<strong style="font-size:0.82rem;color:#0F172A;display:inline-flex;align-items:center;gap:5px;">' + ICONS.bookmark + '<span>团队跟进阶段、分工与联络备忘</span></strong>' +
             '<select class="lead-status-select' + (lead.status ? ' has-status' : '') + '" data-lead-select="' + escapeHtml(t.id) + '" aria-label="设置跟进状态">' +
               statusOptionsHtml +
             '</select>' +
+          '</div>' +
+          '<div class="lead-collab-row">' +
+            '<select class="lead-owner-select' + (lead.owner ? ' has-owner' : '') + '" data-owner-select="' + escapeHtml(t.id) + '" aria-label="指派跟进负责人">' +
+              buildOwnerOptionsHtml(lead.owner) +
+            '</select>' +
+            ((lead.updatedBy || lead.updatedAt)
+              ? '<span class="lead-meta-badge">由 ' + escapeHtml(lead.updatedBy || state.currentUser || '成员') + (lead.updatedAt ? (' 更新于 ' + escapeHtml(formatShortIso(lead.updatedAt))) : '') + '</span>'
+              : '<span class="lead-meta-badge">' + (state.cloudMode ? '保存后队友立即可见' : '当前离线暂存') + '</span>') +
           '</div>' +
           '<div class="lead-note-row">' +
             '<input type="text" class="lead-note-input" data-note-input="' + escapeHtml(t.id) + '" value="' + escapeHtml(lead.note || '') + '" placeholder="记录致电反馈、报名截止提醒或报价思路..." />' +
@@ -1947,12 +2168,26 @@
     document.querySelectorAll('#saved-stage-pills .sub-pill').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-saved-filter') === state.savedFilter);
     });
+    document.querySelectorAll('#saved-owner-pills .sub-pill').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-owner-filter') === state.savedOwnerFilter);
+    });
 
     const items = state.tenders.filter(function (t) {
-      const st = (state.leads[t.id] && state.leads[t.id].status) || '';
+      const lead = state.leads[t.id];
+      const st = (lead && lead.status) || '';
       if (!st) return false;
-      if (state.savedFilter === 'active') return st !== 'ignored';
-      return st === state.savedFilter;
+      if (state.savedFilter === 'active' && st === 'ignored') return false;
+      if (state.savedFilter !== 'active' && st !== state.savedFilter) return false;
+
+      const owner = (lead && lead.owner) || '';
+      if (state.savedOwnerFilter === 'mine') {
+        if (owner !== state.currentUser && owner !== 'both') return false;
+      } else if (state.savedOwnerFilter === 'partner') {
+        if (!owner || owner === state.currentUser) return false;
+      } else if (state.savedOwnerFilter === 'unassigned') {
+        if (owner) return false;
+      }
+      return true;
     });
 
     if (items.length === 0) {
@@ -2666,9 +2901,19 @@
     const loadingEl = document.getElementById('tender-loading-state');
     if (loadingEl) loadingEl.hidden = true;
 
-    if (showDefaultPwdHint && window.JZHAuth && window.JZHAuth.isUsingDefaultPassword(session.username)) {
+    // 异步连接 Cloudflare D1 云端协作与偏好同步
+    if (window.JZHAuth && window.JZHAuth.isCloudMode()) {
+      updateCloudPill('syncing', '同步中');
+      syncCloudCollabState(false);
+    } else {
+      updateCloudPill('offline', '离线模式');
+    }
+
+    const isDefault = Boolean(session.isDefaultPassword) ||
+      (!session.cloud && window.JZHAuth && window.JZHAuth.isUsingDefaultPassword(session.username));
+    if (showDefaultPwdHint && isDefault) {
       setTimeout(function () {
-        showToast('当前账号正在使用初始密码，建议点击顶部「修改密码」及时更新', 'amber');
+        showToast('当前账号正在使用初始密码，建议点击顶部「修改密码」及时更新（全设备生效）', 'amber');
       }, 650);
     }
   }
@@ -2681,6 +2926,13 @@
     closePwdModal();
 
     state.currentUser = null;
+    state.cloudMode = false;
+    state.cloudSyncing = false;
+    if (state.prefsSyncTimer) {
+      clearTimeout(state.prefsSyncTimer);
+      state.prefsSyncTimer = null;
+    }
+    updateCloudPill('offline', '离线模式');
     state.leads = {};
     state.readChanges = new Set();
     state.expandedCardQuals = new Set();
@@ -2720,21 +2972,33 @@
 
     const loginForm = document.getElementById('login-form');
     if (loginForm) {
-      loginForm.addEventListener('submit', function (e) {
+      loginForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!window.JZHAuth) return;
         const userInp = document.getElementById('login-username');
         const pwdInp = document.getElementById('login-password');
         const remInp = document.getElementById('login-remember');
         const errEl = document.getElementById('login-error');
+        const submitBtn = document.getElementById('btn-login-submit');
+        const submitSpan = submitBtn ? submitBtn.querySelector('span') : null;
 
-        const res = window.JZHAuth.login(
-          userInp ? userInp.value : '',
-          pwdInp ? pwdInp.value : '',
-          remInp ? remInp.checked : true
-        );
-        if (!res.ok) {
-          showInlineError(errEl, res.error || '登录失败，请重试');
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitSpan) submitSpan.textContent = '验证中...';
+
+        let res;
+        try {
+          res = await window.JZHAuth.loginAsync(
+            userInp ? userInp.value : '',
+            pwdInp ? pwdInp.value : '',
+            remInp ? remInp.checked : true
+          );
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitSpan) submitSpan.textContent = '登录进入商情终端';
+        }
+
+        if (!res || !res.ok) {
+          showInlineError(errEl, (res && res.error) || '登录失败，请重试');
           if (pwdInp) {
             pwdInp.value = '';
             pwdInp.focus();
@@ -2744,7 +3008,11 @@
         showInlineError(errEl, '');
         if (pwdInp) pwdInp.value = '';
         enterAuthenticatedApp(res, true);
-        showToast('登录成功，欢迎回来：' + res.username);
+        if (res.fallbackOffline) {
+          showToast('当前离线验证进入：' + res.username + '（恢复联网后自动同步协作）', 'amber');
+        } else {
+          showToast('云端登录成功，欢迎回来：' + res.username);
+        }
       });
     }
 
@@ -2764,31 +3032,64 @@
       });
     }
     if (pwdForm) {
-      pwdForm.addEventListener('submit', function (e) {
+      pwdForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!window.JZHAuth || !state.currentUser) return;
         const curInp = document.getElementById('pwd-current');
         const newInp = document.getElementById('pwd-new');
         const confirmInp = document.getElementById('pwd-confirm');
         const errEl = document.getElementById('pwd-error');
+        const saveBtn = document.getElementById('btn-submit-pwd');
 
-        const res = window.JZHAuth.changePassword(
-          state.currentUser,
-          curInp ? curInp.value : '',
-          newInp ? newInp.value : '',
-          confirmInp ? confirmInp.value : ''
-        );
-        if (!res.ok) {
-          showInlineError(errEl, res.error || '修改密码失败');
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = '同步保存中...';
+        }
+        let res;
+        try {
+          res = await window.JZHAuth.changePasswordAsync(
+            state.currentUser,
+            curInp ? curInp.value : '',
+            newInp ? newInp.value : '',
+            confirmInp ? confirmInp.value : ''
+          );
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '保存新密码';
+          }
+        }
+        if (!res || !res.ok) {
+          showInlineError(errEl, (res && res.error) || '修改密码失败');
           return;
         }
         closePwdModal();
-        showToast('密码修改成功！下次登录请使用新密码（当前设备生效）');
+        showToast(res.cloud
+          ? '密码已同步至云端！手机与电脑全部设备立即生效'
+          : '密码修改成功（当前离线模式，仅本机生效）');
       });
     }
     if (btnLogout) {
       btnLogout.addEventListener('click', function () {
         lockToAuthGate('已安全退出登录');
+      });
+    }
+
+    const cloudPill = document.getElementById('cloud-sync-pill');
+    if (cloudPill) {
+      cloudPill.addEventListener('click', function () {
+        if (window.JZHAuth && window.JZHAuth.isCloudMode()) {
+          syncCloudCollabState(true);
+        } else {
+          showToast('当前为离线模式，退出后重新联网登录即可开启云端协作', 'amber');
+        }
+      });
+    }
+
+    const btnRefreshCollab = document.getElementById('btn-refresh-collab');
+    if (btnRefreshCollab) {
+      btnRefreshCollab.addEventListener('click', function () {
+        syncCloudCollabState(true);
       });
     }
 
@@ -3160,6 +3461,13 @@
         return;
       }
 
+      const ownerFilterBtn = e.target.closest('[data-owner-filter]');
+      if (ownerFilterBtn) {
+        state.savedOwnerFilter = ownerFilterBtn.getAttribute('data-owner-filter') || 'all';
+        renderSavedView();
+        return;
+      }
+
       const copyPhoneBtn = e.target.closest('[data-copy-phone]');
       if (copyPhoneBtn) {
         copyToClipboard(
@@ -3214,12 +3522,14 @@
         const container = saveNoteBtn.closest('.lead-note-box');
         const inp = container ? container.querySelector('[data-note-input]') : null;
         if (tid && inp) {
-          const cur = state.leads[tid] || { status: 'starred', note: '' };
+          const cur = Object.assign({ status: 'starred', owner: '', note: '' }, state.leads[tid] || {});
           if (!cur.status) cur.status = 'starred';
           cur.note = inp.value.trim();
+          cur.updatedBy = state.currentUser || '';
           cur.updatedAt = new Date().toISOString();
           state.leads[tid] = cur;
           saveLeads();
+          pushLeadToCloud(tid, cur);
           renderMastheadAndBadges();
           renderTenderListAndInspector();
           renderSavedView();
@@ -3227,34 +3537,63 @@
             const t = state.tenders.find(function (x) { return x.id === tid; });
             document.getElementById('detail-sheet-body').innerHTML = buildDetailContentHtml(t, true);
           }
-          showToast('已保存跟进备忘（自动加入“我的跟进”）');
+          showToast(state.cloudMode ? '已保存并同步至云端（队友立即可见）' : '已保存跟进备忘（本地暂存）');
         }
         return;
       }
     });
 
     document.addEventListener('change', function (e) {
+      const ownerSel = e.target.closest('[data-owner-select]');
+      if (ownerSel) {
+        const tid = ownerSel.getAttribute('data-owner-select');
+        const nextOwner = ownerSel.value || '';
+        const cur = Object.assign({ status: '', owner: '', note: '' }, state.leads[tid] || {});
+        if (nextOwner && !cur.status) cur.status = 'starred';
+        cur.owner = nextOwner;
+        if (!cur.status && !cur.owner && !cur.note) {
+          delete state.leads[tid];
+          saveLeads();
+          pushLeadToCloud(tid, null);
+        } else {
+          cur.updatedBy = state.currentUser || '';
+          cur.updatedAt = new Date().toISOString();
+          state.leads[tid] = cur;
+          saveLeads();
+          pushLeadToCloud(tid, cur);
+        }
+        renderMastheadAndBadges();
+        renderTenderListAndInspector();
+        renderSavedView();
+        showToast(nextOwner ? ('已指派给：' + LEAD_OWNER_META[nextOwner].short) : '已取消负责人指派');
+        return;
+      }
+
       const sel = e.target.closest('[data-lead-select]');
       if (!sel) return;
       const tid = sel.getAttribute('data-lead-select');
       const nextStatus = sel.value;
-      const cur = state.leads[tid] || { status: '', note: '' };
+      const cur = Object.assign({ status: '', owner: '', note: '' }, state.leads[tid] || {});
 
-      if (!nextStatus && !cur.note) {
+      if (!nextStatus && !cur.note && !cur.owner) {
         delete state.leads[tid];
+        saveLeads();
+        pushLeadToCloud(tid, null);
       } else {
         cur.status = nextStatus;
+        cur.updatedBy = state.currentUser || '';
         cur.updatedAt = new Date().toISOString();
         state.leads[tid] = cur;
+        saveLeads();
+        pushLeadToCloud(tid, cur);
       }
-      saveLeads();
       renderMastheadAndBadges();
       renderGeoCounts();
       renderTenderListAndInspector();
       renderSavedView();
 
       if (nextStatus) {
-        showToast('已标记为「' + LEAD_STATUS_META[nextStatus].short + '」');
+        showToast('已标记为「' + LEAD_STATUS_META[nextStatus].short + '」' + (state.cloudMode ? '（已同步云端）' : ''));
       }
     });
   }

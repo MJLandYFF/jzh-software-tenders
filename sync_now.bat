@@ -10,6 +10,7 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+python scripts/notify_digest.py
 git add data/tenders.json data/tenders_bundle.js
 git diff --staged --quiet
 if errorlevel 1 (

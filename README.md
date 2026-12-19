@@ -53,4 +53,34 @@ jzh-software-tenders/
 ## 手动立即更新方式
 
 - **云端手动触发**：在 GitHub 仓库页面点击 `Actions` → `Daily JZH Tender Sync & Change Monitor` → `Run workflow`。
-- **本地一键同步**：在电脑上双击运行 `sync_now.bat`（或执行 `python scripts/fetch_tenders.py`）。
+- **本地一键同步**：在电脑上双击运行 `sync_now.bat`（会先执行 `fetch_tenders.py` 采集、再触发 `notify_digest.py` 晨报推送，最后自动提交推送至 GitHub Pages）。
+
+## 云端鉴权与双人实时协作（Cloudflare Workers + D1）
+
+- **云端 API 地址**：`https://jzh-tenders-api.evan1311427547.workers.dev`
+- **已部署能力**：
+  - 服务端加盐 SHA-256 密码校验 + HMAC-SHA256 签名令牌（`yff` / `nzy` 修改密码后手机与电脑全部设备立即生效）；
+  - 双人共享跟进台账（认领负责人 `yff` / `nzy` / 双方协同、状态流转、联络备忘实时互通与署名）；
+  - 个人偏好（资质校准、自定义哨兵词、已读变更）跨设备自动同步；
+  - 离线或网络波动时自动优雅降级至浏览器本地缓存。
+- **后端代码位置**：[`worker/src/index.js`](worker/src/index.js)、[`worker/schema.sql`](worker/schema.sql)、[`worker/wrangler.jsonc`](worker/wrangler.jsonc)。
+
+## 每日微信 / 邮件晨报推送配置
+
+复制 [`.env.example`](.env.example) 为 `.env`（已被 `.gitignore` 忽略，切勿提交密钥），按需填写以下任意通道即可：
+- **PushPlus 微信推送**：填入 `PUSHPLUS_TOKEN`
+- **Server酱 微信推送**：填入 `SERVERCHAN_KEY`
+- **企业微信 / 钉钉群机器人**：填入 `WECOM_WEBHOOK` 或 `DINGTALK_WEBHOOK`
+- **QQ 邮箱 / 通用 SMTP SSL**：填入 `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS`（授权码）/ `SMTP_TO`
+
+本地预览晨报效果（不外发）：
+```powershell
+python scripts/notify_digest.py --dry-run
+```
+
+## 本机每天早上自动更新（Windows 计划任务参考）
+
+若 GitHub Actions 处于账号限额或账单暂停状态，可在管理员 PowerShell 中运行以下命令创建每天 08:15 自动巡检并推送的任务（按需手动执行）：
+```powershell
+schtasks /create /tn "JZH_Tender_Daily_Sync" /tr "d:\AI-Factory\jzh-software-tenders\sync_now.bat" /sc daily /st 08:15
+```

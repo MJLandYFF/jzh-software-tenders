@@ -183,6 +183,10 @@
           </div>
 
           <div class="user-account-bar" aria-label="当前登录账号与安全操作">
+            <button type="button" class="cloud-sync-pill is-offline" id="cloud-sync-pill" title="点击同步云端双人协作状态与偏好">
+              <span class="cloud-dot" aria-hidden="true"></span>
+              <span id="cloud-sync-label">连接中</span>
+            </button>
             <span class="user-badge" title="当前登录账号">
               <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="5.2" r="2.5"/><path d="M3 13.5c0-2.4 2.2-4 5-4s5 1.6 5 4" stroke-linecap="round"/></svg>
               <span class="mono" id="current-user-name">--</span>
@@ -671,31 +675,47 @@
       <div class="section-hero-card">
         <div class="section-hero-top">
           <div>
-            <div class="section-eyebrow">LOCAL LEAD PIPELINE · 本地安全存储</div>
-            <h2 class="section-heading">我的投标跟进与电话联络台账</h2>
-            <p class="section-sub">收藏的标讯、跟进阶段（收藏 / 拟投标 / 已联系采购人 / 忽略）与电话沟通备忘均保存在您的手机/电脑本地浏览器中，刷新不丢失。</p>
+            <div class="section-eyebrow">TEAM CLOUD PIPELINE · yff / nzy 双人实时协作</div>
+            <h2 class="section-heading">团队投标跟进与电话联络台账</h2>
+            <p class="section-sub">收藏的标讯、跟进阶段、认领负责人与电话沟通备忘实时同步至云端数据库，yff 与 nzy 手机电脑多端互通共享（离线时自动降级本地暂存）。</p>
           </div>
-          <div class="saved-stats" id="saved-stats-bar"></div>
+          <div class="saved-hero-right">
+            <div class="saved-stats" id="saved-stats-bar"></div>
+            <button type="button" class="btn-secondary btn-refresh-collab" id="btn-refresh-collab">
+              <svg class="icon icon-refresh" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M16.5 10a6.5 6.5 0 11-1.9-4.6M16.5 3.8v3.8h-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>刷新队友批注</span>
+            </button>
+          </div>
         </div>
 
-        <div class="pill-group" id="saved-stage-pills">
-          <button type="button" class="sub-pill is-active" data-saved-filter="active">全部跟进中</button>
-          <button type="button" class="sub-pill" data-saved-filter="bidding">
-            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5l4 4L5 15H1v-4l8.5-8.5z" stroke-linejoin="round"/></svg>
-            <span>拟投标</span>
-          </button>
-          <button type="button" class="sub-pill" data-saved-filter="contacted">
-            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.2 2.5h2.4l1.1 2.7-1.5 1.2a8.5 8.5 0 004.4 4.4l1.2-1.5 2.7 1.1v2.4a1.4 1.4 0 01-1.5 1.4A11.8 11.8 0 011.8 4a1.4 1.4 0 011.4-1.5z" stroke-linejoin="round"/></svg>
-            <span>已联系采购人</span>
-          </button>
-          <button type="button" class="sub-pill" data-saved-filter="starred">
-            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.8l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.4l-3.8 2 .7-4.2-3-3 4.2-.6L8 1.8z" stroke-linejoin="round"/></svg>
-            <span>已收藏待评估</span>
-          </button>
-          <button type="button" class="sub-pill" data-saved-filter="ignored">
-            <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.8"/><path d="M4 12L12 4"/></svg>
-            <span>已忽略归档</span>
-          </button>
+        <div class="saved-filter-rows">
+          <div class="pill-group" id="saved-stage-pills">
+            <button type="button" class="sub-pill is-active" data-saved-filter="active">全部跟进中</button>
+            <button type="button" class="sub-pill" data-saved-filter="bidding">
+              <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5l4 4L5 15H1v-4l8.5-8.5z" stroke-linejoin="round"/></svg>
+              <span>拟投标</span>
+            </button>
+            <button type="button" class="sub-pill" data-saved-filter="contacted">
+              <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.2 2.5h2.4l1.1 2.7-1.5 1.2a8.5 8.5 0 004.4 4.4l1.2-1.5 2.7 1.1v2.4a1.4 1.4 0 01-1.5 1.4A11.8 11.8 0 011.8 4a1.4 1.4 0 011.4-1.5z" stroke-linejoin="round"/></svg>
+              <span>已联系采购人</span>
+            </button>
+            <button type="button" class="sub-pill" data-saved-filter="starred">
+              <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.8l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.4l-3.8 2 .7-4.2-3-3 4.2-.6L8 1.8z" stroke-linejoin="round"/></svg>
+              <span>已收藏待评估</span>
+            </button>
+            <button type="button" class="sub-pill" data-saved-filter="ignored">
+              <svg class="svg-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.8"/><path d="M4 12L12 4"/></svg>
+              <span>已忽略归档</span>
+            </button>
+          </div>
+          <div class="pill-group owner-filter-group" id="saved-owner-pills" aria-label="按负责人筛选">
+            <button type="button" class="sub-pill is-active" data-owner-filter="all">全部负责人</button>
+            <button type="button" class="sub-pill" data-owner-filter="mine">我负责的</button>
+            <button type="button" class="sub-pill" data-owner-filter="partner">队友负责的</button>
+            <button type="button" class="sub-pill" data-owner-filter="unassigned">待认领</button>
+          </div>
         </div>
       </div>
 
@@ -971,7 +991,7 @@
         </div>
 
         <div class="pwd-storage-note">
-          说明：新密码将以 SHA-256 加密保存在当前设备浏览器中并立即生效；如更换新手机或新浏览器访问，首次需使用初始密码登录后再行修改。
+          说明：新密码将同步加密保存至 Cloudflare 云端数据库，手机与电脑全部设备立即生效（离线环境下暂不支持云端改密）。
         </div>
       </form>
     </div>

@@ -2,7 +2,7 @@
  * 启东 · 江浙沪软件招标雷达 — Lightweight Network-First Service Worker
  * Always fetches live tenders.json from network; caches static shell for fast offline boot.
  */
-const CACHE_NAME = 'jzh-radar-v2';
+const CACHE_NAME = 'jzh-radar-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',

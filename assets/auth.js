@@ -7,6 +7,8 @@
   'use strict';
 
   const SALT_PREFIX = 'jzh_radar_v1:';
+  const API_BASE = 'https://jzh-tenders-api.evan1311427547.workers.dev';
+  const API_TIMEOUT_MS = 7000;
 
   const DEFAULT_USERS = {
     yff: {
@@ -288,7 +290,10 @@
           username: normalizeUsername(session.username),
           remember: !!session.remember,
           loginAt: Number(session.loginAt) || now,
-          expiresAt: Number(session.expiresAt)
+          expiresAt: Number(session.expiresAt),
+          token: typeof session.token === 'string' ? session.token : '',
+          cloud: Boolean(session.cloud && session.token),
+          isDefaultPassword: Boolean(session.isDefaultPassword)
         };
       }
       try {
@@ -419,15 +424,180 @@
     return u ? (String(baseKey) + '__' + u) : String(baseKey);
   }
 
+  function writeSession(session) {
+    const ls = getLocalStore();
+    const ss = getSessionStore();
+    try {
+      if (session.remember) {
+        if (ls) ls.setItem(AUTH_KEYS.SESSION, JSON.stringify(session));
+        if (ss) ss.removeItem(AUTH_KEYS.SESSION);
+      } else {
+        if (ss) ss.setItem(AUTH_KEYS.SESSION, JSON.stringify(session));
+        if (ls) ls.removeItem(AUTH_KEYS.SESSION);
+      }
+    } catch (_) {}
+  }
+
+  function canUseCloudApi() {
+    if (typeof fetch !== 'function') return false;
+    try {
+      const proto = root.location && root.location.protocol;
+      const host = root.location && root.location.hostname;
+      return proto === 'https:' || host === 'localhost' || host === '127.0.0.1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getToken() {
+    const s = getSession();
+    return s && s.token ? s.token : '';
+  }
+
+  function isCloudMode() {
+    const s = getSession();
+    return Boolean(s && s.cloud && s.token);
+  }
+
+  async function apiFetch(path, options) {
+    const opts = options || {};
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    if (opts.auth !== false) {
+      const tok = getToken();
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+    }
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS) : null;
+    try {
+      const res = await fetch(API_BASE + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const data = await res.json().catch(function () { return {}; });
+      return { ok: res.ok && data.ok !== false, status: res.status, data: data };
+    } catch (err) {
+      return { ok: false, status: 0, networkError: true, error: String(err) };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function loginAsync(rawUsername, password, remember) {
+    const u = normalizeUsername(rawUsername);
+    const pwd = String(password || '');
+    const keepLoggedIn = remember !== false;
+    if (!u) return { ok: false, error: '请输入登录账号' };
+    if (!pwd) return { ok: false, error: '请输入登录密码' };
+
+    if (canUseCloudApi()) {
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        auth: false,
+        body: { username: u, password: pwd, remember: keepLoggedIn }
+      });
+      if (!res.networkError) {
+        if (!res.ok) {
+          return { ok: false, error: (res.data && res.data.error) || '账号或密码不正确', status: res.status };
+        }
+        clearAttempts();
+        const now = Date.now();
+        const session = {
+          username: normalizeUsername(res.data.username || u),
+          remember: keepLoggedIn,
+          loginAt: now,
+          expiresAt: Number(res.data.expiresAt) || (now + (keepLoggedIn ? REMEMBER_TTL_MS : SESSION_TTL_MS)),
+          token: String(res.data.token || ''),
+          cloud: true,
+          isDefaultPassword: Boolean(res.data.isDefaultPassword)
+        };
+        writeSession(session);
+        return Object.assign({ ok: true }, session);
+      }
+    }
+
+    // 离线或云端暂不可达时回退本地 SHA-256 校验
+    const localRes = login(u, pwd, keepLoggedIn);
+    if (localRes.ok) {
+      localRes.cloud = false;
+      localRes.fallbackOffline = true;
+    }
+    return localRes;
+  }
+
+  async function verifySessionAsync() {
+    const s = getSession();
+    if (!s || !s.cloud || !s.token || !canUseCloudApi()) return { ok: false, skipped: true };
+    const res = await apiFetch('/api/auth/me', { method: 'GET' });
+    if (res.networkError) return { ok: false, networkError: true };
+    if (res.status === 401) {
+      return { ok: false, unauthorized: true, error: (res.data && res.data.error) || '登录已过期' };
+    }
+    if (res.ok && res.data) {
+      s.isDefaultPassword = Boolean(res.data.isDefaultPassword);
+      writeSession(s);
+      return { ok: true, session: s };
+    }
+    return { ok: false };
+  }
+
+  async function changePasswordAsync(username, currentPwd, newPwd, confirmPwd) {
+    const cur = String(currentPwd || '');
+    const next = String(newPwd || '');
+    const confirm = String(confirmPwd || '');
+    if (!cur) return { ok: false, error: '请输入当前密码' };
+    if (next.length < 6 || next.length > 32 || /\s/.test(next)) {
+      return { ok: false, error: '新密码需为 6~32 位字符，且不能包含空格' };
+    }
+    if (next === cur) return { ok: false, error: '新密码不能与当前密码相同' };
+    if (next !== confirm) return { ok: false, error: '两次输入的新密码不一致' };
+
+    const s = getSession();
+    if (s && s.cloud && s.token && canUseCloudApi()) {
+      const res = await apiFetch('/api/auth/change-password', {
+        method: 'POST',
+        body: { currentPassword: cur, newPassword: next, confirmPassword: confirm }
+      });
+      if (res.networkError) {
+        return { ok: false, error: '当前无法连接云端服务，请联网后重试改密以确保多设备同步' };
+      }
+      if (!res.ok) {
+        return { ok: false, error: (res.data && res.data.error) || '修改密码失败' };
+      }
+      // 同步更新本地离线兜底摘要，保持一致
+      const u = normalizeUsername(username || s.username);
+      const overrides = readOverrides();
+      overrides[u] = { hash: hashPassword(u, next), updatedAt: new Date().toISOString() };
+      writeOverrides(overrides);
+      s.isDefaultPassword = false;
+      writeSession(s);
+      return { ok: true, cloud: true };
+    }
+
+    const localRes = changePassword(username, cur, next, confirm);
+    if (localRes.ok) localRes.cloud = false;
+    return localRes;
+  }
+
   const api = {
+    API_BASE: API_BASE,
     sha256Hex: sha256Hex,
     normalizeUsername: normalizeUsername,
     hashPassword: hashPassword,
     getEffectiveHash: getEffectiveHash,
     isUsingDefaultPassword: isUsingDefaultPassword,
     getSession: getSession,
+    getToken: getToken,
+    isCloudMode: isCloudMode,
+    canUseCloudApi: canUseCloudApi,
+    apiFetch: apiFetch,
     login: login,
+    loginAsync: loginAsync,
+    verifySessionAsync: verifySessionAsync,
     changePassword: changePassword,
+    changePasswordAsync: changePasswordAsync,
     logout: logout,
     scopedKey: scopedKey
   };
