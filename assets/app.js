@@ -3093,6 +3093,18 @@
       });
     }
 
+    const btnResetLocalAuth = document.getElementById('btn-reset-local-auth');
+    if (btnResetLocalAuth) {
+      btnResetLocalAuth.addEventListener('click', function () {
+        if (window.JZHAuth && typeof window.JZHAuth.resetLocalOverrides === 'function') {
+          window.JZHAuth.resetLocalOverrides();
+        }
+        const errEl = document.getElementById('login-error');
+        showInlineError(errEl, '');
+        showToast('已清除本机旧密码缓存，可使用云端密码或初始密码登录');
+      });
+    }
+
     const btnToggleCal = document.getElementById('btn-toggle-calibrator');
     const calDrawer = document.getElementById('calibrator-drawer');
     const calLabel = document.getElementById('calibrator-toggle-label');

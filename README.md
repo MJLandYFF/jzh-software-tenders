@@ -57,7 +57,7 @@ jzh-software-tenders/
 
 ## 云端鉴权与双人实时协作（Cloudflare Workers + D1）
 
-- **云端 API 地址**：`https://jzh-tenders-api.evan1311427547.workers.dev`
+- **云端 API 地址**：`https://tender-api.qdevan.work`
 - **已部署能力**：
   - 服务端加盐 SHA-256 密码校验 + HMAC-SHA256 签名令牌（`yff` / `nzy` 修改密码后手机与电脑全部设备立即生效）；
   - 双人共享跟进台账（认领负责人 `yff` / `nzy` / 双方协同、状态流转、联络备忘实时互通与署名）；

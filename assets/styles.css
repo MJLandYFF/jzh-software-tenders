@@ -4354,7 +4354,35 @@ body.auth-locked {
   border: 1px solid #FDE68A;
 }
 
+.auth-reset-wrap {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.auth-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 0.74rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-reset-btn:hover {
+  color: #E2E8F0;
+}
+
 @media (max-width: 767px) {
+  .auth-reset-btn {
+    min-height: 44px;
+  }
+
   .cloud-sync-pill,
   .lead-owner-select,
   .btn-refresh-collab {

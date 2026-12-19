@@ -8,6 +8,12 @@
       "enabled": true
     }
   },
+  "routes": [
+    {
+      "pattern": "tender-api.qdevan.work",
+      "custom_domain": true
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

@@ -7,7 +7,7 @@
   'use strict';
 
   const SALT_PREFIX = 'jzh_radar_v1:';
-  const API_BASE = 'https://jzh-tenders-api.evan1311427547.workers.dev';
+  const API_BASE = 'https://tender-api.qdevan.work';
   const API_TIMEOUT_MS = 7000;
 
   const DEFAULT_USERS = {
@@ -514,6 +514,13 @@
           isDefaultPassword: Boolean(res.data.isDefaultPassword)
         };
         writeSession(session);
+        // 云端校验成功后同步更新本机离线兜底哈希，避免本机旧缓存密码冲突
+        const overrides = readOverrides();
+        overrides[session.username] = {
+          hash: hashPassword(session.username, pwd),
+          updatedAt: new Date().toISOString()
+        };
+        writeOverrides(overrides);
         return Object.assign({ ok: true }, session);
       }
     }
@@ -581,6 +588,14 @@
     return localRes;
   }
 
+  function resetLocalOverrides() {
+    const ls = getLocalStore();
+    const ss = getSessionStore();
+    try { if (ls) ls.removeItem(AUTH_KEYS.PASSWORDS); } catch (_) {}
+    try { if (ss) ss.removeItem(AUTH_KEYS.ATTEMPTS); } catch (_) {}
+    return { ok: true };
+  }
+
   const api = {
     API_BASE: API_BASE,
     sha256Hex: sha256Hex,
@@ -598,6 +613,7 @@
     verifySessionAsync: verifySessionAsync,
     changePassword: changePassword,
     changePasswordAsync: changePasswordAsync,
+    resetLocalOverrides: resetLocalOverrides,
     logout: logout,
     scopedKey: scopedKey
   };
