@@ -54,12 +54,29 @@ def strip_emojis(text: str) -> str:
     return re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u2604\u2607-\u26FF\u2700-\u27BF]+", "", str(text or "")).strip()
 
 
+NON_SOFTWARE_RE = re.compile(
+    r"消防设施|消防维保|消控室|灭火系统|大屏维保|电子大屏|LED屏|无线系统|通信专用|前期物业|"
+    r"智能化工程|智能化系统工程|智能化项目|智能化采购与安装|办公区域智能化|改造工程智能化|"
+    r"建筑智能化|楼宇智能化|弱电工程|弱电智能化|智能制造产业园|厂房部分|高低压配电|配电设备|码头工程|岸电|新型城镇化|"
+    r"视频监控|平安乡村|配套监控|监控系统|监控扩容|访客安防|安消一体化|硬件运维|硬件平台|发布终端|"
+    r"终端及网络|终端运维|会议系统硬件|办公设备|成套设备|服务器及超融合|超融合|硬件采购|及设备采购|硬件部分|设备维护|核心设备更新|网络及信息化维护|基础支撑配套|机房建设|机房运维|电子政务机房|外网线路|线路租赁|内容编辑|"
+    r"X射线|射线系统|摄影系统DR|DR机|双能X线|骨密度仪|血管造影|DSA|生物质气化|炭化系统|烟气在线监测|CEMS|校准装置|"
+    r"档案整理|档案资料整理|数字化加工|资料数字化|古籍数字化|档案扫描|纸质档案|"
+    r"第三方测评|软件测评|等保测评|密评|护网行动|财务审计|审计服务|诊断服务|第三方质检|网络安全服务|安全保障服务|"
+    r"环评|生态环境影响|影响报告表|拟批准公示",
+    re.I,
+)
+
+
 def is_active_biddable(t: Dict[str, Any]) -> bool:
+    title = str(t.get("title") or "")
     nt = str(t.get("notice_type") or "")
     method = str(t.get("procurement_method") or "")
     if any(k in nt for k in ("成交", "结果", "终止", "流标", "废标")):
         return False
     if method == "单一来源":
+        return False
+    if "软件部分" not in title and NON_SOFTWARE_RE.search(title):
         return False
     days_left = t.get("days_left")
     if isinstance(days_left, (int, float)) and days_left < 0:

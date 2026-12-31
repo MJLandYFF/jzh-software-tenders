@@ -198,6 +198,7 @@
       barrier: 'all',
       sort: 'score_desc',
       onlyBiddable: true, // Default ON: excludes closed/awarded/terminated/single-source/hardware false positives
+      devOnly: false,
       onlyWatchword: false,
       hideIgnored: true
     },
@@ -744,12 +745,20 @@
         countdown_label: '单一来源公示'
       };
     }
-    if (/X射线|摄影x射线|摄影系统DR|\bDR机?\b|CT设备|彩超|核磁共振|药械采购/i.test(fullText)) {
+    if (/X射线|摄影x射线|摄影系统DR|\bDR机?\b|CT设备|彩超|核磁共振|药械采购|双能X线|骨密度仪|血管造影|\bDSA\b|生物质气化|炭化系统|烟气在线监测|\bCEMS\b/i.test(fullText)) {
       return {
         lifecycle: 'hardware',
         is_biddable: false,
         status_label: '医疗器械/硬件 · 非纯软件',
         countdown_label: '硬件设备类'
+      };
+    }
+    if (!/软件部分/.test(headerText) && /消防设施|消防维保|消控室|灭火系统|大屏维保|电子大屏|LED屏|无线系统|通信专用|前期物业|智能化工程|智能化系统工程|智能化项目|智能化采购与安装|办公区域智能化|改造工程智能化|建筑智能化|楼宇智能化|弱电工程|弱电智能化|智能制造产业园|厂房部分|高低压配电|配电设备|码头工程|岸电|新型城镇化|视频监控|平安乡村|配套监控|监控系统|监控扩容|访客安防|安消一体化|硬件运维|硬件平台|发布终端|终端及网络|终端运维|会议系统硬件|办公设备|成套设备|服务器及超融合|超融合|硬件采购|及设备采购|硬件部分|设备维护|核心设备更新|网络及信息化维护|基础支撑配套|机房建设|机房运维|电子政务机房|外网线路|线路租赁|内容编辑|校准装置|档案整理|档案资料整理|数字化加工|资料数字化|古籍数字化|档案扫描|纸质档案|第三方测评|软件测评|等保测评|密评|护网行动|财务审计|审计服务|诊断服务|第三方质检|网络安全服务|安全保障服务|环评|生态环境影响|影响报告表|拟批准公示/i.test(headerText)) {
+      return {
+        lifecycle: 'non_software',
+        is_biddable: false,
+        status_label: '非纯软件业务 · 已自动过滤',
+        countdown_label: '非软件类'
       };
     }
     if (daysLeft !== null && daysLeft < 0) {
@@ -1276,6 +1285,15 @@
     }
   }
 
+  function isPureOpsTender(t) {
+    if (!t) return false;
+    const title = String(t.title || '');
+    const hasDevWord = /开发|建设|改造|升级|迭代|新建|定制|小程序|网站|APP|H5/i.test(title);
+    if (t.category === '信息化运维服务' && !hasDevWord) return true;
+    if (/运维|维保|维护|正版化/.test(title) && !hasDevWord) return true;
+    return false;
+  }
+
   function matchesGeoFilter(t, geoKey) {
     switch (geoKey) {
       case 'qidong':
@@ -1320,6 +1338,8 @@
     }
 
     if (f.category !== 'all' && t.category !== f.category) return false;
+
+    if (f.devOnly && isPureOpsTender(t)) return false;
 
     if (f.barrier === 'low_only') {
       if (t._live.readinessStatus === 'hard_barrier' || t._live.readinessStatus === 'non_biddable' || t.qualifications.barrier_level === 'high') return false;
@@ -1839,6 +1859,7 @@
       state.filters.city !== 'all' ||
       state.filters.category !== 'all' ||
       state.filters.barrier !== 'all' ||
+      state.filters.devOnly ||
       !state.filters.onlyBiddable;
 
     if (resetBtn) resetBtn.hidden = !hasActiveFilter;
@@ -2770,6 +2791,7 @@
     state.filters.barrier = 'all';
     state.filters.sort = 'score_desc';
     state.filters.onlyBiddable = true;
+    state.filters.devOnly = false;
     state.filters.onlyWatchword = false;
 
     const kwInp = document.getElementById('filter-keyword');
@@ -2779,6 +2801,7 @@
     const barSel = document.getElementById('filter-barrier');
     const sortSel = document.getElementById('filter-sort');
     const onlyBiddableChk = document.getElementById('toggle-only-biddable');
+    const devOnlyChk = document.getElementById('toggle-dev-only');
     const onlyWatchChk = document.getElementById('toggle-only-watchword');
 
     if (kwInp) kwInp.value = '';
@@ -2788,6 +2811,7 @@
     if (barSel) barSel.value = 'all';
     if (sortSel) sortSel.value = 'score_desc';
     if (onlyBiddableChk) onlyBiddableChk.checked = true;
+    if (devOnlyChk) devOnlyChk.checked = false;
     if (onlyWatchChk) onlyWatchChk.checked = false;
 
     populateDynamicFilterOptions();
@@ -3207,6 +3231,15 @@
         state.filters.onlyBiddable = onlyBiddableChk.checked;
         populateDynamicFilterOptions();
         renderMastheadAndBadges();
+        renderGeoCounts();
+        renderTenderListAndInspector();
+      });
+    }
+
+    const devOnlyChk = document.getElementById('toggle-dev-only');
+    if (devOnlyChk) {
+      devOnlyChk.addEventListener('change', function () {
+        state.filters.devOnly = devOnlyChk.checked;
         renderGeoCounts();
         renderTenderListAndInspector();
       });

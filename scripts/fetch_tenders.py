@@ -63,27 +63,61 @@ HEADERS = {
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
 }
 
-# 软件类正向关键词与非软件工程负向剔除词
+# 强软件类正向关键词（去掉“智能/维保/系统/平台/数字化/网络安全”等过宽泛化词）
 SOFTWARE_POS_KEYWORDS = [
-    "软件", "系统", "小程序", "公众号", "APP", "H5", "网站", "门户", "平台",
-    "信息化", "数字化", "数据治理", "数据库", "大数据", "智能", "AI", "大模型",
-    "算法", "云平台", "云服务", "软件运维", "系统运维", "信息化运维", "正版化",
-    "定制开发", "应用开发", "升级改造", "管理平台", "信息管理", "政务服务", "驾驶舱",
-    "网络安全", "接口开发", "系统改造", "维保", "安全服务", "智能应用",
+    "软件", "小程序", "公众号", "APP", "H5", "网站", "门户", "网页版",
+    "应用开发", "定制开发", "软件开发", "系统开发", "接口开发",
+    "信息系统", "管理系统", "管理平台", "业务系统", "业务平台", "服务平台",
+    "云平台", "云服务", "SaaS", "一网通办", "一网统管", "协同办公",
+    "HIS", "电子病历", "OA系统", "政务大模型", "大模型", "AI软件",
+    "算法", "智能分类", "智能调度", "系统改造", "系统升级", "系统适配",
+    "系统维护", "软件运维", "系统运维", "信息化运维", "正版化",
+    "数据治理", "数据分析", "数据接口", "驾驶舱", "知识库",
+    "虚拟仿真", "数字身份", "数字证书", "苏服办", "智慧政协", "智慧云平台",
+    "电子政务", "信息化建设", "信息化平台", "信息化项目",
+    "数字化平台", "数字化项目", "数字化管理", "数字化监管", "数字化子系统",
 ]
 
+# 8 大类非软件公司业务负向排除词
 EXCLUDE_NEG_KEYWORDS = [
+    # 工程 / 装修 / 物业 / 基建
     "室内装修", "装修工程", "土建", "绿化养护", "树木", "苗木", "庭院灯", "路灯",
-    "物业管理", "物业服务", "保安服务", "保洁", "食堂", "食材", "配送服务", "空调采购", "电梯采购",
-    "家具采购", "办公桌椅", "车辆采购", "公务用车", "路面", "桥梁", "河道", "水土保持",
-    "房屋修缮", "防水工程", "消防改造施工", "外墙", "沥青", "混凝土", "管网施工",
-    "医疗设备采购", "试剂耗材", "服装采购", "印刷服务", "广告制作",
-    "计算机采购", "克隆挑选仪", "挑选仪", "连廊改造", "未入围公示", "智能化设备采购",
-    "X射线", "射线系统", "药械", "超声", "核磁", "CT设备", "内窥镜", "呼吸机",
-    "灭火系统", "厨房", "护手霜", "课桌椅", "光伏板", "电子大屏维修", "沉降观测", "基坑监测",
-    "储备库", "财务审计", "稳评", "可研", "勘察设计", "污水尾水", "泵站", "病死畜禽",
-    "垃圾分类", "标识标牌", "商业保险", "质量检测", "建筑材料", "电梯检测",
-    "大屏维保", "高低压配电", "办公区域智能化",
+    "物业管理", "物业服务", "前期物业", "保安服务", "保洁", "食堂", "食材", "配送服务",
+    "空调采购", "电梯采购", "家具采购", "办公桌椅", "车辆采购", "公务用车",
+    "路面", "桥梁", "河道", "水土保持", "房屋修缮", "防水工程", "消防改造施工",
+    "外墙", "沥青", "混凝土", "管网施工", "连廊改造", "厨房", "护手霜", "课桌椅",
+    "光伏板", "沉降观测", "基坑监测", "污水尾水", "泵站", "病死畜禽", "垃圾分类",
+    "标识标牌", "商业保险", "质量检测", "建筑材料", "电梯检测", "勘察设计",
+    "储备库", "稳评", "可研", "服装采购", "印刷服务", "广告制作", "试剂耗材",
+    # 建筑弱电 / 智能化施工安装工程
+    "智能化工程", "智能化系统工程", "智能化项目", "智能化采购与安装",
+    "办公区域智能化", "改造工程智能化", "建筑智能化", "楼宇智能化",
+    "弱电工程", "弱电智能化", "智能化设备采购", "智能制造产业园", "厂房部分",
+    "高低压配电", "配电设备", "码头工程", "岸电", "新型城镇化",
+    # 消防 / 大屏 / 通信无线等硬件设施维保
+    "消防设施", "消防维保", "消控室", "灭火系统", "大屏维保", "电子大屏",
+    "LED屏", "无线系统", "通信专用",
+    # 安防监控 / 纯硬件运维 / 终端网络设备
+    "视频监控", "平安乡村", "配套监控", "监控系统", "监控扩容",
+    "访客安防", "安消一体化", "硬件运维", "硬件平台", "发布终端",
+    "终端及网络", "终端运维", "会议系统硬件", "办公设备", "成套设备",
+    "服务器及超融合", "超融合", "计算机采购", "硬件采购", "及设备采购", "硬件部分",
+    "设备维护", "核心设备更新", "网络及信息化维护", "基础支撑配套", "机房建设", "机房运维",
+    "电子政务机房", "外网线路", "线路租赁", "内容编辑",
+    # 医疗器械与工业成套设备
+    "医疗设备采购", "X射线", "射线系统", "摄影系统DR", "DR机", "双能X线",
+    "骨密度仪", "血管造影", "DSA", "药械", "超声", "核磁", "CT设备",
+    "内窥镜", "呼吸机", "克隆挑选仪", "挑选仪", "生物质气化", "炭化系统",
+    "烟气在线监测", "CEMS", "校准装置",
+    # 纸质档案 / 古籍人工数字化扫描加工
+    "档案整理", "档案资料整理", "数字化加工", "资料数字化", "古籍数字化",
+    "档案扫描", "纸质档案",
+    # 第三方测评 / 审计 / 管理诊断咨询 / 纯安全服务
+    "第三方测评", "软件测评", "等保测评", "密评", "护网行动",
+    "财务审计", "审计服务", "诊断服务", "第三方质检",
+    "网络安全服务", "安全保障服务",
+    # 环评及非招投标公示
+    "环评", "生态环境影响", "影响报告表", "拟批准公示", "未入围公示",
 ]
 
 # 排除已完结且非更正类的纯历史归档公告（保留采购公告、磋商、询价、竞价、更正、意向、计划）
@@ -308,6 +342,25 @@ def clean_html_to_text(raw_html: str) -> str:
     return text
 
 
+def is_software_title_core(title: str) -> bool:
+    """核心纯软件标题判定：剔除 8 大类非软件噪音，且必须命中强软件词。"""
+    t = (title or "").strip()
+    if not t:
+        return False
+    # 明确标注“（软件部分）”且非环评/非废标时直接视为软件标的
+    explicit_sw_part = ("（软件部分）" in t or "(软件部分)" in t or "软件部分" in t)
+    if any(k in t for k in ("环评", "生态环境影响", "影响报告表", "拟批准公示", "未入围公示")):
+        return False
+    if not explicit_sw_part:
+        for neg in EXCLUDE_NEG_KEYWORDS:
+            if neg.lower() in t.lower():
+                return False
+    # 防止“软件园装修/软件园物业”误命中
+    t_cleaned = t.replace("软件园", "").replace("软件谷", "").replace("软件大厦", "")
+    t_low = t_cleaned.lower()
+    return any(k.lower() in t_low for k in SOFTWARE_POS_KEYWORDS)
+
+
 def is_software_tender(title: str, content_snippet: str = "") -> bool:
     t = (title or "").strip()
     if not t:
@@ -315,15 +368,12 @@ def is_software_tender(title: str, content_snippet: str = "") -> bool:
     for neg in EXCLUDE_NOTICE_KEYWORDS:
         if neg in t:
             return False
-    for neg in EXCLUDE_NEG_KEYWORDS:
-        if neg in t:
-            return False
-    # 防止“软件园装修/软件园物业”误命中
-    t_cleaned = t.replace("软件园", "").replace("软件谷", "").replace("软件大厦", "")
-    has_pos_in_title = any(k.lower() in t_cleaned.lower() for k in SOFTWARE_POS_KEYWORDS)
-    if not has_pos_in_title:
-        return False
-    return True
+    return is_software_title_core(t)
+
+
+def is_software_award(title: str) -> bool:
+    """中标成交情报库专用判定：允许成交/中标/结果字样，但严格只保留纯软件类。"""
+    return is_software_title_core(title)
 
 
 def classify_category(title: str) -> str:
@@ -1137,7 +1187,7 @@ def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List
     active_cands: Dict[str, Dict[str, Any]] = {}
     award_cands: Dict[str, Dict[str, Any]] = {}
 
-    kws = ["软件", "信息系统", "云平台", "信息化", "管理平台", "小程序", "网络安全"]
+    kws = ["软件", "信息系统", "管理系统", "云平台", "信息化", "管理平台", "小程序", "系统改造"]
     proc_path_re = re.compile(r"/(?:gggs|gggs1|zbcg|zbgg|fscg|ybgs|ggxx|zfcg|zzcg)/content/.*\.html")
 
     def _run_nt_kw(kw: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
@@ -1179,7 +1229,7 @@ def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List
                 if not title:
                     continue
                 if any(k in title for k in ["成交", "中标", "结果"]):
-                    if any(pos in title for pos in ["软件", "系统", "平台", "网站", "信息化", "运维", "小程序", "数据"]) and not any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
+                    if is_software_award(title):
                         aw_list.append({"title": title, "url": full_url, "date": d_str, "province": "江苏", "default_city": "南通市"})
                     continue
                 if not is_software_tender(title):
@@ -1430,10 +1480,9 @@ def fetch_award_intelligence(extra_nantong_awards: List[Dict[str, Any]]) -> List
                 if "/zzcg/" not in href or ".html" not in href:
                     continue
                 title = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", clean_html_to_text(raw_t))
-                if any(k in title for k in ["成交", "中标", "结果"]) and not any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
-                    if any(pos in title for pos in ["软件", "系统", "平台", "网站", "信息化", "运维", "云"]):
-                        full_url = re.sub(r"(?<!:)//+", "/", href)
-                        cands[full_url] = {"title": title, "url": full_url, "date": d_str, "province": "江苏", "default_city": "南通市", "district_hint": "启东市"}
+                if any(k in title for k in ["成交", "中标", "结果"]) and is_software_award(title):
+                    full_url = re.sub(r"(?<!:)//+", "/", href)
+                    cands[full_url] = {"title": title, "url": full_url, "date": d_str, "province": "江苏", "default_city": "南通市", "district_hint": "启东市"}
         except Exception:
             pass
 
@@ -1458,7 +1507,7 @@ def fetch_award_intelligence(extra_nantong_awards: List[Dict[str, Any]]) -> List
                     continue
                 aid = row.get("articleId")
                 title = re.sub(r"\[[^\]]+\]$", "", (row.get("title") or "").strip()).strip()
-                if not aid or not title or any(neg in title for neg in EXCLUDE_NEG_KEYWORDS):
+                if not aid or not title or not is_software_award(title):
                     continue
                 ts_ms = int(row.get("publishDate") or int(time.time() * 1000))
                 d_str = dt.datetime.fromtimestamp(min(ts_ms / 1000.0, now_beijing().timestamp()), tz=BEIJING_TZ).strftime("%Y-%m-%d")
@@ -1539,7 +1588,7 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
     # 2. 通过 TrueCMS 全文检索接口并发挖掘最近 45 天内启东自主采购/采购前询价中的全部软件项目
     search_api = "http://www.qidong.gov.cn/truecms/searchController/getResult.do"
     start_45d = (now_beijing() - dt.timedelta(days=45)).strftime("%Y-%m-%d")
-    qd_queries = ["软件", "系统", "平台", "财务云", "信息化", "网络", "运维", "开发", "网站", "小程序", "智能化"]
+    qd_queries = ["软件", "信息系统", "管理平台", "云平台", "财务云", "系统改造", "开发", "网站", "小程序", "信息化", "数据接口"]
 
     def _run_qd_query(kw: str) -> List[Dict[str, str]]:
         out: List[Dict[str, str]] = []
@@ -2047,11 +2096,16 @@ def build_changelog_and_merge(
 
     if prev_data and isinstance(prev_data, dict):
         for pt in prev_data.get("tenders") or []:
+            if not is_software_tender(pt.get("title", "")):
+                continue
             prev_tenders_map[pt["id"]] = pt
             norm_t = re.sub(r"(?:更正公告|变更公告|延期公告|（二次）|\(二次\))", "", pt.get("title", "")).strip()
             if norm_t:
                 prev_title_map[norm_t] = pt
-        prev_changelog = list(prev_data.get("changelog") or [])
+        prev_changelog = [
+            ev for ev in (prev_data.get("changelog") or [])
+            if is_software_title_core(ev.get("title", ""))
+        ]
 
     new_events: List[Dict[str, Any]] = []
     seen_event_keys = {ev.get("id") for ev in prev_changelog}
@@ -2198,6 +2252,8 @@ def build_changelog_and_merge(
     today_date = now_beijing().date()
     for old_id, old_t in prev_tenders_map.items():
         if old_id not in merged_map:
+            if not is_software_tender(old_t.get("title", "")):
+                continue
             old_copy = dict(old_t)
             dl_str = str(old_copy.get("deadline_date") or "")[:10]
             try:
@@ -2276,12 +2332,12 @@ def main() -> int:
         base_url="http://ggzyjy.nantong.gov.cn",
         default_city="南通市",
         queries=[
-            ("启东", "软件 系统 平台 小程序 网站 信息化 数字化 数据 运维 智能"),
+            ("启东", "软件 信息系统 管理平台 小程序 网站 信息化 系统改造 云平台 数据接口"),
             ("软件开发", ""),
+            ("应用开发", ""),
             ("小程序", ""),
             ("软件系统", ""),
             ("系统改造", ""),
-            ("数字化", ""),
             ("管理平台", ""),
             ("信息化", ""),
         ],
