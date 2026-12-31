@@ -1,12 +1,12 @@
 {
   "meta": {
-    "updated_at": "2026-12-31 16:43:13",
+    "updated_at": "2026-12-31 17:15:44",
     "sync_mode": "多源官采巡检 + 附件解析 + 中标情报联动",
-    "total_count": 114,
-    "qidong_count": 17,
-    "nantong_count": 52,
-    "low_barrier_count": 37,
-    "today_new_count": 44,
+    "total_count": 121,
+    "qidong_count": 24,
+    "nantong_count": 59,
+    "low_barrier_count": 44,
+    "today_new_count": 5,
     "changed_count": 11,
     "awards_count": 11,
     "sources": [
@@ -16,7 +16,7 @@
         "region": "启东市本级及各镇街委办局",
         "url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/zzcg.html",
         "status": "online",
-        "count": 8
+        "count": 15
       },
       {
         "id": "nantong_bureaus",
@@ -32,7 +32,7 @@
         "region": "启东市 / 南通各区县",
         "url": "http://ggzyjy.nantong.gov.cn/",
         "status": "online",
-        "count": 44
+        "count": 42
       },
       {
         "id": "jiangsu_cities",
@@ -56,11 +56,162 @@
         "region": "浙江11地市及90县市区",
         "url": "https://zfcg.czt.zj.gov.cn/",
         "status": "online",
-        "count": 21
+        "count": 20
       }
     ]
   },
   "changelog": [
+    {
+      "id": "chg-new-JS-QD-E1A3F73F",
+      "tender_id": "JS-QD-E1A3F73F",
+      "title": "启东市妇幼保健院2026年医保综合数据接口及医院系统适应...",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "new",
+      "change_label": "今日高匹配新标",
+      "detected_at": "2026-12-31 17:15",
+      "summary": "新增 江苏 · 南通 · 启东市 数据与AI应用项目，预算 详见官网正文，初创匹配度 88 分。",
+      "diffs": [
+        {
+          "field": "预算与方式",
+          "old": "新增监控",
+          "new": "详见官网正文 · 公开招标"
+        },
+        {
+          "field": "资质门槛",
+          "old": "自动诊断",
+          "new": "低门槛 · 初创直接可投"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/fcc43e28-8a27-46eb-9cb3-b944db399f5a.html"
+    },
+    {
+      "id": "chg-new-JS-QD-AAB9FF37",
+      "tender_id": "JS-QD-AAB9FF37",
+      "title": "2026年启东铁路沿线综合治理信息化管理平台运维项目询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "new",
+      "change_label": "今日高匹配新标",
+      "detected_at": "2026-12-31 17:14",
+      "summary": "新增 江苏 · 南通 · 启东市 信息化运维服务项目，预算 详见官网正文，初创匹配度 68 分。",
+      "diffs": [
+        {
+          "field": "预算与方式",
+          "old": "新增监控",
+          "new": "详见官网正文 · 询价采购"
+        },
+        {
+          "field": "资质门槛",
+          "old": "自动诊断",
+          "new": "低门槛 · 初创直接可投"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/6285fc72-11d5-4dd6-a0e2-3fa2bb096251.html"
+    },
+    {
+      "id": "chg-diff-JS-QD-8DDEB3D2-2026-12-31",
+      "tender_id": "JS-QD-8DDEB3D2",
+      "title": "启东政协网站、启东智慧政协系统改造项目采购磋商文件",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "correction",
+      "change_label": "字段变更检测",
+      "detected_at": "2026-12-31 17:14",
+      "summary": "系统自动巡检发现该项目官网信息发生变更（涉及 响应截止时间）。",
+      "diffs": [
+        {
+          "field": "响应截止时间",
+          "old": "2026-12-03 (以正文为准)",
+          "new": "2026-11-21 (以正文为准)"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/39ae2f58-72a1-4dd6-b7d2-4007c01ca319.html"
+    },
+    {
+      "id": "chg-new-JS-QD-278C188F",
+      "tender_id": "JS-QD-278C188F",
+      "title": "启东政协网站、启东智慧政协系统改造项目采购前询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "new",
+      "change_label": "今日高匹配新标",
+      "detected_at": "2026-12-31 17:14",
+      "summary": "新增 江苏 · 南通 · 启东市 网站与政务轻应用项目，预算 详见官网正文，初创匹配度 68 分。",
+      "diffs": [
+        {
+          "field": "预算与方式",
+          "old": "新增监控",
+          "new": "详见官网正文 · 询价采购"
+        },
+        {
+          "field": "资质门槛",
+          "old": "自动诊断",
+          "new": "低门槛 · 初创直接可投"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/b2e70b76-fe5a-4c78-a716-a54b90ada497.html"
+    },
+    {
+      "id": "chg-new-JS-QD-A4828242",
+      "tender_id": "JS-QD-A4828242",
+      "title": "启东市房屋征收（搬迁）安置信息管理系统改造项目采购前询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "new",
+      "change_label": "今日高匹配新标",
+      "detected_at": "2026-12-31 17:14",
+      "summary": "新增 江苏 · 南通 · 启东市 软件定制开发项目，预算 详见官网正文，初创匹配度 68 分。",
+      "diffs": [
+        {
+          "field": "预算与方式",
+          "old": "新增监控",
+          "new": "详见官网正文 · 询价采购"
+        },
+        {
+          "field": "资质门槛",
+          "old": "自动诊断",
+          "new": "低门槛 · 初创直接可投"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/836f0fa4-14be-49cf-9c80-77d71b5c83c5.html"
+    },
+    {
+      "id": "chg-new-JS-QD-0C24D160",
+      "tender_id": "JS-QD-0C24D160",
+      "title": "启东市妇幼保健院麻醉临床信息系统维保服务单一来源分散采购公示",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "is_qidong": true,
+      "change_type": "new",
+      "change_label": "今日高匹配新标",
+      "detected_at": "2026-12-31 17:14",
+      "summary": "新增 江苏 · 南通 · 启东市 信息化运维服务项目，预算 4.18 万元，初创匹配度 56 分。",
+      "diffs": [
+        {
+          "field": "预算与方式",
+          "old": "新增监控",
+          "new": "4.18 万元 · 单一来源"
+        },
+        {
+          "field": "资质门槛",
+          "old": "自动诊断",
+          "new": "低门槛 · 初创直接可投"
+        }
+      ],
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/008d0722-7e4f-44f0-af8e-c0ce344e5f1b.html"
+    },
     {
       "id": "chg-new-JS-QD-1BC5CE7A",
       "tender_id": "JS-QD-1BC5CE7A",
@@ -1064,23 +1215,6 @@
       "source_url": "http://kjj.nantong.gov.cn/ntskjj/gggs/content/8ed3c10e-bfd5-4533-9250-f465803428d3.html"
     },
     {
-      "id": "AW-F5C08638",
-      "title": "南通市紫琅医院信息系统 （HIS）维保服务采购项目中标（成交）结果公告",
-      "province": "江苏",
-      "city": "南通市",
-      "district": "南通市本级",
-      "region_label": "江苏 · 南通 · 南通市本级",
-      "is_qidong": false,
-      "is_nantong": true,
-      "category": "信息化运维服务",
-      "award_date": "2026-12-08",
-      "purchaser": "南通市紫琅医院",
-      "winner": "中国联合网络通信有限公司南通市分公司",
-      "win_amount_wan": null,
-      "win_amount_text": "详见原文",
-      "source_url": "http://mzj.nantong.gov.cn/ntsmzzj/gggs1/content/3dafb45d-808d-4439-bdb8-16619dbc41bb.html"
-    },
-    {
       "id": "AW-1485A569",
       "title": "南通新通安投资开发有限公司驾考业务监督管理系统项目（软件部分）成交结果公告",
       "province": "江苏",
@@ -1096,6 +1230,23 @@
       "win_amount_wan": 42.75,
       "win_amount_text": "42.75 万元",
       "source_url": "http://gaj.nantong.gov.cn/ntsgaj/ggxx/content/d1c768bb-16e5-41ef-a824-4d72d004f4b8.html"
+    },
+    {
+      "id": "AW-F5C08638",
+      "title": "南通市紫琅医院信息系统 （HIS）维保服务采购项目中标（成交）结果公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "南通市本级",
+      "region_label": "江苏 · 南通 · 南通市本级",
+      "is_qidong": false,
+      "is_nantong": true,
+      "category": "信息化运维服务",
+      "award_date": "2026-12-08",
+      "purchaser": "南通市紫琅医院",
+      "winner": "中国联合网络通信有限公司南通市分公司",
+      "win_amount_wan": null,
+      "win_amount_text": "详见原文",
+      "source_url": "http://mzj.nantong.gov.cn/ntsmzzj/gggs1/content/3dafb45d-808d-4439-bdb8-16619dbc41bb.html"
     },
     {
       "id": "AW-B2A46876",
@@ -1175,7 +1326,7 @@
       "publish_date": "2026-12-28",
       "deadline_date": "2027-01-08 09:00",
       "days_left": 8,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -1213,7 +1364,15 @@
         ],
         "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
       },
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "创新应用项目开发及系统接口开发（启东市12345热线智能化应用）项目市场询价公告.docx",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/5ecd5693-6013-4727-b1e8-3f5b2bd31365.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
+        }
+      ],
+      "requirement_detail": "一、项目概况及采购需求 （一）项目概况 本项目为启东12345热线智能化 应用 项目，采购人为启东市 市 域 社会 治理现代化指挥中心，服务地点位于启东市。项目采用购买服务方式，由服务供应商在现有12345热线平台基础上， 提供智能座席助手、智能派单、智能质检三大功能模块的开发部署、对接迁移、运行维护及持续优化等一体化服务，并对现有工单流程、历史数据和知识资源进行融合应用，实现热线受理、派单、质检全流程的智能化辅助，提升热线接通效率、派单准确率和话务服务质量。 本项目服务期为 2 年，服务费按年度计取、按年度等额支付，年度服务费在服务期内固定不变。服务期内平台的所有权及软件著作权归供应商所有，采购人享有平台使用权；采购人提供的工单、通话录音等业务数据以及服务过程中形成的数据归采购人所有。服务期满或合同终止后，供应商应按采购人要求完整移交全部业务数据，并配合采购人完成业务平稳过渡。 （二）建设内容 本项目建设内容及功能项数如下，具体功能要求及交互逻辑详见附件1。",
       "tender_intel": {
         "disqualify_flags": [
           "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
@@ -1241,11 +1400,25 @@
         "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）",
         "预算 26.10 万精准命中您设定的 5~50万 主力区间"
       ],
-      "summary": "创新应用项目开发及系统接口开发（启东市12345热线智能化应用） JSZC-320681-JZCG-C2026-0070 采购项目的潜在供应商应在 详见磋商文件 获取采购文件，并于 2027-01-08 09:00 （北京时间）前提交响应文件。",
+      "summary": "一、项目概况及采购需求 （一）项目概况 本项目为启东12345热线智能化 应用 项目，采购人为启东市 市 域 社会 治理现代化指挥中心，服务地点位于启东市。项目采用购买服务方式，由服务供应商在现有12345热线平台基础上， 提供智能座席助手、智能派单、智能质检三大功能模块的开发部署、对接迁移、运行维…",
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261228/0967c098-65fe-4ec8-a60c-6e0dd814f5af.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-2A280ED4",
+          "title": "创新应用项目开发及系统接口开发（启东市12345热线智能化应用）项目市场询价公告",
+          "source_name": "启东市人民政府网（采购前询价）",
+          "notice_type": "采购前询价公告",
+          "publish_date": "2026-12-03",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/0a1e9720-32db-45d7-b3e0-a1754123a775.html",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（采购前询价）"
     },
     {
       "id": "JS-QD-0D476981",
@@ -1280,7 +1453,7 @@
         "name": "应急局",
         "contact_person": "联系电话",
         "contact_phone": "13625225063",
-        "address": ""
+        "address": "启东市世纪大道1288号科技楼7F"
       },
       "agency": {
         "name": "政府采购中心 / 代理机构",
@@ -1311,11 +1484,19 @@
       },
       "attachments": [
         {
+          "name": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目采购招标文件.doc",
+          "url": "http://www.qidong.gov.cn/qdsajj/upload/c4f4baed-c1ed-41f2-b1f1-dc6ca9ef3e52.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
           "name": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目市场询价公告.docx",
           "url": "http://www.qidong.gov.cn/qdsajj/upload/d71f6adb-1307-47ea-8441-6dc25bf75bbc.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
         }
       ],
+      "requirement_detail": "1.本次采购包含云平台综合服务、云存储服务两部分。服务商须完整提供平台基础能力、账号权限管理、GIS可视化展示、店铺及 监控设备 档案管理、视频接入预览回放、录像云端存储、多终端适配、省市平台数据对接、点位动态调整适配等全部平台功能服务。 2.同时包含平台日常运维保障、漏洞更新适配、业务操作指导培训、服务到期全部数据无偿导出迁移等配套服务。所有平台功能、技术标准、服务标准均须满足本文件平台功能及技术要求，未明确说明的常规配套服务均包含在本次服务包干范围内。 3.服务期内点位新增、关停所涉及的点位调试、档案更新、GIS 地图维护等配套服务，均包含在云平台综合服务费包干范围内，服务商不得因接入路数增加另行收取调试、部署类费用；新增点位经采购人书面确认后纳入有效点位台账。",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -1342,10 +1523,121 @@
         "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
         "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
       ],
-      "summary": "1.本次采购包含云平台综合服务、云存储服务两部分。",
+      "summary": "1.本次采购包含云平台综合服务、云存储服务两部分。服务商须完整提供平台基础能力、账号权限管理、GIS可视化展示、店铺及 监控设备 档案管理、视频接入预览回放、录像云端存储、多终端适配、省市平台数据对接、点位动态调整适配等全部平台功能服务。 2.同时包含平台日常运维保障、漏洞更新适配、业务操作指导培训",
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（采购前询价）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/f6bbdf93-0ea7-4c6b-b86b-6263a5df246b.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-48225995",
+          "title": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-16",
+          "budget_text": "70.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/8f8fe649-331f-4d58-bfc6-01d4c1b9cc01.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（采购前询价）"
+    },
+    {
+      "id": "JS-QD-E1A3F73F",
+      "title": "启东市妇幼保健院2026年医保综合数据接口及医院系统适应...",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "招标/采购公告",
+      "procurement_method": "公开招标",
+      "category": "数据与AI应用",
+      "tags": [
+        "启东本地",
+        "自主采购",
+        "数据与AI应用",
+        "零专项资质门槛"
+      ],
+      "budget_wan": null,
+      "budget_text": "详见官网正文",
+      "publish_date": "2026-12-31",
+      "deadline_date": "2027-01-10 (以正文为准)",
+      "days_left": 10,
+      "is_today_new": true,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "启东市卫生健康委员会",
+        "contact_person": "唐冬健",
+        "contact_phone": "18068679409",
+        "address": "启东市汇龙镇金沙江路2号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "0513-81309029"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到启东市卫生健康委员会的《启东市妇幼保健院2026年医保综合数据接口及》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 88,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 15,
+        "category": 8
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
+      ],
+      "summary": "启东市妇幼保健院2026年医保综合数据接口及医院系统适应性改造服务成交结果公告 - 自主采购 启东市妇幼保健院2026年医保综合数据接口及医院系统适应性改造服务成交结果公告 来源: 启东市卫生健康委员会 发布时间：2026-12-31 累计次数： 次 字体：[ 大 中…",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（自主采购）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/fcc43e28-8a27-46eb-9cb3-b944db399f5a.html",
       "is_live_fetched": true
     },
     {
@@ -1411,6 +1703,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 上海政采云平台免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 82,
       "score_breakdown": {
         "geo": 28,
@@ -1441,7 +1735,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "SH-60C229FE90",
+          "title": "上海市规划资源局数字化项目运维服务（2027年运维项目）的公开招标公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-30",
+          "budget_text": "623.84 万元",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=Ao3bLV%2BWlqT9aUzxB2KZ1g%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-F18F25E347",
@@ -1506,6 +1812,15 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 上海政采云平台免费账号即可远程投标。"
       },
+      "attachments": [
+        {
+          "name": "补充更正.pdf",
+          "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1014AN/319900/2100000000097145/202612/74ec72b4-a854-4d01-9aa9-b426b001e554.pdf",
+          "ext": "pdf",
+          "source_name": "上海政府采购网（上海政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 82,
       "score_breakdown": {
         "geo": 28,
@@ -1536,7 +1851,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "SH-ADD6F4BFE0",
+          "title": "上海市住房公积金综合业务和管理平台项目（2027年运维）的公开招标公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-18",
+          "budget_text": "749.64 万元",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=5/7jXxi4PrMiXGvybi5zyA%3D%3D",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-QD-48225995",
@@ -1606,9 +1933,17 @@
         {
           "name": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目采购招标文件.doc",
           "url": "http://www.qidong.gov.cn/qdsajj/upload/c4f4baed-c1ed-41f2-b1f1-dc6ca9ef3e52.doc",
-          "ext": "doc"
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目市场询价公告.docx",
+          "url": "http://www.qidong.gov.cn/qdsajj/upload/d71f6adb-1307-47ea-8441-6dc25bf75bbc.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
         }
       ],
+      "requirement_detail": "1.本次采购包含云平台综合服务、云存储服务两部分。服务商须完整提供平台基础能力、账号权限管理、GIS可视化展示、店铺及 监控设备 档案管理、视频接入预览回放、录像云端存储、多终端适配、省市平台数据对接、点位动态调整适配等全部平台功能服务。 2.同时包含平台日常运维保障、漏洞更新适配、业务操作指导培训、服务到期全部数据无偿导出迁移等配套服务。所有平台功能、技术标准、服务标准均须满足本文件平台功能及技术要求，未明确说明的常规配套服务均包含在本次服务包干范围内。 3.服务期内点位新增、关停所涉及的点位调试、档案更新、GIS 地图维护等配套服务，均包含在云平台综合服务费包干范围内，服务商不得因接入路数增加另行收取调试、部署类费用；新增点位经采购人书面确认后纳入有效点位台账。",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -1636,11 +1971,25 @@
         "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
         "无强制行政许可，但建议具备基础业绩与软著加分"
       ],
-      "summary": "[启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目]的潜在投标人应在启东市人民政府网获取招标文件，并于2027年01月06日上午08点30分（北京时间）前递交投标文件。",
+      "summary": "1.本次采购包含云平台综合服务、云存储服务两部分。服务商须完整提供平台基础能力、账号权限管理、GIS可视化展示、店铺及 监控设备 档案管理、视频接入预览回放、录像云端存储、多终端适配、省市平台数据对接、点位动态调整适配等全部平台功能服务。 2.同时包含平台日常运维保障、漏洞更新适配、业务操作指导培训",
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（自主采购）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/8f8fe649-331f-4d58-bfc6-01d4c1b9cc01.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-0D476981",
+          "title": "启东市烟花爆竹零售店（点）安全生产风险监测云平台租赁服务项目市场询价公告",
+          "source_name": "启东市人民政府网（采购前询价）",
+          "notice_type": "采购前询价公告",
+          "publish_date": "2026-12-07",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/f6bbdf93-0ea7-4c6b-b86b-6263a5df246b.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（采购前询价）"
     },
     {
       "id": "ZJ-0CFBAAE66B",
@@ -1666,7 +2015,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-09 (以正文为准)",
       "days_left": 9,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -1703,6 +2052,15 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 浙江政采云平台免费账号即可远程投标。"
       },
+      "attachments": [
+        {
+          "name": "宁波市北仑区滨海新城医院--信息系统维保项目需求文件.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1072PT/330206/10008778049/202612/43285e54-db18-4644-833a-0965ab3818f1.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "二、采购需求清单 商品名称 参数要求 购买数量 控制金额(元) 意向品牌 其他信息技术服务 核心参数要求: 商品类目: 其他信息技术服务; 服务内容:HIS\\LIS\\PASC等重要信息系统维保; 次要参数要求: 1年 125000.00 - 买家留言：具有与维保服务相匹配的人员和技术资质。 附件： 宁波市北仑区滨海新城医院--信息系统维保项目需求文件.docx 响应附件要求：按要求提供响应文件 三、收货信息 送货方式: 送货上门 送货时间: 工作日09:00-17:00 送货期限: 竞价成交后7个工作日内 送货地址： 浙江省 宁波市 北仑区 观海路288号滨海新城医院 送货备注： - 四、商务要求 商务项目 商务要求 宁波市北仑区滨海新城医院 信息 系统 维保项目 总体要求 投标人应基于宁波市北仑区滨海新城医院现有的硬件、网络、软件系统平台和数据库环境，充分利用现有资源，不浪费现有设备。",
       "base_match_score": 72,
       "score_breakdown": {
         "geo": 17,
@@ -1713,7 +2071,7 @@
       "match_reasons": [
         "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
       ],
-      "summary": "清单 商品名称 参数要求 购买数量 控制金额(元) 意向品牌 其他信息技术服务 核心参数要求: 商品类目: 其他信息技术服务; 服务内容:HIS\\LIS\\PASC等重要信息系统维保; 次要参数要求: 1年 125000.00 - 买家留言：具有与维保服务相匹配的人员和技术资质。",
+      "summary": "二、采购需求清单 商品名称 参数要求 购买数量 控制金额(元) 意向品牌 其他信息技术服务 核心参数要求: 商品类目: 其他信息技术服务; 服务内容:HIS\\LIS\\PASC等重要信息系统维保; 次要参数要求: 1年 125000.00 - 买家留言：具有与维保服务相匹配的人员和技术资质。 附件： 宁波市北仑…",
       "source_id": "zhejiang_zfcg",
       "source_name": "浙江政府采购网（浙江政采云）",
       "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=TUd21YJ12oWgmwR6pV1cuQ%3D%3D",
@@ -1731,8 +2089,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-2F7F69758C",
@@ -1758,7 +2115,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-19 10:00",
       "days_left": 19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -1799,6 +2156,7 @@
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -1898,6 +2256,7 @@
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -1995,6 +2354,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 64,
       "score_breakdown": {
         "geo": 23,
@@ -2025,7 +2386,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "ZJ-9D20F12FE7",
+          "title": "关于海盐县人民医院血液净化中心数智化管理信息系统软件升级建设项目的公开招标公告",
+          "source_name": "浙江政府采购网（浙江政采云）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-25",
+          "budget_text": "62.00 万元",
+          "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=d5TBKj2xhQ4hIX30zuRnmw%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "ZJ-9D20F12FE7",
@@ -2050,7 +2423,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-14 09:00",
       "days_left": 14,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2090,6 +2463,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 64,
       "score_breakdown": {
         "geo": 23,
@@ -2120,7 +2495,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "ZJ-CEB5BE859A",
+          "title": "关于海盐县人民医院血液净化中心数智化管理信息系统软件升级建设项目的更正公告",
+          "source_name": "浙江政府采购网（浙江政采云）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-12-29",
+          "budget_text": "62.00 万元",
+          "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=s35/b/Y585ieeQBtVBG3lQ%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "ZJ-189D6EE0D9",
@@ -2145,7 +2532,7 @@
       "publish_date": "2026-12-22",
       "deadline_date": "2027-01-06 09:00",
       "days_left": 6,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2185,6 +2572,15 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [
+        {
+          "name": "公平竞争审查表-椒江区区域卫生信息系统运行维护服务项目.pdf",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/339900/10007040996/202612/aa8f6ac5-6f13-4050-b96e-f5e8d3b8a9a3.pdf",
+          "ext": "pdf",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 59,
       "score_breakdown": {
         "geo": 17,
@@ -2213,8 +2609,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-154263821E",
@@ -2279,6 +2674,15 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [
+        {
+          "name": "采购结果更正说明.doc",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1014AN/330110/10009519622/202611/f24a720a-202f-4eb6-a0a8-5a8caf829b24.doc",
+          "ext": "doc",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 58,
       "score_breakdown": {
         "geo": 17,
@@ -2307,8 +2711,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-2AAA9A82FA",
@@ -2375,6 +2778,15 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-091.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10008674392/202612/6d9bd590-d61e-4670-8058-65cf27834f73.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 58,
       "score_breakdown": {
         "geo": 17,
@@ -2403,8 +2815,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-61929FE14D",
@@ -2429,7 +2840,7 @@
       "publish_date": "2026-12-28",
       "deadline_date": "2027-01-19 09:00",
       "days_left": 19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2469,6 +2880,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 57,
       "score_breakdown": {
         "geo": 17,
@@ -2497,8 +2910,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-237CD3ED0E",
@@ -2524,7 +2936,7 @@
       "publish_date": "2026-12-22",
       "deadline_date": "2027-01-01 (以正文为准)",
       "days_left": 1,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2565,6 +2977,7 @@
         "startup_advice": "启东本地项目！虽预算或规模偏大，建议致电采购人或代理机构了解后续是否有子模块分包、运维延续标，或联合本地具备资质伙伴合作承接。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -2598,101 +3011,6 @@
       "is_live_fetched": true
     },
     {
-      "id": "SH-9DA4ED23EC",
-      "title": "市知识产权局2027年数字化项目运维和综合保障的竞争性磋商公告",
-      "province": "上海",
-      "city": "上海市",
-      "district": "上海市本级",
-      "region_label": "上海 · 上海 · 上海市本级",
-      "is_qidong": false,
-      "is_nantong": false,
-      "geo_ring": "cross_river_1h",
-      "distance_km": 92,
-      "notice_type": "竞争性磋商公告",
-      "procurement_method": "竞争性磋商",
-      "category": "信息化运维服务",
-      "tags": [
-        "1h跨江圈",
-        "信息化运维服务",
-        "竞争性磋商"
-      ],
-      "budget_wan": 125.43,
-      "budget_text": "125.43 万元",
-      "publish_date": "2026-12-30",
-      "deadline_date": "2027-01-14 13:30",
-      "days_left": 14,
-      "is_today_new": true,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "上海市大数据中心",
-        "contact_person": "张晶晶",
-        "contact_phone": "021-63898824",
-        "address": "上海市寿阳路99弄15号"
-      },
-      "agency": {
-        "name": "上海信产管理咨询有限公司",
-        "contact_person": "代理项目负责人",
-        "contact_phone": "021-62261238"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "base_match_score": 53,
-      "score_breakdown": {
-        "geo": 28,
-        "barrier": 7,
-        "budget": 8,
-        "category": 10
-      },
-      "match_reasons": [
-        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
-      ],
-      "summary": "市知识产权局2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2027年01月14日 13:30 （北京时间）前提交响应文件。",
-      "source_id": "shanghai_zfcg",
-      "source_name": "上海政府采购网（上海政采云）",
-      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=cbVei0e0x1Q9x7bFpxIPQQ%3D%3D",
-      "is_live_fetched": true,
-      "tender_intel": {
-        "disqualify_flags": [
-          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市知识产权局2027年数字化项目运维和综合保》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "attachments": []
-    },
-    {
       "id": "SH-E28E7F6C7E",
       "title": "市统计局2027年数字化项目运维和综合保障的竞争性磋商公告",
       "province": "上海",
@@ -2716,7 +3034,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-13 13:30",
       "days_left": 13,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2756,6 +3074,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 53,
       "score_breakdown": {
         "geo": 28,
@@ -2784,8 +3104,103 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
+      }
+    },
+    {
+      "id": "SH-9DA4ED23EC",
+      "title": "市知识产权局2027年数字化项目运维和综合保障的竞争性磋商公告",
+      "province": "上海",
+      "city": "上海市",
+      "district": "上海市本级",
+      "region_label": "上海 · 上海 · 上海市本级",
+      "is_qidong": false,
+      "is_nantong": false,
+      "geo_ring": "cross_river_1h",
+      "distance_km": 92,
+      "notice_type": "竞争性磋商公告",
+      "procurement_method": "竞争性磋商",
+      "category": "信息化运维服务",
+      "tags": [
+        "1h跨江圈",
+        "信息化运维服务",
+        "竞争性磋商"
+      ],
+      "budget_wan": 125.43,
+      "budget_text": "125.43 万元",
+      "publish_date": "2026-12-30",
+      "deadline_date": "2027-01-14 13:30",
+      "days_left": 14,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "上海市大数据中心",
+        "contact_person": "张晶晶",
+        "contact_phone": "021-63898824",
+        "address": "上海市寿阳路99弄15号"
       },
-      "attachments": []
+      "agency": {
+        "name": "上海信产管理咨询有限公司",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "021-62261238"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "base_match_score": 53,
+      "score_breakdown": {
+        "geo": 28,
+        "barrier": 7,
+        "budget": 8,
+        "category": 10
+      },
+      "match_reasons": [
+        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
+      ],
+      "summary": "市知识产权局2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2027年01月14日 13:30 （北京时间）前提交响应文件。",
+      "source_id": "shanghai_zfcg",
+      "source_name": "上海政府采购网（上海政采云）",
+      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=cbVei0e0x1Q9x7bFpxIPQQ%3D%3D",
+      "is_live_fetched": true,
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市知识产权局2027年数字化项目运维和综合保》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      }
     },
     {
       "id": "SH-733A65E0FA",
@@ -2812,7 +3227,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-05 10:00",
       "days_left": 5,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2853,6 +3268,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "a0e83f14f5df4e6f833e41e574465786.docx",
+          "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1024FPA/open/b5d08970-9b14-4f09-b4a5-c4d10c5c89a2.docx",
+          "ext": "docx",
+          "source_name": "上海政府采购网（上海政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 53,
       "score_breakdown": {
         "geo": 28,
@@ -2881,8 +3305,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-708069AF7A",
@@ -2908,7 +3331,7 @@
       "publish_date": "2026-12-22",
       "deadline_date": "2027-01-14 09:00",
       "days_left": 14,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -2949,6 +3372,15 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [
+        {
+          "name": "浙江省招标文件公平竞争审查表.pdf",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/331099/10011752025/202612/b4b4cc95-fe77-4e05-bf19-8052cbd72fa8.pdf",
+          "ext": "pdf",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 53,
       "score_breakdown": {
         "geo": 17,
@@ -2977,8 +3409,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-0B88C37CDD",
@@ -3005,7 +3436,7 @@
       "publish_date": "2026-12-21",
       "deadline_date": "2027-01-04 09:30",
       "days_left": 4,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3046,6 +3477,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 53,
       "score_breakdown": {
         "geo": 28,
@@ -3074,106 +3507,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
-    },
-    {
-      "id": "JS-B03C84A38C",
-      "title": "南通市中级人民法院2026年系统改造项目采购公告",
-      "province": "江苏",
-      "city": "南通市",
-      "district": "南通市本级",
-      "region_label": "江苏 · 南通 · 南通市本级",
-      "is_qidong": false,
-      "is_nantong": true,
-      "geo_ring": "nantong",
-      "distance_km": 78,
-      "notice_type": "招标/采购公告",
-      "procurement_method": "公开招标",
-      "category": "软件定制开发",
-      "tags": [
-        "南通辖区",
-        "软件定制开发",
-        "公开招标"
-      ],
-      "budget_wan": 757.49,
-      "budget_text": "757.49 万元",
-      "publish_date": "2026-12-25",
-      "deadline_date": "2027-01-15 09:30",
-      "days_left": 15,
-      "is_today_new": true,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "江苏省南通市中级人民法院",
-        "contact_person": "黄先生",
-        "contact_phone": "0513-68506341",
-        "address": "工农路246号"
-      },
-      "agency": {
-        "name": "南通市公共资源交易中心",
-        "contact_person": "陈露",
-        "contact_phone": "0513-59001986"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "attachments": [],
-      "tender_intel": {
-        "disqualify_flags": [
-          "不接受联合体投标，须以单一营业执照主体独立响应",
-          "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
-          "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到江苏省南通市中级人民法院的《南通市中级人民法院2026年系统改造项目采购》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "base_match_score": 50,
-      "score_breakdown": {
-        "geo": 30,
-        "barrier": 7,
-        "budget": 4,
-        "category": 9
-      },
-      "match_reasons": [
-        "南通同城圈（距启东约 78km，苏采云不见面开标+当日往返）"
-      ],
-      "summary": "南通市中级人民法院2026年系统改造项目 JSZC-320600-JZCG-G2026-0253 招标项目的潜在投标人应在 详见采购文件 获取招标文件，并于 2027-01-15 09:30 （北京时间）前递交投标文 件。",
-      "source_id": "nantong_ggzy",
-      "source_name": "南通市公共资源交易平台（含启东分中心）",
-      "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261225/9534b6a1-e969-4e93-8ce6-e75a5ce45d31.html",
-      "is_live_fetched": true
+      }
     },
     {
       "id": "JS-C09706CDF1",
@@ -3199,7 +3533,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-04 (以正文为准)",
       "days_left": 4,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3240,6 +3574,7 @@
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -3273,6 +3608,105 @@
       "is_live_fetched": true
     },
     {
+      "id": "JS-B03C84A38C",
+      "title": "南通市中级人民法院2026年系统改造项目采购公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "南通市本级",
+      "region_label": "江苏 · 南通 · 南通市本级",
+      "is_qidong": false,
+      "is_nantong": true,
+      "geo_ring": "nantong",
+      "distance_km": 78,
+      "notice_type": "招标/采购公告",
+      "procurement_method": "公开招标",
+      "category": "软件定制开发",
+      "tags": [
+        "南通辖区",
+        "软件定制开发",
+        "公开招标"
+      ],
+      "budget_wan": 757.49,
+      "budget_text": "757.49 万元",
+      "publish_date": "2026-12-25",
+      "deadline_date": "2027-01-15 09:30",
+      "days_left": 15,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "江苏省南通市中级人民法院",
+        "contact_person": "黄先生",
+        "contact_phone": "0513-68506341",
+        "address": "工农路246号"
+      },
+      "agency": {
+        "name": "南通市公共资源交易中心",
+        "contact_person": "陈露",
+        "contact_phone": "0513-59001986"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "tender_intel": {
+        "disqualify_flags": [
+          "不接受联合体投标，须以单一营业执照主体独立响应",
+          "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
+          "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到江苏省南通市中级人民法院的《南通市中级人民法院2026年系统改造项目采购》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 50,
+      "score_breakdown": {
+        "geo": 30,
+        "barrier": 7,
+        "budget": 4,
+        "category": 9
+      },
+      "match_reasons": [
+        "南通同城圈（距启东约 78km，苏采云不见面开标+当日往返）"
+      ],
+      "summary": "南通市中级人民法院2026年系统改造项目 JSZC-320600-JZCG-G2026-0253 招标项目的潜在投标人应在 详见采购文件 获取招标文件，并于 2027-01-15 09:30 （北京时间）前递交投标文 件。",
+      "source_id": "nantong_ggzy",
+      "source_name": "南通市公共资源交易平台（含启东分中心）",
+      "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261225/9534b6a1-e969-4e93-8ce6-e75a5ce45d31.html",
+      "is_live_fetched": true
+    },
+    {
       "id": "JS-3C8581F219",
       "title": "南通市应急管理局政务信息系统改造采购项目（重新采购）采购公告",
       "province": "江苏",
@@ -3296,7 +3730,7 @@
       "publish_date": "2026-12-23",
       "deadline_date": "2027-01-14 10:00",
       "days_left": 14,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3337,6 +3771,7 @@
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -3367,7 +3802,20 @@
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261223/5b9b818c-9bcd-4519-8633-02200a344a5d.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-464FCA7516",
+          "title": "南通市应急管理局政务信息系统改造采购项目采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-11-23",
+          "budget_text": "805.88 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261123/7be97929-05ed-445d-9c7b-5b866e82ac0c.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-517A115C3D",
@@ -3393,7 +3841,7 @@
       "publish_date": "2026-12-24",
       "deadline_date": "2027-01-05 13:30",
       "days_left": 5,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3433,6 +3881,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 28,
@@ -3461,103 +3911,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
-    },
-    {
-      "id": "SH-8ADAC72708",
-      "title": "市国资委2027年数字化项目运维和综合保障的竞争性磋商公告",
-      "province": "上海",
-      "city": "上海市",
-      "district": "上海市本级",
-      "region_label": "上海 · 上海 · 上海市本级",
-      "is_qidong": false,
-      "is_nantong": false,
-      "geo_ring": "cross_river_1h",
-      "distance_km": 92,
-      "notice_type": "竞争性磋商公告",
-      "procurement_method": "竞争性磋商",
-      "category": "信息化运维服务",
-      "tags": [
-        "1h跨江圈",
-        "信息化运维服务",
-        "竞争性磋商"
-      ],
-      "budget_wan": 179.73,
-      "budget_text": "179.73 万元",
-      "publish_date": "2026-12-22",
-      "deadline_date": "2027-01-04 14:00",
-      "days_left": 4,
-      "is_today_new": true,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "上海市大数据中心",
-        "contact_person": "赵贞",
-        "contact_phone": "021-63898824",
-        "address": "上海市静安区寿阳路99弄15号"
-      },
-      "agency": {
-        "name": "上海中世建设咨询有限公司",
-        "contact_person": "代理项目负责人",
-        "contact_phone": "021-62441033"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "base_match_score": 49,
-      "score_breakdown": {
-        "geo": 28,
-        "barrier": 7,
-        "budget": 4,
-        "category": 10
-      },
-      "match_reasons": [
-        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
-      ],
-      "summary": "市国资委2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2027年01月04日 14:00 （北京时间）前提交响应文件。",
-      "source_id": "shanghai_zfcg",
-      "source_name": "上海政府采购网（上海政采云）",
-      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=iI2ta4eL2JVvbZIu7Yplag%3D%3D",
-      "is_live_fetched": true,
-      "tender_intel": {
-        "disqualify_flags": [
-          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市国资委2027年数字化项目运维和综合保障的》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-9872C11741",
@@ -3583,7 +3937,7 @@
       "publish_date": "2026-12-22",
       "deadline_date": "2027-01-06 14:00",
       "days_left": 6,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3623,6 +3977,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 28,
@@ -3651,8 +4007,103 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
+      }
+    },
+    {
+      "id": "SH-8ADAC72708",
+      "title": "市国资委2027年数字化项目运维和综合保障的竞争性磋商公告",
+      "province": "上海",
+      "city": "上海市",
+      "district": "上海市本级",
+      "region_label": "上海 · 上海 · 上海市本级",
+      "is_qidong": false,
+      "is_nantong": false,
+      "geo_ring": "cross_river_1h",
+      "distance_km": 92,
+      "notice_type": "竞争性磋商公告",
+      "procurement_method": "竞争性磋商",
+      "category": "信息化运维服务",
+      "tags": [
+        "1h跨江圈",
+        "信息化运维服务",
+        "竞争性磋商"
+      ],
+      "budget_wan": 179.73,
+      "budget_text": "179.73 万元",
+      "publish_date": "2026-12-22",
+      "deadline_date": "2027-01-04 14:00",
+      "days_left": 4,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "上海市大数据中心",
+        "contact_person": "赵贞",
+        "contact_phone": "021-63898824",
+        "address": "上海市静安区寿阳路99弄15号"
       },
-      "attachments": []
+      "agency": {
+        "name": "上海中世建设咨询有限公司",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "021-62441033"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "base_match_score": 49,
+      "score_breakdown": {
+        "geo": 28,
+        "barrier": 7,
+        "budget": 4,
+        "category": 10
+      },
+      "match_reasons": [
+        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
+      ],
+      "summary": "市国资委2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2027年01月04日 14:00 （北京时间）前提交响应文件。",
+      "source_id": "shanghai_zfcg",
+      "source_name": "上海政府采购网（上海政采云）",
+      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=iI2ta4eL2JVvbZIu7Yplag%3D%3D",
+      "is_live_fetched": true,
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市国资委2027年数字化项目运维和综合保障的》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      }
     },
     {
       "id": "SH-60C229FE90",
@@ -3678,7 +4129,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-20 10:00",
       "days_left": 20,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3718,6 +4169,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -3747,7 +4200,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "SH-C822E3315F",
+          "title": "上海市规划资源局数字化项目运维服务（2027年运维项目）的采购公告更正公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-12-30",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=P3eYd3VhHA0v9MQkb1Y4rQ%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-118ED9841D",
@@ -3773,7 +4238,7 @@
       "publish_date": "2026-12-29",
       "deadline_date": "2027-01-25 09:30",
       "days_left": 25,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -3813,6 +4278,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "采购需求-公立.docx",
+          "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1024FPA/310115/2100000000063346/202612/51fc9660-0041-4879-bc4c-cdd290bbf9a2.docx",
+          "ext": "docx",
+          "source_name": "上海政府采购网（上海政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -3841,103 +4315,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
-    },
-    {
-      "id": "SH-5D6636C228",
-      "title": "浦东300号信息系统2027年数字化项目运维和综合保障的公开招标公告",
-      "province": "上海",
-      "city": "上海市",
-      "district": "浦东新区",
-      "region_label": "上海 · 上海 · 浦东新区",
-      "is_qidong": false,
-      "is_nantong": false,
-      "geo_ring": "cross_river_1h",
-      "distance_km": 85,
-      "notice_type": "招标/采购公告",
-      "procurement_method": "公开招标",
-      "category": "信息化运维服务",
-      "tags": [
-        "1h跨江圈",
-        "信息化运维服务",
-        "公开招标"
-      ],
-      "budget_wan": 448.48,
-      "budget_text": "448.48 万元",
-      "publish_date": "2026-12-29",
-      "deadline_date": "2027-01-19 09:30",
-      "days_left": 19,
-      "is_today_new": true,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "上海市大数据中心",
-        "contact_person": "赵贞",
-        "contact_phone": "021-23170327",
-        "address": "上海市寿阳路99弄15号"
-      },
-      "agency": {
-        "name": "上海中世建设咨询有限公司",
-        "contact_person": "代理项目负责人",
-        "contact_phone": "021-52555819"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "base_match_score": 48,
-      "score_breakdown": {
-        "geo": 28,
-        "barrier": 7,
-        "budget": 4,
-        "category": 9
-      },
-      "match_reasons": [
-        "崇启/沪苏通1小时跨江圈（距启东约 85km，交付极其便利）"
-      ],
-      "summary": "浦东300号信息系统2027年数字化项目运维和综合保障 招标项目的潜在投标人应在 上海市政府采购网 获取招标文件，并于 2027年01月19日 09:30 （北京时间）前递交投标文件。",
-      "source_id": "shanghai_zfcg",
-      "source_name": "上海政府采购网（上海政采云）",
-      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=0mUEQbFEydAqQU/W4J5rvw%3D%3D",
-      "is_live_fetched": true,
-      "tender_intel": {
-        "disqualify_flags": [
-          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《浦东300号信息系统2027年数字化项目运维》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-8FDD33268E",
@@ -3963,7 +4341,7 @@
       "publish_date": "2026-12-29",
       "deadline_date": "2027-01-25 10:00",
       "days_left": 25,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4003,6 +4381,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "上海市浦东新区生态环境局综合协调中心2026年12月政府采购意向.pdf",
+          "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1024FPA/319900/2100000000084397/202612/4f7b54df-169d-4cf4-b8fb-800d0d5ca006.pdf",
+          "ext": "pdf",
+          "source_name": "上海政府采购网（上海政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4013,7 +4400,7 @@
       "match_reasons": [
         "崇启/沪苏通1小时跨江圈（距启东约 85km，交付极其便利）"
       ],
-      "summary": "信息系统运维（2027年新一轮采购） 招标项目的潜在投标人应在 上海市政府采购网 获取招标文件，并于 2027年01月25日 10:00 （北京时间）前递交投标文件。",
+      "summary": "采购需求： 包名称： 信息系统运维（2027年新一轮采购） 数量： 1 预算金额（元）： 7563500.00 简要规格描述或项目基本概况介绍、用途： 上海市浦东新区生态环境局主要负责生态环境、水务、海洋、绿化和市容等多个行业的统筹协调和监督管理工作，各行业的管理涉及了众多信息化系统。为进一步健全运维工作机制…",
       "source_id": "shanghai_zfcg",
       "source_name": "上海政府采购网（上海政采云）",
       "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=Lsd/0GOTMoW/Bf/xMHBqaQ%3D%3D",
@@ -4031,8 +4418,103 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
+      }
+    },
+    {
+      "id": "SH-5D6636C228",
+      "title": "浦东300号信息系统2027年数字化项目运维和综合保障的公开招标公告",
+      "province": "上海",
+      "city": "上海市",
+      "district": "浦东新区",
+      "region_label": "上海 · 上海 · 浦东新区",
+      "is_qidong": false,
+      "is_nantong": false,
+      "geo_ring": "cross_river_1h",
+      "distance_km": 85,
+      "notice_type": "招标/采购公告",
+      "procurement_method": "公开招标",
+      "category": "信息化运维服务",
+      "tags": [
+        "1h跨江圈",
+        "信息化运维服务",
+        "公开招标"
+      ],
+      "budget_wan": 448.48,
+      "budget_text": "448.48 万元",
+      "publish_date": "2026-12-29",
+      "deadline_date": "2027-01-19 09:30",
+      "days_left": 19,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "上海市大数据中心",
+        "contact_person": "赵贞",
+        "contact_phone": "021-23170327",
+        "address": "上海市寿阳路99弄15号"
       },
-      "attachments": []
+      "agency": {
+        "name": "上海中世建设咨询有限公司",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "021-52555819"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "base_match_score": 48,
+      "score_breakdown": {
+        "geo": 28,
+        "barrier": 7,
+        "budget": 4,
+        "category": 9
+      },
+      "match_reasons": [
+        "崇启/沪苏通1小时跨江圈（距启东约 85km，交付极其便利）"
+      ],
+      "summary": "浦东300号信息系统2027年数字化项目运维和综合保障 招标项目的潜在投标人应在 上海市政府采购网 获取招标文件，并于 2027年01月19日 09:30 （北京时间）前递交投标文件。",
+      "source_id": "shanghai_zfcg",
+      "source_name": "上海政府采购网（上海政采云）",
+      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=0mUEQbFEydAqQU/W4J5rvw%3D%3D",
+      "is_live_fetched": true,
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《浦东300号信息系统2027年数字化项目运维》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      }
     },
     {
       "id": "SH-6458AEAC79",
@@ -4057,7 +4539,7 @@
       "publish_date": "2026-12-28",
       "deadline_date": "2027-01-08 09:00",
       "days_left": 8,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4097,6 +4579,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 23,
@@ -4125,8 +4609,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-22C2D09822",
@@ -4152,7 +4635,7 @@
       "publish_date": "2026-12-28",
       "deadline_date": "2027-01-18 10:00",
       "days_left": 18,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4192,6 +4675,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "采购需求： 标项一 包名称： 市市场监管局2027年数字化试验区项目运维和综合保障 数量： 1 预算金额（元）： 8116272.00 简要规格描述或项目基本概况介绍、用途： 对全国市场监管数字化试验区（上海）项目（二期）、市市场监管标准化管理系统、市场监管反垄断与价格监督检查系统、市市场监管计量管理系统、市市场监管局基础设施、市市场监管企业信用公示系统、市市场监管食品安全监管系统、市市场监管特种设备安全监管系统、市市场监管消费者权益保护子系统、市市场监管质量发展系统中的应用软件、产品软件、安全产品的维护及相关安全服务，以及国家总局链路和桌面终端的维护服务，保障市上海市市场监督管理局的日常业务开展。",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4202,7 +4687,7 @@
       "match_reasons": [
         "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
       ],
-      "summary": "市市场监管局2027年数字化项目运维和综合保障服务 招标项目的潜在投标人应在 上海市政府采购网 获取招标文件，并于 2027年01月18日 10:00 （北京时间）前递交投标文件。",
+      "summary": "采购需求： 标项一 包名称： 市市场监管局2027年数字化试验区项目运维和综合保障 数量： 1 预算金额（元）： 8116272.00 简要规格描述或项目基本概况介绍、用途： 对全国市场监管数字化试验区（上海）项目（二期）、市市场监管标准化管理系统、市场监管反垄断与价格监督检查系统、市市场监管计量管理系统、市…",
       "source_id": "shanghai_zfcg",
       "source_name": "上海政府采购网（上海政采云）",
       "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=6dUolpKAwnPwcIfLD9MGrw%3D%3D",
@@ -4220,8 +4705,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-2ECD9D9A18",
@@ -4247,7 +4731,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-15 10:00",
       "days_left": 15,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4287,6 +4771,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4315,8 +4801,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-F95EC870C9",
@@ -4342,7 +4827,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-15 09:00",
       "days_left": 15,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4382,6 +4867,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4410,8 +4897,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-793CBE0896",
@@ -4437,7 +4923,7 @@
       "publish_date": "2026-12-24",
       "deadline_date": "2027-01-19 10:00",
       "days_left": 19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4477,6 +4963,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4505,8 +4993,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-D0CA7BA5ED",
@@ -4532,7 +5019,7 @@
       "publish_date": "2026-12-23",
       "deadline_date": "2027-01-13 11:00",
       "days_left": 13,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4572,6 +5059,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4600,8 +5089,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-FF3638BB80",
@@ -4628,7 +5116,7 @@
       "publish_date": "2026-12-21",
       "deadline_date": "2027-01-11 10:00",
       "days_left": 11,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -4669,6 +5157,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4697,8 +5187,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-ADD6F4BFE0",
@@ -4766,6 +5255,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "补充更正.pdf",
+          "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1014AN/319900/2100000000097145/202612/74ec72b4-a854-4d01-9aa9-b426b001e554.pdf",
+          "ext": "pdf",
+          "source_name": "上海政府采购网（上海政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 48,
       "score_breakdown": {
         "geo": 28,
@@ -4795,7 +5293,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "SH-F18F25E347",
+          "title": "上海市住房公积金综合业务和管理平台项目（2027年运维）的更正公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-12-23",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=j9aDd4qVc/HQDaKFteLL8g%3D%3D",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-A201D464AE",
@@ -4890,7 +5400,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "SH-03624F3F44",
@@ -4955,6 +5466,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 上海政采云平台免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 43,
       "score_breakdown": {
         "geo": 28,
@@ -4984,8 +5497,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-30D26CE8CC",
@@ -5010,7 +5522,7 @@
       "publish_date": "2026-12-25",
       "deadline_date": "2027-01-18 09:30",
       "days_left": 18,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -5050,6 +5562,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 43,
       "score_breakdown": {
         "geo": 23,
@@ -5078,8 +5592,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-7ED8AA4730",
@@ -5175,7 +5688,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "ZJ-4F5D33ADE4",
@@ -5200,7 +5714,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-20 09:00",
       "days_left": 20,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -5240,6 +5754,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 41,
       "score_breakdown": {
         "geo": 17,
@@ -5266,8 +5782,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-240E1DB970",
@@ -5292,7 +5807,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-19 09:00",
       "days_left": 19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -5332,6 +5847,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 41,
       "score_breakdown": {
         "geo": 17,
@@ -5358,8 +5875,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-F72A91A363",
@@ -5451,7 +5967,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "ZJ-B7D9B1FC8E",
@@ -5543,7 +6060,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "SH-35947A0F5E",
@@ -5607,6 +6125,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 上海政采云平台免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 39,
       "score_breakdown": {
         "geo": 23,
@@ -5637,7 +6157,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "SH-CDAE44B1CA",
+          "title": "上海市青浦区人民法院审判业务用房开办数字化子系统建设项目的公开招标公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-08",
+          "budget_text": "2899.18 万元",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=38B3G%2BMgBY4cmHF3Li60Ag%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-8DBE9D604C",
@@ -5701,6 +6233,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 上海政采云平台免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 39,
       "score_breakdown": {
         "geo": 23,
@@ -5730,8 +6264,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-D507A8E319",
@@ -5756,7 +6289,7 @@
       "publish_date": "2026-12-30",
       "deadline_date": "2027-01-20 09:30",
       "days_left": 20,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -5796,6 +6329,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 37,
       "score_breakdown": {
         "geo": 17,
@@ -5822,8 +6357,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-3E6221104C",
@@ -5917,7 +6451,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "ZJ-7BA2FD0245",
@@ -6009,7 +6544,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "ZJ-93E7FA2CFF",
@@ -6074,6 +6610,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-092.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10007034735/202612/c5d74b01-2caa-4fad-be99-10e4f6ef47fb.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 37,
       "score_breakdown": {
         "geo": 17,
@@ -6100,8 +6645,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-A6B773FBF3",
@@ -6126,7 +6670,7 @@
       "publish_date": "2026-12-28",
       "deadline_date": "2027-01-19 13:30",
       "days_left": 19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -6166,6 +6710,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 36,
       "score_breakdown": {
         "geo": 17,
@@ -6192,8 +6738,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-CBC66D6AD5",
@@ -6218,7 +6763,7 @@
       "publish_date": "2026-12-23",
       "deadline_date": "2027-01-02 (以正文为准)",
       "days_left": 2,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -6258,6 +6803,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "宁波市域空间治理数字化平台宁海分仓分节点（二期）定稿.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330203/10009320944/202612/d9523803-0d63-4685-b523-698ca7cb86f9.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 36,
       "score_breakdown": {
         "geo": 17,
@@ -6284,8 +6838,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-QD-2A280ED4",
@@ -6320,7 +6873,7 @@
         "name": "启东市市域社会治理现代化指挥中心",
         "contact_person": "联系电话",
         "contact_phone": "0513-83330092",
-        "address": ""
+        "address": "启东市世纪大道2099号"
       },
       "agency": {
         "name": "政府采购中心 / 代理机构",
@@ -6353,7 +6906,8 @@
         {
           "name": "创新应用项目开发及系统接口开发（启东市12345热线智能化应用）项目市场询价公告.docx",
           "url": "http://www.qidong.gov.cn/qdsrmzf/upload/5ecd5693-6013-4727-b1e8-3f5b2bd31365.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
         }
       ],
       "tender_intel": {
@@ -6386,7 +6940,22 @@
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（采购前询价）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/0a1e9720-32db-45d7-b3e0-a1754123a775.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "requirement_detail": "一、项目概况及采购需求 （一）项目概况 本项目为启东12345热线智能化 应用 项目，采购人为启东市 市 域 社会 治理现代化指挥中心，服务地点位于启东市。项目采用购买服务方式，由服务供应商在现有12345热线平台基础上， 提供智能座席助手、智能派单、智能质检三大功能模块的开发部署、对接迁移、运行维护及持续优化等一体化服务，并对现有工单流程、历史数据和知识资源进行融合应用，实现热线受理、派单、质检全流程的智能化辅助，提升热线接通效率、派单准确率和话务服务质量。 本项目服务期为 2 年，服务费按年度计取、按年度等额支付，年度服务费在服务期内固定不变。服务期内平台的所有权及软件著作权归供应商所有，采购人享有平台使用权；采购人提供的工单、通话录音等业务数据以及服务过程中形成的数据归采购人所有。服务期满或合同终止后，供应商应按采购人要求完整移交全部业务数据，并配合采购人完成业务平稳过渡。 （二）建设内容 本项目建设内容及功能项数如下，具体功能要求及交互逻辑详见附件1。",
+      "related_notices": [
+        {
+          "id": "JS-F9C0131D6A",
+          "title": "创新应用项目开发及系统接口开发（启东市12345热线智能化应用）采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-28",
+          "budget_text": "26.10 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261228/0967c098-65fe-4ec8-a60c-6e0dd814f5af.html",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（采购前询价）"
     },
     {
       "id": "ZJ-6256D50A5C",
@@ -6481,7 +7050,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "JS-1604D4DCED",
@@ -6548,6 +7118,7 @@
         "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
@@ -6650,9 +7221,23 @@
         {
           "name": "20261123 启东政协网站、启东智慧政协系统改造.doc",
           "url": "http://www.qidong.gov.cn/qdsrmzf/upload/c8e8976d-2306-4e5f-a1cc-cc24a16b804d.doc",
-          "ext": "doc"
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "20261111 启东政协网站、启东智慧政协系统改造.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/176f678b-219a-4897-8658-1d6a43a952d8.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "（政协办）采购前询价公告、询价表1013.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/7f83754e-8a06-4c15-b85e-20b3becb738a.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
         }
       ],
+      "requirement_detail": "本项目为不见面开标模式，供应商须在规定的响应文件接收截止时间前将响应文件邮寄（只接收顺丰）至规定接收地点。",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -6682,11 +7267,177 @@
         "专门面向中小微企业 + 零专项资质门槛（大厂不可投）",
         "预算 10.00 万精准命中您设定的 5~50万 主力区间"
       ],
-      "summary": "[启东政协网站、启东智慧政协系统改造项目（二次）]的潜在供应商应在[启东市人民政府网]获取采购文件，并于2026年 12 月 4 日 09点 00分（北京时间）前提交响应文件。",
+      "summary": "本项目为不见面开标模式，供应商须在规定的响应文件接收截止时间前将响应文件邮寄（只接收顺丰）至规定接收地点。",
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（自主采购）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/a289b1f0-f5e1-4a46-a536-68446d56d33a.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-8DDEB3D2",
+          "title": "启东政协网站、启东智慧政协系统改造项目采购磋商文件",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "竞争性磋商公告",
+          "publish_date": "2026-11-11",
+          "budget_text": "10.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/39ae2f58-72a1-4dd6-b7d2-4007c01ca319.html",
+          "attachments_count": 3
+        },
+        {
+          "id": "JS-QD-278C188F",
+          "title": "启东政协网站、启东智慧政协系统改造项目采购前询价公告",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "询价采购公告",
+          "publish_date": "2026-10-13",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/b2e70b76-fe5a-4c78-a716-a54b90ada497.html",
+          "attachments_count": 3
+        }
+      ],
+      "multi_source_count": 3
+    },
+    {
+      "id": "JS-QD-8DDEB3D2",
+      "title": "启东政协网站、启东智慧政协系统改造项目采购磋商文件",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "竞争性磋商公告",
+      "procurement_method": "竞争性磋商",
+      "category": "网站与政务轻应用",
+      "tags": [
+        "启东本地",
+        "自主采购",
+        "网站与政务轻应用",
+        "零专项资质门槛"
+      ],
+      "budget_wan": 10.0,
+      "budget_text": "10.00 万元",
+      "publish_date": "2026-11-11",
+      "deadline_date": "2026-11-21 (以正文为准)",
+      "days_left": -40,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "中国人民政治协商会议江苏省启东市委员会办公室",
+        "contact_person": "陆先生",
+        "contact_phone": "13912225373",
+        "address": "启东市汇龙镇世纪大道1288号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "13912225373"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": true,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）",
+          "专项扶持：本项目【专门面向中小微企业】采购，只需填写标准《中小企业声明函》，大型软件企业不可参与竞争"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "20261123 启东政协网站、启东智慧政协系统改造.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/c8e8976d-2306-4e5f-a1cc-cc24a16b804d.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "20261111 启东政协网站、启东智慧政协系统改造.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/176f678b-219a-4897-8658-1d6a43a952d8.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "（政协办）采购前询价公告、询价表1013.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/7f83754e-8a06-4c15-b85e-20b3becb738a.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        }
+      ],
+      "requirement_detail": "本项目为不见面开标模式，供应商须在规定的响应文件接收截止时间前将响应文件邮寄（只接收顺丰）至规定接收地点。",
+      "tender_intel": {
+        "disqualify_flags": [
+          "不接受联合体投标，须以单一营业执照主体独立响应",
+          "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
+          "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到中国人民政治协商会议江苏省启东市委员会办公室的《启东政协网站、启东智慧政协系统改造项目采购磋》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 76,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 33,
+        "budget": 20,
+        "category": 10
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "专门面向中小微企业 + 零专项资质门槛（大厂不可投）",
+        "预算 10.00 万精准命中您设定的 5~50万 主力区间"
+      ],
+      "summary": "本项目为不见面开标模式，供应商须在规定的响应文件接收截止时间前将响应文件邮寄（只接收顺丰）至规定接收地点。",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（自主采购）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/39ae2f58-72a1-4dd6-b7d2-4007c01ca319.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-8D423C05",
+          "title": "启东政协网站、启东智慧政协系统改造项目（二次）采购磋商文件",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "竞争性磋商公告",
+          "publish_date": "2026-11-23",
+          "budget_text": "10.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/a289b1f0-f5e1-4a46-a536-68446d56d33a.html",
+          "attachments_count": 3
+        },
+        {
+          "id": "JS-QD-278C188F",
+          "title": "启东政协网站、启东智慧政协系统改造项目采购前询价公告",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "询价采购公告",
+          "publish_date": "2026-10-13",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/b2e70b76-fe5a-4c78-a716-a54b90ada497.html",
+          "attachments_count": 3
+        }
+      ],
+      "multi_source_count": 3
     },
     {
       "id": "JS-F649B9C756",
@@ -6754,7 +7505,15 @@
         ],
         "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
       },
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "附件：启东市房屋征收（搬迁）安置信息管理系统改造项目采购前询价表.docx",
+          "url": "http://www.qidong.gov.cn/qdszjj/upload/cd17766a-ac65-48ce-b8ff-b6c3693f3b2e.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
+        }
+      ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
@@ -6787,7 +7546,146 @@
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261109/2cfd4eb3-5bc3-4fb1-a002-d30131d40cea.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-A4828242",
+          "title": "启东市房屋征收（搬迁）安置信息管理系统改造项目采购前询价公告",
+          "source_name": "启东市人民政府网（采购前询价）",
+          "notice_type": "采购前询价公告",
+          "publish_date": "2026-10-08",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/836f0fa4-14be-49cf-9c80-77d71b5c83c5.html",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
+    },
+    {
+      "id": "JS-QD-8D918767",
+      "title": "启东铁路沿线综合治理信息化管理平台竞争性谈判公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "竞争性谈判公告",
+      "procurement_method": "竞争性谈判",
+      "category": "数据与AI应用",
+      "tags": [
+        "启东本地",
+        "自主采购",
+        "数据与AI应用",
+        "零专项资质门槛"
+      ],
+      "budget_wan": 4.0,
+      "budget_text": "4.00 万元",
+      "publish_date": "2026-11-10",
+      "deadline_date": "2026-11-16 14:30",
+      "days_left": -45,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "启东市交通运输局",
+        "contact_person": "黄先生",
+        "contact_phone": "0513-68958811",
+        "address": "启东市汇龙镇世纪大道2099号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "黄先生",
+        "contact_phone": "0513-68958811"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "附件：启东铁路沿线综合治理信息化管理平台竞争性谈判文件.docx",
+          "url": "http://www.qidong.gov.cn/qdsjtysj/upload/d7b8e430-1c42-4466-b645-8c2b6b61d851.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "附件：启东铁路沿线综合治理信息化管理平台运维项目市场询价报价单.docx",
+          "url": "http://www.qidong.gov.cn/qdsjtysj/upload/5e53657e-6f34-4d72-b14f-4dc2a5f1ac94.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
+        }
+      ],
+      "requirement_detail": "本项目为启东铁路沿线综合治理信息化管理平台的后续维护项目，主要是通过运行维护人员和后台支撑团队，提供常态、规范和专业的巡检、故障应急恢复、软硬件维保服务来保证系统可靠稳定运行。",
+      "tender_intel": {
+        "disqualify_flags": [
+          "不接受联合体投标，须以单一营业执照主体独立响应",
+          "正文/附件含带星号（★）或实质性条款，须逐条满足响应，缺项可能废标"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到启东市交通运输局的《启东铁路沿线综合治理信息化管理平台竞争性谈判》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 71,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 20,
+        "category": 8
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）",
+        "预算 4.00 万（5万以下轻量快单，决策快、周期短）"
+      ],
+      "summary": "采购需求：详见谈判文件，请仔细研究； 合同履行期限：详见谈判文件第三部分； 本项目不接受联合体； 本项目不接受分包。 二、供应商资格要求 1. 供应商须满足《中华人民共和国政府采购法》第二十二条的规定； 2. 投标供应商自2024年9月1日以来（以合同签订时间为准）承担过类似信息化运维项目业绩； 3. 未被“…",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（自主采购）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/d86c9945-a307-4633-8846-7547f5c97015.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-AAB9FF37",
+          "title": "2026年启东铁路沿线综合治理信息化管理平台运维项目询价公告",
+          "source_name": "启东市人民政府网（采购前询价）",
+          "notice_type": "采购前询价公告",
+          "publish_date": "2026-10-14",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/6285fc72-11d5-4dd6-a0e2-3fa2bb096251.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（采购前询价）"
     },
     {
       "id": "JS-QD-1BC5CE7A",
@@ -6814,7 +7712,7 @@
       "publish_date": "2026-11-17",
       "deadline_date": "2026-12-12 (市场调研·预计发标期)",
       "days_left": -19,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -6855,9 +7753,11 @@
         {
           "name": "附件：启东市地理信息系统（GIS）（二期）采购项目市场询价表.doc",
           "url": "http://www.qidong.gov.cn/qdszjj/upload/631c4724-be49-4bae-82c2-17bbc8728085.doc",
-          "ext": "doc"
+          "ext": "doc",
+          "source_name": "启东市人民政府网（采购前询价）"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -6889,6 +7789,383 @@
       "source_name": "启东市人民政府网（采购前询价）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/a2d52193-0b9a-41d6-989c-5c39c158b955.html",
       "is_live_fetched": true
+    },
+    {
+      "id": "JS-QD-AAB9FF37",
+      "title": "2026年启东铁路沿线综合治理信息化管理平台运维项目询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "采购前询价公告",
+      "procurement_method": "询价采购",
+      "category": "信息化运维服务",
+      "tags": [
+        "启东本地",
+        "采购前询价",
+        "信息化运维服务",
+        "零专项资质门槛"
+      ],
+      "budget_wan": null,
+      "budget_text": "详见官网正文",
+      "publish_date": "2026-10-14",
+      "deadline_date": "2026-11-08 (市场调研·预计发标期)",
+      "days_left": -53,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "启东市交通运输局",
+        "contact_person": "黄先生",
+        "contact_phone": "0513-68958811",
+        "address": "启东市汇龙镇世纪大道2099号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "联系电话",
+        "contact_phone": "0513-68958811"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "采用询价/竞价机制：满足基础功能需求前提下按报价成交，无需软著/ISO等商务加分资质，对初创团队最友好！"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "附件：启东铁路沿线综合治理信息化管理平台竞争性谈判文件.docx",
+          "url": "http://www.qidong.gov.cn/qdsjtysj/upload/d7b8e430-1c42-4466-b645-8c2b6b61d851.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "附件：启东铁路沿线综合治理信息化管理平台运维项目市场询价报价单.docx",
+          "url": "http://www.qidong.gov.cn/qdsjtysj/upload/5e53657e-6f34-4d72-b14f-4dc2a5f1ac94.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
+        }
+      ],
+      "requirement_detail": "本项目为启东铁路沿线综合治理信息化管理平台的后续维护项目，主要是通过运行维护人员和后台支撑团队，提供常态、规范和专业的巡检、故障应急恢复、软硬件维保服务来保证系统可靠稳定运行。",
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "当前为采购前市场询价阶段：暂无死板打分表，合理报价 + 清晰的功能清单说明最易建立甲方首轮信任",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地的软件开发团队，看到启东市交通运输局发布的《2026年启东铁路沿线综合治理信息化管理平台》市场询价，想跟您核实下具体功能范围与计划上线时间，方便我们给一份精准报价方案。",
+          "请问目前这套需求是偏向全新定制开发，还是需要对接现有的老系统或第三方接口？我们这边可先免费出一版交互原型供参考。",
+          "方便加个工作微信把需求附件发我们评估下吗？如果有大概的预算控制范围，我们也按这个档位做好分期选型建议。"
+        ]
+      },
+      "base_match_score": 68,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 15,
+        "category": 10
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
+      ],
+      "summary": "本项目为启东铁路沿线综合治理信息化管理平台的后续维护项目，主要是通过运行维护人员和后台支撑团队，提供常态、规范和专业的巡检、故障应急恢复、软硬件维保服务来保证系统可靠稳定运行。",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（采购前询价）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/6285fc72-11d5-4dd6-a0e2-3fa2bb096251.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-8D918767",
+          "title": "启东铁路沿线综合治理信息化管理平台竞争性谈判公告",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "竞争性谈判公告",
+          "publish_date": "2026-11-10",
+          "budget_text": "4.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/d86c9945-a307-4633-8846-7547f5c97015.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2,
+      "requirement_source": "启东市人民政府网（自主采购）"
+    },
+    {
+      "id": "JS-QD-278C188F",
+      "title": "启东政协网站、启东智慧政协系统改造项目采购前询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "询价采购公告",
+      "procurement_method": "询价采购",
+      "category": "网站与政务轻应用",
+      "tags": [
+        "启东本地",
+        "自主采购",
+        "网站与政务轻应用",
+        "零专项资质门槛"
+      ],
+      "budget_wan": null,
+      "budget_text": "详见官网正文",
+      "publish_date": "2026-10-13",
+      "deadline_date": "2026-10-23 (以正文为准)",
+      "days_left": -69,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "政协启东市委员会办公室",
+        "contact_person": "陆先生",
+        "contact_phone": "0513-83312352",
+        "address": "启东市汇龙镇世纪大道1288号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "13912225373"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "采用询价/竞价机制：满足基础功能需求前提下按报价成交，无需软著/ISO等商务加分资质，对初创团队最友好！"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "20261123 启东政协网站、启东智慧政协系统改造.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/c8e8976d-2306-4e5f-a1cc-cc24a16b804d.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "20261111 启东政协网站、启东智慧政协系统改造.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/176f678b-219a-4897-8658-1d6a43a952d8.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "（政协办）采购前询价公告、询价表1013.doc",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/7f83754e-8a06-4c15-b85e-20b3becb738a.doc",
+          "ext": "doc",
+          "source_name": "启东市人民政府网（自主采购）"
+        }
+      ],
+      "requirement_detail": "本项目为不见面开标模式，供应商须在规定的响应文件接收截止时间前将响应文件邮寄（只接收顺丰）至规定接收地点。",
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "询价/竞价重在满足功能底线下的高性价比报价，初创小团队人力成本优势明显",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到政协启东市委员会办公室的《启东政协网站、启东智慧政协系统改造项目采购前》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 68,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 15,
+        "category": 10
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
+      ],
+      "summary": "启东政协网站与启东智慧政协系统现部署于腾讯云，采用 PHP Laravel 框架开发，前端采用传统Web前端技术栈，包含大量以HTML/CSS实现的打印单据模板，操作系统为CentOS 8 ，数据库采用MySQL 5.7，系统整体技术栈较为老旧，其中CentOS 8 已停止官方维",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（自主采购）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/b2e70b76-fe5a-4c78-a716-a54b90ada497.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-8D423C05",
+          "title": "启东政协网站、启东智慧政协系统改造项目（二次）采购磋商文件",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "竞争性磋商公告",
+          "publish_date": "2026-11-23",
+          "budget_text": "10.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/a289b1f0-f5e1-4a46-a536-68446d56d33a.html",
+          "attachments_count": 3
+        },
+        {
+          "id": "JS-QD-8DDEB3D2",
+          "title": "启东政协网站、启东智慧政协系统改造项目采购磋商文件",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "竞争性磋商公告",
+          "publish_date": "2026-11-11",
+          "budget_text": "10.00 万元",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/39ae2f58-72a1-4dd6-b7d2-4007c01ca319.html",
+          "attachments_count": 3
+        }
+      ],
+      "multi_source_count": 3
+    },
+    {
+      "id": "JS-QD-A4828242",
+      "title": "启东市房屋征收（搬迁）安置信息管理系统改造项目采购前询价公告",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "采购前询价公告",
+      "procurement_method": "询价采购",
+      "category": "软件定制开发",
+      "tags": [
+        "启东本地",
+        "采购前询价",
+        "软件定制开发",
+        "零专项资质门槛"
+      ],
+      "budget_wan": null,
+      "budget_text": "详见官网正文",
+      "publish_date": "2026-10-08",
+      "deadline_date": "2026-11-02 (市场调研·预计发标期)",
+      "days_left": -59,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "启东市住房和城乡建设局",
+        "contact_person": "联系电话",
+        "contact_phone": "0513-83215306",
+        "address": "202X年XX月XX日"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "0513-83215306"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "采用询价/竞价机制：满足基础功能需求前提下按报价成交，无需软著/ISO等商务加分资质，对初创团队最友好！"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "附件：启东市房屋征收（搬迁）安置信息管理系统改造项目采购前询价表.docx",
+          "url": "http://www.qidong.gov.cn/qdszjj/upload/cd17766a-ac65-48ce-b8ff-b6c3693f3b2e.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（采购前询价）"
+        }
+      ],
+      "requirement_detail": "",
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "当前为采购前市场询价阶段：暂无死板打分表，合理报价 + 清晰的功能清单说明最易建立甲方首轮信任",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地的软件开发团队，看到启东市住房和城乡建设局发布的《启东市房屋征收（搬迁）安置信息管理系统改造项》市场询价，想跟您核实下具体功能范围与计划上线时间，方便我们给一份精准报价方案。",
+          "请问目前这套需求是偏向全新定制开发，还是需要对接现有的老系统或第三方接口？我们这边可先免费出一版交互原型供参考。",
+          "方便加个工作微信把需求附件发我们评估下吗？如果有大概的预算控制范围，我们也按这个档位做好分期选型建议。"
+        ]
+      },
+      "base_match_score": 68,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 15,
+        "category": 10
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）"
+      ],
+      "summary": "启东市房屋征收（搬迁）安置信息管理系统现部署于启云数据中心，采用原设计基于微软.NET框架开发、采用C#编程语言、前端技术传统Web前端技术栈，包含大量打印单据模板（HTML/CSS实现）技术框架采用微软ASP.NET技术体系，操作系统采用Windows Server 2019、",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（采购前询价）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/cgqxj/content/836f0fa4-14be-49cf-9c80-77d71b5c83c5.html",
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-F649B9C756",
+          "title": "启东市房屋征收（搬迁）安置信息管理系统改造项目采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-11-09",
+          "budget_text": "49.00 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261109/2cfd4eb3-5bc3-4fb1-a002-d30131d40cea.html",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-NTB-953A6BDD",
@@ -6956,9 +8233,17 @@
         {
           "name": "2027年南通数智市政运维管理平台软件运维项目（二次）比选文件.docx",
           "url": "http://zj.nantong.gov.cn/ntsfgj/upload/f820e83c-d9fc-46f0-a338-cbbd08907200.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
+        },
+        {
+          "name": "2027年南通数智市政运维管理平台软件运维项目比选文件.docx",
+          "url": "http://zj.nantong.gov.cn/ntsfgj/upload/2bac835b-57ee-4a55-8b63-3331bd540b48.docx",
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -6991,7 +8276,30 @@
       "source_id": "nantong_bureaus",
       "source_name": "南通各委办局及区县自采网",
       "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/643258d5-cf17-40a3-88b4-91268437cd91.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-NTB-BFD7CFDB",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目终止公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "流标/终止公告",
+          "publish_date": "2026-12-17",
+          "budget_text": "详见官网正文",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/32941436-7ed0-4f1d-b58b-c3b72dd2b1cc.html",
+          "attachments_count": 2
+        },
+        {
+          "id": "JS-NTB-6F9FDCAC",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目比选公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-08",
+          "budget_text": "24.17 万元",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/9789ae89-e9b7-4ab4-aa27-972c05062c11.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 3
     },
     {
       "id": "JS-NTB-6F9FDCAC",
@@ -7057,11 +8365,19 @@
       },
       "attachments": [
         {
+          "name": "2027年南通数智市政运维管理平台软件运维项目（二次）比选文件.docx",
+          "url": "http://zj.nantong.gov.cn/ntsfgj/upload/f820e83c-d9fc-46f0-a338-cbbd08907200.docx",
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
+        },
+        {
           "name": "2027年南通数智市政运维管理平台软件运维项目比选文件.docx",
           "url": "http://zj.nantong.gov.cn/ntsfgj/upload/2bac835b-57ee-4a55-8b63-3331bd540b48.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -7094,7 +8410,30 @@
       "source_id": "nantong_bureaus",
       "source_name": "南通各委办局及区县自采网",
       "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/9789ae89-e9b7-4ab4-aa27-972c05062c11.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-NTB-953A6BDD",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目（二次）比选公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-17",
+          "budget_text": "24.17 万元",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/643258d5-cf17-40a3-88b4-91268437cd91.html",
+          "attachments_count": 2
+        },
+        {
+          "id": "JS-NTB-BFD7CFDB",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目终止公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "流标/终止公告",
+          "publish_date": "2026-12-17",
+          "budget_text": "详见官网正文",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/32941436-7ed0-4f1d-b58b-c3b72dd2b1cc.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 3
     },
     {
       "id": "JS-NTB-F0D8817A",
@@ -7121,7 +8460,7 @@
       "publish_date": "2026-12-04",
       "deadline_date": "2026-12-10 17:00",
       "days_left": -21,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -7163,9 +8502,11 @@
         {
           "name": "采购文件领购申请表.docx",
           "url": "http://kjj.nantong.gov.cn/ntskjj/upload/9f787e26-89d8-4588-96f8-255aba80c6d6.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
@@ -7266,9 +8607,11 @@
         {
           "name": "附件：2026年市12345平台软件系统和数据分析驻场运维服务项目需求.docx",
           "url": "http://shuju.nantong.gov.cn/truecms/attachmentController/download.do?id=a55d3728-92e2-49a8-a25e-29576ed83890",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应"
@@ -7369,9 +8712,17 @@
         {
           "name": "2026.12.7启东市总工会基层工会财务云平台服务项目采购文件 （第二次）.docx",
           "url": "http://www.qidong.gov.cn/qdsrmzf/upload/edc76f48-0ee2-474d-9fbd-d1f45779f7e1.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
+          "name": "2026.11.16启东市总工会基层工会财务云平台服务项目采购文件(1).docx",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/303aa40a-0b95-4c3b-b3fd-f94a7ee8aad6.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "仅限邮寄递交纸质标书，务必提前 2~3 天寄出，逾期/密封破损直接作废",
@@ -7405,7 +8756,20 @@
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（自主采购）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/1b1bcf21-346f-4209-9b3d-de787d85a6fe.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-157A5AE2",
+          "title": "启东市总工会基层工会财务云平台服务项目采购公告",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-11-16",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/dbdb0170-a6e1-43ac-b9d9-81fec1b72a35.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-QD-157A5AE2",
@@ -7472,11 +8836,19 @@
       },
       "attachments": [
         {
+          "name": "2026.12.7启东市总工会基层工会财务云平台服务项目采购文件 （第二次）.docx",
+          "url": "http://www.qidong.gov.cn/qdsrmzf/upload/edc76f48-0ee2-474d-9fbd-d1f45779f7e1.docx",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
+        },
+        {
           "name": "2026.11.16启东市总工会基层工会财务云平台服务项目采购文件(1).docx",
           "url": "http://www.qidong.gov.cn/qdsrmzf/upload/303aa40a-0b95-4c3b-b3fd-f94a7ee8aad6.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "仅限邮寄递交纸质标书，务必提前 2~3 天寄出，逾期/密封破损直接作废",
@@ -7510,7 +8882,20 @@
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（自主采购）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/dbdb0170-a6e1-43ac-b9d9-81fec1b72a35.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-QD-9E8C3A5E",
+          "title": "启东市总工会基层工会财务云平台服务项目采购公告（第二次）",
+          "source_name": "启东市人民政府网（自主采购）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-07",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/1b1bcf21-346f-4209-9b3d-de787d85a6fe.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-75B39EF9FD",
@@ -7575,6 +8960,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 67,
       "score_breakdown": {
         "geo": 30,
@@ -7606,8 +8993,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-NTB-E31EC4C0",
@@ -7676,9 +9062,11 @@
         {
           "name": "招标文件—江苏省南通中等专业学校数智制造虚拟仿真实训管理平台采购项目.doc",
           "url": "http://jyj.nantong.gov.cn/ntsjyj/upload/11bb98d7-c003-4dd1-a680-bbe7f9e4b246.doc",
-          "ext": "doc"
+          "ext": "doc",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "本项目采用现场开标模式，所有 投标 供应商须将纸质 投标 文件在截止时间前带至开标现场。",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应"
@@ -7706,7 +9094,7 @@
         "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）",
         "预算 9.50 万精准命中您设定的 5~50万 主力区间"
       ],
-      "summary": "江苏省南通中等专业学校数智制造 虚拟仿真实训管理平台采购项目 的潜在投标人应在 南通市教育局网站或江苏省南通中等专业学校官网自行下载 获取招标文件，并于 2026年 12 月 23 日 9 时 30 分 （北京时间）前递交投标文件。",
+      "summary": "本项目采用现场开标模式，所有 投标 供应商须将纸质 投标 文件在截止时间前带至开标现场。",
       "source_id": "nantong_bureaus",
       "source_name": "南通各委办局及区县自采网",
       "source_url": "http://jyj.nantong.gov.cn/ntsjyj/zbcg/content/788febdb-0eb4-4ead-9b7e-c905c6c2ee02.html",
@@ -7779,9 +9167,11 @@
         {
           "name": "比价文件-南通市紫琅医院信息系统（HIS）维保服务采购项目.docx",
           "url": "http://mzj.nantong.gov.cn/ntsmzzj/upload/ed96a8d1-032b-4f71-8829-f0e6f289cf5c.docx",
-          "ext": "docx"
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应"
@@ -7878,6 +9268,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 67,
       "score_breakdown": {
         "geo": 30,
@@ -7909,8 +9301,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-648CAC7FE9",
@@ -7975,6 +9366,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 67,
       "score_breakdown": {
         "geo": 30,
@@ -8006,8 +9399,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-B6B0E92FAB",
@@ -8034,7 +9426,7 @@
       "publish_date": "2026-09-22",
       "deadline_date": "2026-10-02 (以正文为准)",
       "days_left": -90,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -8072,6 +9464,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 67,
       "score_breakdown": {
         "geo": 30,
@@ -8103,8 +9497,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-QD-47B07D6C",
@@ -8173,9 +9566,11 @@
         {
           "name": "启东市妇幼保健院2026年医保综合数据接口及医院系统适应性改造服务项目.pdf",
           "url": "http://www.qidong.gov.cn/truecms/attachmentController/download.do?id=a1347bc0-4dcd-43ad-ad53-699e43b04a61",
-          "ext": "pdf"
+          "ext": "pdf",
+          "source_name": "启东市人民政府网（自主采购）"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -8271,6 +9666,8 @@
         ],
         "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 66,
       "score_breakdown": {
         "geo": 35,
@@ -8302,7 +9699,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-717F7A4528",
+          "title": "启东市数据局政务服务软件系统改造项目采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-04-27",
+          "budget_text": "137.00 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20260427/5f16668b-17fc-44e0-97e8-1fb5bf7007c9.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-8405889126",
@@ -8369,6 +9778,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 66,
       "score_breakdown": {
         "geo": 30,
@@ -8400,8 +9811,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-09964E8F0B",
@@ -8468,6 +9878,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 66,
       "score_breakdown": {
         "geo": 30,
@@ -8499,8 +9911,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-A63BC082D6",
@@ -8597,7 +10008,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "JS-4D201BDAD9",
@@ -8662,6 +10074,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "功能模块；二是将现有数据南通系统、南通市统计局宏观经济运行监测预警系统、南通市统计局宏观经济运行数据可视化平台、南通市统计局数字决策体系统计数据监测分析模块等 4 个系统进行整合改造并迁移部署，新建统一门户，建成南通市统计局统计数据监测分析系统，涵盖统计数据库管理、数据监测白皮书、数据南通指标管理与发布展示、南通市及县区统计局工作信息网等功能模块。项目实施过程中需完成历史数据和指标数据的迁移、核对与校验，确保数据完整、准确、可用，保障各系统迁移部署后平稳、稳定运行。 （详细内容见本招标文件第四章） 合同履行期限： 详细内容见本招标文件第四章 本项目（是/否）接受联合体投标： 否 二、申请人的资格要求： （一）满足《中华人民共和国政府采购法》第二十二条规定： 1.满足《中华人民共和国政府采购法》第二十二条规定。",
       "base_match_score": 62,
       "score_breakdown": {
         "geo": 30,
@@ -8693,7 +10107,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-6038F0DF64",
+          "title": "南通市统计局系统改造采购项目采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-11-19",
+          "budget_text": "86.93 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261119/dc8c5002-43a6-42d4-8fd5-7ca3b490cf9e.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-NTB-37AEF827",
@@ -8759,6 +10185,7 @@
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -8855,6 +10282,7 @@
         "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -8886,6 +10314,111 @@
       "source_id": "qidong_gov",
       "source_name": "启东市人民政府网（自主采购）",
       "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/9f4b8569-a327-4636-919e-e5642e054eb4.html",
+      "is_live_fetched": true
+    },
+    {
+      "id": "JS-QD-0C24D160",
+      "title": "启东市妇幼保健院麻醉临床信息系统维保服务单一来源分散采购公示",
+      "province": "江苏",
+      "city": "南通市",
+      "district": "启东市",
+      "region_label": "江苏 · 南通 · 启东市",
+      "is_qidong": true,
+      "is_nantong": true,
+      "geo_ring": "qidong",
+      "distance_km": 0,
+      "notice_type": "单一来源公示",
+      "procurement_method": "单一来源",
+      "category": "信息化运维服务",
+      "tags": [
+        "启东本地",
+        "自主采购",
+        "信息化运维服务",
+        "零专项资质门槛"
+      ],
+      "budget_wan": 4.18,
+      "budget_text": "4.18 万元",
+      "publish_date": "2026-11-04",
+      "deadline_date": "2026-11-14 (以正文为准)",
+      "days_left": -47,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "启东市卫生健康委员会",
+        "contact_person": "唐工",
+        "contact_phone": "18068679409",
+        "address": "启东市汇龙镇金沙江路2号"
+      },
+      "agency": {
+        "name": "政府采购中心 / 代理机构",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "18068679409"
+      },
+      "qualifications": {
+        "barrier_level": "low",
+        "barrier_label": "低门槛 · 初创直接可投",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通江苏“苏采云”系统供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "本地化驻场与快速响应承诺（承诺启东/南通本地 1~2 小时上门需求调研与维保，通常占服务方案 6~10 分高权重！）"
+        ],
+        "startup_advice": "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
+      },
+      "attachments": [
+        {
+          "name": "启东市妇幼保健院麻醉临床信息系统维保服务单一来源采购公告(1).docx",
+          "url": "http://www.qidong.gov.cn/truecms/attachmentController/download.do?id=1a2cd37d-82d3-4758-8826-6385909dfe6c",
+          "ext": "docx",
+          "source_name": "启东市人民政府网（自主采购）"
+        }
+      ],
+      "requirement_detail": "",
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "突出启东/南通本地团队 1~2 小时上门调研与故障驻场响应，本地化服务分权重高",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到启东市卫生健康委员会的《启东市妇幼保健院麻醉临床信息系统维保服务单一》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      },
+      "base_match_score": 56,
+      "score_breakdown": {
+        "geo": 35,
+        "barrier": 30,
+        "budget": 20,
+        "category": 9
+      },
+      "match_reasons": [
+        "启东本地主场项目（同城沟通与1小时驻场响应满分优势）",
+        "零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）",
+        "预算 4.18 万（5万以下轻量快单，决策快、周期短）"
+      ],
+      "summary": "（包括但不仅限于）：1.系统日常维护及故障处置；",
+      "source_id": "qidong_gov",
+      "source_name": "启东市人民政府网（自主采购）",
+      "source_url": "http://www.qidong.gov.cn/qdsrmzf/zzcg/content/008d0722-7e4f-44f0-af8e-c0ce344e5f1b.html",
       "is_live_fetched": true
     },
     {
@@ -8952,6 +10485,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 30,
@@ -8982,8 +10517,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-007BEEC9CA",
@@ -9047,6 +10581,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 17,
@@ -9075,8 +10611,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-F6970802C7",
@@ -9142,6 +10677,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "主要建设内容为：（一）分级管控与流程可配置化改造，具体包括对现有项目申报、项目立项、项目招采等 15 大核心功能进行全流程分级权限改造，并建设可视化流程配置中心、标准化数据导入、 “ 报表组件 ” 调用等功能；（二）省级平台对接与项目系统 “ 一本账 ” 建设，一是严格按照 “ 苏政源 ” 平台省市协同建设要求，完成与省级平台统一身份认证对接、组织架构同步对接、待办与消息互通对接、省级项目与系统管理平台数据级联等；二是严格对标省级数字资源 “ 一本账 ” 建设要求，升级完善项目 “ 一本账 ” 、系统 “ 一本账 ” 两大核心模块，并完成与市、县两级相关业务系统对接；（三） AI 智能赋能，具体包括项目管理专属知识库建设、全流程 AI 智能审查功能开发、系统运行情况 AI 智能监测功能开发等。 合同履行期限： 2年 本项目（是/否）接受联合体投标： 否 二、申请人的资格要求： （一）满足《中华人民共和国政府采购法》第二十二条规定： 1.满足《中华人民共和国政府采购法》第二十二条规定。",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 30,
@@ -9153,7 +10690,7 @@
         "南通同城圈（距启东约 78km，苏采云不见面开标+当日往返）",
         "无强制行政许可，但建议具备基础业绩与软著加分"
       ],
-      "summary": "南通市数字政府项目管理平台市县一体化改造项目 JSZC-320600-JZCG-G2026-0164 招标项目的潜在投标人应在 详见采购文件 获取招标文件，并于 2026-11-18 10:00 （北京时间）前递交投标文 件。",
+      "summary": "主要建设内容为：（一）分级管控与流程可配置化改造，具体包括对现有项目申报、项目立项、项目招采等 15 大核心功能进行全流程分级权限改造，并建设可视化流程配置中心、标准化数据导入、 “ 报表组件 ” 调用等功能；（二）省级平台对接与项目系统 “ 一本账 ” 建设，一是严格按照 “ 苏政源 ” 平台省市协同建设要…",
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261027/563924c4-3272-4bef-884e-6d29287cfe70.html",
@@ -9172,8 +10709,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-70C7525DFE",
@@ -9237,6 +10773,8 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 49,
       "score_breakdown": {
         "geo": 17,
@@ -9265,8 +10803,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-7B25609EA0",
@@ -9363,7 +10900,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "JS-NTB-BFD7CFDB",
@@ -9428,7 +10966,21 @@
         ],
         "startup_advice": "极适合初创练手与拿首单！无需 CMMI/ISO/高企，只需基础科技公司/工作室营业执照 + 江苏“苏采云”系统免费账号即可远程投标。"
       },
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "2027年南通数智市政运维管理平台软件运维项目（二次）比选文件.docx",
+          "url": "http://zj.nantong.gov.cn/ntsfgj/upload/f820e83c-d9fc-46f0-a338-cbbd08907200.docx",
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
+        },
+        {
+          "name": "2027年南通数智市政运维管理平台软件运维项目比选文件.docx",
+          "url": "http://zj.nantong.gov.cn/ntsfgj/upload/2bac835b-57ee-4a55-8b63-3331bd540b48.docx",
+          "ext": "docx",
+          "source_name": "南通各委办局及区县自采网"
+        }
+      ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -9459,7 +11011,30 @@
       "source_id": "nantong_bureaus",
       "source_name": "南通各委办局及区县自采网",
       "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/32941436-7ed0-4f1d-b58b-c3b72dd2b1cc.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-NTB-953A6BDD",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目（二次）比选公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-17",
+          "budget_text": "24.17 万元",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/643258d5-cf17-40a3-88b4-91268437cd91.html",
+          "attachments_count": 2
+        },
+        {
+          "id": "JS-NTB-6F9FDCAC",
+          "title": "南通市市政设施管理处2027年南通数智市政运维管理平台软件运维项目比选公告",
+          "source_name": "南通各委办局及区县自采网",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-08",
+          "budget_text": "24.17 万元",
+          "source_url": "http://zj.nantong.gov.cn/ntsfgj/gggs/content/9789ae89-e9b7-4ab4-aa27-972c05062c11.html",
+          "attachments_count": 2
+        }
+      ],
+      "multi_source_count": 3
     },
     {
       "id": "JS-NTB-B4103988",
@@ -9528,9 +11103,11 @@
         {
           "name": "专家意见.pdf",
           "url": "http://gaj.nantong.gov.cn/ntsgaj/upload/a345c325-f3dd-471b-a486-e4a186f8bc45.pdf",
-          "ext": "pdf"
+          "ext": "pdf",
+          "source_name": "南通各委办局及区县自采网"
         }
       ],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
@@ -9628,6 +11205,7 @@
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
       "attachments": [],
+      "requirement_detail": "功能模块，同步完成历史数据迁移，使系统在指定基础软硬件运行环境中正常、安全运行。项目实施后实现系统安全稳定、可靠可控运行，满足如东县自然资源和规划局及派出机构的档案管理需求，详细内容见本磋商文件第四章。 合同履行期限： 要求成交供应商在合同签订后1个月内完成项目的需求调研，3个月内完成软件开发与部署、系统测试，6个月内完成历史数据迁移及系统试运行等工作并完成最终验收。",
       "tender_intel": {
         "disqualify_flags": [
           "专门面向中小微企业，须附标准格式《中小企业声明函》（初创企业可正常填写）",
@@ -9655,7 +11233,7 @@
         "南通同城圈（距启东约 88km，苏采云不见面开标+当日往返）",
         "无强制行政许可，但建议具备基础业绩与软著加分"
       ],
-      "summary": "如东县自然资源和规划局档案管理系统建设及适配软硬件购置项目 JSZC-320623-JZCG-C2026-0046 采购项目的潜在供应商应在 “江苏政府采购网” 获取采购文件，并于 2026-12-18 08:30 （北京时间）前提交响应文件。",
+      "summary": "功能模块，同步完成历史数据迁移，使系统在指定基础软硬件运行环境中正常、安全运行。项目实施后实现系统安全稳定、可靠可控运行，满足如东县自然资源和规划局及派出机构的档案管理需求，详细内容见本磋商文件第四章。 合同履行期限： 要求成交供应商在合同签订后1个月内完成项目的需求调研，3个月内完成软件开发与部署、系统测试…",
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261207/6fda02a8-3803-41b2-973a-9fe2e1ae2ae2.html",
@@ -9725,6 +11303,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 45,
       "score_breakdown": {
         "geo": 30,
@@ -9755,8 +11335,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-EFC52209A7",
@@ -9822,6 +11401,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 44,
       "score_breakdown": {
         "geo": 30,
@@ -9852,8 +11433,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-6038F0DF64",
@@ -9919,6 +11499,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "功能模块；二是将现有数据南通系统、南通市统计局宏观经济运行监测预警系统、南通市统计局宏观经济运行数据可视化平台、南通市统计局数字决策体系统计数据监测分析模块等 4 个系统进行整合改造并迁移部署，新建统一门户，建成南通市统计局统计数据监测分析系统，涵盖统计数据库管理、数据监测白皮书、数据南通指标管理与发布展示、南通市及县区统计局工作信息网等功能模块。项目实施过程中需完成历史数据和指标数据的迁移、核对与校验，确保数据完整、准确、可用，保障各系统迁移部署后平稳、稳定运行。 （详细内容见本招标文件第四章） 合同履行期限： 详细内容见本招标文件第四章 本项目（是/否）接受联合体投标： 否 二、申请人的资格要求： （一）满足《中华人民共和国政府采购法》第二十二条规定： 1.满足《中华人民共和国政府采购法》第二十二条规定。",
       "base_match_score": 44,
       "score_breakdown": {
         "geo": 30,
@@ -9930,7 +11512,7 @@
         "南通同城圈（距启东约 78km，苏采云不见面开标+当日往返）",
         "无强制行政许可，但建议具备基础业绩与软著加分"
       ],
-      "summary": "南通市统计局系统改造采购项目 JSZC-320600-JZCG-G2026-0202 招标项目的潜在投标人应在 详见采购文件 获取招标文件，并于 2026-12-16 10:00 （北京时间）前递交投标文 件。",
+      "summary": "功能模块；二是将现有数据南通系统、南通市统计局宏观经济运行监测预警系统、南通市统计局宏观经济运行数据可视化平台、南通市统计局数字决策体系统计数据监测分析模块等 4 个系统进行整合改造并迁移部署，新建统一门户，建成南通市统计局统计数据监测分析系统，涵盖统计数据库管理、数据监测白皮书、数据南通指标管理与发布展示…",
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261119/dc8c5002-43a6-42d4-8fd5-7ca3b490cf9e.html",
@@ -9950,7 +11532,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-4D201BDAD9",
+          "title": "南通市统计局系统改造采购项目更正公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-11-20",
+          "budget_text": "详见官网正文",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001011/20261120/338f4101-5707-4b80-bce0-66c86d205a40.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "SH-CDAE44B1CA",
@@ -10044,7 +11638,21 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": "",
+      "related_notices": [
+        {
+          "id": "SH-35947A0F5E",
+          "title": "上海市青浦区人民法院审判业务用房开办数字化子系统建设项目的废标公告",
+          "source_name": "上海政府采购网（上海政采云）",
+          "notice_type": "流标/终止公告",
+          "publish_date": "2026-12-30",
+          "budget_text": "详见官网正文",
+          "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=2qoxtwycqEaFzFLRhAvWKA%3D%3D",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-7CDE897D64",
@@ -10110,6 +11718,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 43,
       "score_breakdown": {
         "geo": 30,
@@ -10140,8 +11750,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-717F7A4528",
@@ -10208,6 +11817,7 @@
         "startup_advice": "启东本地项目！虽预算或规模偏大，建议致电采购人或代理机构了解后续是否有子模块分包、运维延续标，或联合本地具备资质伙伴合作承接。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
@@ -10237,7 +11847,20 @@
       "source_id": "nantong_ggzy",
       "source_name": "南通市公共资源交易平台（含启东分中心）",
       "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20260427/5f16668b-17fc-44e0-97e8-1fb5bf7007c9.html",
-      "is_live_fetched": true
+      "is_live_fetched": true,
+      "related_notices": [
+        {
+          "id": "JS-DB26F223AC",
+          "title": "启东市数据局政务服务软件系统改造项目更正公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-04-29",
+          "budget_text": "详见官网正文",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001011/20260429/7e8f68e9-a958-44bd-89b6-e78cd77bd184.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "ZJ-2B9E846B58",
@@ -10304,6 +11927,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "采购需求： 数量： 不限 预算金额（元）： 600000 单位： 项 简要规格描述： 详见采购需求。 备注： 合同履约期限： 标项 1，详见采购需求。 本项目（ 是 ）接受联合体投标。 二、申请人的资格要求： 1.满足《中华人民共和国政府采购法》第二十二条规定；未被“信用中国”（www.creditchina.gov.cn)、中国政府采购网（www.ccgp.gov.cn）列入失信被执行人、重大税收违法失信主体、政府采购严重违法失信行为记录名单。 2.落实政府采购政策需满足的资格要求： 本项目为专门面向中小企业采购的项目。响应人应为符合《政府采购促进中小企业发展管理办法》（财库﹝2020﹞46 号）的中小企业，提供中小企业声明函（其中，小微企业包括视同为小型、微型企业的监狱企业、残疾人福利性单位）。",
       "base_match_score": 37,
       "score_breakdown": {
         "geo": 17,
@@ -10314,14 +11939,14 @@
       "match_reasons": [
         "无强制行政许可，但建议具备基础业绩与软著加分"
       ],
-      "summary": "定海区集约运维改革区本级集约运维单位2027年软件运维服务项目 采购项目的潜在供应商应在 政采云平台线上获取 获取（下载）采购文件，并于 2026年12月29日 14:30 （北京时间）前提交（上传）响应文件。",
+      "summary": "采购需求： 数量： 不限 预算金额（元）： 600000 单位： 项 简要规格描述： 详见采购需求。 备注： 合同履约期限： 标项 1，详见采购需求。 本项目（ 是 ）接受联合体投标。 二、申请人的资格要求： 1.满足《中华人民共和国政府采购法》第二十二条规定；未被“信用中国”（www.creditchina…",
       "source_id": "zhejiang_zfcg",
       "source_name": "浙江政府采购网（浙江政采云）",
       "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=NBw95LSNAgtIGPQ8a0zWNw%3D%3D",
       "is_live_fetched": true,
       "tender_intel": {
         "disqualify_flags": [
-          "电子化不见面开标，需提前在平台获取招标文件并完成 CA 电子签章加密上传"
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
         ],
         "scoring_hints": [
           "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
@@ -10332,8 +11957,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-78D49D7ECA",
@@ -10427,7 +12051,8 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "attachments": [],
+      "requirement_detail": ""
     },
     {
       "id": "ZJ-19ADA45CBF",
@@ -10492,6 +12117,8 @@
         ],
         "startup_advice": "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 36,
       "score_breakdown": {
         "geo": 17,
@@ -10520,8 +12147,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-FEBC8EBB8F",
@@ -10547,7 +12173,7 @@
       "publish_date": "2026-06-18",
       "deadline_date": "2026-06-28 (以正文为准)",
       "days_left": -186,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -10587,6 +12213,8 @@
         ],
         "startup_advice": "启东本地项目！虽预算或规模偏大，建议致电采购人或代理机构了解后续是否有子模块分包、运维延续标，或联合本地具备资质伙伴合作承接。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 33,
       "score_breakdown": {
         "geo": 35,
@@ -10617,7 +12245,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-B994E91F0D",
+          "title": "启东市吕四渔港智慧渔港管理平台项目",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-05-26",
+          "budget_text": "1500.00 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003009/003009001/20260526/9fb04103-66a1-46dd-8ec3-45698bd50f62.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-B994E91F0D",
@@ -10643,7 +12283,7 @@
       "publish_date": "2026-05-26",
       "deadline_date": "2026-06-05 (以正文为准)",
       "days_left": -209,
-      "is_today_new": true,
+      "is_today_new": false,
       "has_change": false,
       "change_type": null,
       "change_summary": "",
@@ -10683,6 +12323,8 @@
         ],
         "startup_advice": "启东本地项目！虽预算或规模偏大，建议致电采购人或代理机构了解后续是否有子模块分包、运维延续标，或联合本地具备资质伙伴合作承接。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 33,
       "score_breakdown": {
         "geo": 35,
@@ -10713,7 +12355,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-FEBC8EBB8F",
+          "title": "启东市吕四渔港智慧渔港管理平台项目（二次）",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-06-18",
+          "budget_text": "1500.00 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003009/003009001/20260618/6ea0c5d0-34cd-4a66-875b-c2357f36f380.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-F5A38A801E",
@@ -10781,6 +12435,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 32,
       "score_breakdown": {
         "geo": 30,
@@ -10810,8 +12466,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-44DEA4DD0D",
@@ -10878,6 +12533,7 @@
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
       "attachments": [],
+      "requirement_detail": "",
       "tender_intel": {
         "disqualify_flags": [
           "不接受联合体投标，须以单一营业执照主体独立响应",
@@ -10974,6 +12630,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 28,
       "score_breakdown": {
         "geo": 30,
@@ -11003,8 +12661,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-C588F7D5A7",
@@ -11070,6 +12727,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 28,
       "score_breakdown": {
         "geo": 30,
@@ -11099,8 +12758,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "JS-464FCA7516",
@@ -11166,6 +12824,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 28,
       "score_breakdown": {
         "geo": 30,
@@ -11196,7 +12856,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "JS-3C8581F219",
+          "title": "南通市应急管理局政务信息系统改造采购项目（重新采购）采购公告",
+          "source_name": "南通市公共资源交易平台（含启东分中心）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-23",
+          "budget_text": "805.88 万元",
+          "source_url": "http://ggzyjy.nantong.gov.cn/jyxx/003002/003002001/003002001004/20261223/5b9b818c-9bcd-4519-8633-02200a344a5d.html",
+          "attachments_count": 0
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-7103A5D569",
@@ -11262,6 +12934,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 28,
       "score_breakdown": {
         "geo": 30,
@@ -11291,198 +12965,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
-    },
-    {
-      "id": "SH-315B013C58",
-      "title": "上海市网格化管理信息系统暨住建领域\"一网统管”项目(2027年运维项目)的竞争性磋商公告",
-      "province": "上海",
-      "city": "上海市",
-      "district": "上海市本级",
-      "region_label": "上海 · 上海 · 上海市本级",
-      "is_qidong": false,
-      "is_nantong": false,
-      "geo_ring": "cross_river_1h",
-      "distance_km": 92,
-      "notice_type": "竞争性磋商公告",
-      "procurement_method": "竞争性磋商",
-      "category": "信息化运维服务",
-      "tags": [
-        "1h跨江圈",
-        "信息化运维服务",
-        "竞争性磋商"
-      ],
-      "budget_wan": 198.44,
-      "budget_text": "198.44 万元",
-      "publish_date": "2026-12-18",
-      "deadline_date": "2026-12-29 13:30",
-      "days_left": -2,
-      "is_today_new": false,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "上海市城乡建设和交通发展研究院",
-        "contact_person": "任重远",
-        "contact_phone": "021-54524502",
-        "address": "上海市徐汇区宛平南路75号12楼"
-      },
-      "agency": {
-        "name": "上海欣声招标服务中心有限公司",
-        "contact_person": "代理项目负责人",
-        "contact_phone": "13402015291"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "base_match_score": 27,
-      "score_breakdown": {
-        "geo": 28,
-        "barrier": 7,
-        "budget": 4,
-        "category": 10
-      },
-      "match_reasons": [
-        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
-      ],
-      "summary": "上海市网格化管理信息系统暨住建领域\"一网统管”项目(2027年运维项目) 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2026年12月29日 13:30 （北京时间）前提交响应文件。",
-      "source_id": "shanghai_zfcg",
-      "source_name": "上海政府采购网（上海政采云）",
-      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=Zlq2eSAVMJtXqDnuTa33hw%3D%3D",
-      "is_live_fetched": true,
-      "tender_intel": {
-        "disqualify_flags": [
-          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到上海市城乡建设和交通发展研究院的《上海市网格化管理信息系统暨住建领域\"一网统管》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "attachments": []
-    },
-    {
-      "id": "SH-F0FAE9ECE2",
-      "title": "市体育局2027年数字化项目运维和综合保障的竞争性磋商公告",
-      "province": "上海",
-      "city": "上海市",
-      "district": "上海市本级",
-      "region_label": "上海 · 上海 · 上海市本级",
-      "is_qidong": false,
-      "is_nantong": false,
-      "geo_ring": "cross_river_1h",
-      "distance_km": 92,
-      "notice_type": "竞争性磋商公告",
-      "procurement_method": "竞争性磋商",
-      "category": "信息化运维服务",
-      "tags": [
-        "1h跨江圈",
-        "信息化运维服务",
-        "竞争性磋商"
-      ],
-      "budget_wan": 288.64,
-      "budget_text": "288.64 万元",
-      "publish_date": "2026-12-18",
-      "deadline_date": "2026-12-30 13:30",
-      "days_left": -1,
-      "is_today_new": false,
-      "has_change": false,
-      "change_type": null,
-      "change_summary": "",
-      "purchaser": {
-        "name": "上海市大数据中心",
-        "contact_person": "张晶晶",
-        "contact_phone": "021-23117070",
-        "address": "上海市寿阳路99弄15号"
-      },
-      "agency": {
-        "name": "上海信产管理咨询有限公司",
-        "contact_person": "代理项目负责人",
-        "contact_phone": "021-62261238"
-      },
-      "qualifications": {
-        "barrier_level": "high",
-        "barrier_label": "高门槛 · 需专项资质/大团队",
-        "sme_exclusive": false,
-        "allow_natural_person": false,
-        "required_cert_keys": [
-          "ca_account",
-          "license"
-        ],
-        "bonus_cert_keys": [
-          "iso",
-          "soft_copyright"
-        ],
-        "mandatory_list": [
-          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
-          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
-          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
-        ],
-        "bonus_list": [
-          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
-          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
-          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
-        ],
-        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
-      },
-      "base_match_score": 27,
-      "score_breakdown": {
-        "geo": 28,
-        "barrier": 7,
-        "budget": 4,
-        "category": 10
-      },
-      "match_reasons": [
-        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
-      ],
-      "summary": "市体育局2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2026年12月30日 13:30 （北京时间）前提交响应文件。",
-      "source_id": "shanghai_zfcg",
-      "source_name": "上海政府采购网（上海政采云）",
-      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=1t1D2m1/wRvr/2ZMGNW5qw%3D%3D",
-      "is_live_fetched": true,
-      "tender_intel": {
-        "disqualify_flags": [
-          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
-        ],
-        "scoring_hints": [
-          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
-          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
-        ],
-        "call_script": [
-          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市体育局2027年数字化项目运维和综合保障的》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
-          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
-          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
-        ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "SH-8ADEF9FC94",
@@ -11548,6 +13031,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 27,
       "score_breakdown": {
         "geo": 28,
@@ -11576,8 +13061,199 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
+      }
+    },
+    {
+      "id": "SH-315B013C58",
+      "title": "上海市网格化管理信息系统暨住建领域\"一网统管”项目(2027年运维项目)的竞争性磋商公告",
+      "province": "上海",
+      "city": "上海市",
+      "district": "上海市本级",
+      "region_label": "上海 · 上海 · 上海市本级",
+      "is_qidong": false,
+      "is_nantong": false,
+      "geo_ring": "cross_river_1h",
+      "distance_km": 92,
+      "notice_type": "竞争性磋商公告",
+      "procurement_method": "竞争性磋商",
+      "category": "信息化运维服务",
+      "tags": [
+        "1h跨江圈",
+        "信息化运维服务",
+        "竞争性磋商"
+      ],
+      "budget_wan": 198.44,
+      "budget_text": "198.44 万元",
+      "publish_date": "2026-12-18",
+      "deadline_date": "2026-12-29 13:30",
+      "days_left": -2,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "上海市城乡建设和交通发展研究院",
+        "contact_person": "任重远",
+        "contact_phone": "021-54524502",
+        "address": "上海市徐汇区宛平南路75号12楼"
       },
-      "attachments": []
+      "agency": {
+        "name": "上海欣声招标服务中心有限公司",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "13402015291"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "base_match_score": 27,
+      "score_breakdown": {
+        "geo": 28,
+        "barrier": 7,
+        "budget": 4,
+        "category": 10
+      },
+      "match_reasons": [
+        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
+      ],
+      "summary": "上海市网格化管理信息系统暨住建领域\"一网统管”项目(2027年运维项目) 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2026年12月29日 13:30 （北京时间）前提交响应文件。",
+      "source_id": "shanghai_zfcg",
+      "source_name": "上海政府采购网（上海政采云）",
+      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=Zlq2eSAVMJtXqDnuTa33hw%3D%3D",
+      "is_live_fetched": true,
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到上海市城乡建设和交通发展研究院的《上海市网格化管理信息系统暨住建领域\"一网统管》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      }
+    },
+    {
+      "id": "SH-F0FAE9ECE2",
+      "title": "市体育局2027年数字化项目运维和综合保障的竞争性磋商公告",
+      "province": "上海",
+      "city": "上海市",
+      "district": "上海市本级",
+      "region_label": "上海 · 上海 · 上海市本级",
+      "is_qidong": false,
+      "is_nantong": false,
+      "geo_ring": "cross_river_1h",
+      "distance_km": 92,
+      "notice_type": "竞争性磋商公告",
+      "procurement_method": "竞争性磋商",
+      "category": "信息化运维服务",
+      "tags": [
+        "1h跨江圈",
+        "信息化运维服务",
+        "竞争性磋商"
+      ],
+      "budget_wan": 288.64,
+      "budget_text": "288.64 万元",
+      "publish_date": "2026-12-18",
+      "deadline_date": "2026-12-30 13:30",
+      "days_left": -1,
+      "is_today_new": false,
+      "has_change": false,
+      "change_type": null,
+      "change_summary": "",
+      "purchaser": {
+        "name": "上海市大数据中心",
+        "contact_person": "张晶晶",
+        "contact_phone": "021-23117070",
+        "address": "上海市寿阳路99弄15号"
+      },
+      "agency": {
+        "name": "上海信产管理咨询有限公司",
+        "contact_person": "代理项目负责人",
+        "contact_phone": "021-62261238"
+      },
+      "qualifications": {
+        "barrier_level": "high",
+        "barrier_label": "高门槛 · 需专项资质/大团队",
+        "sme_exclusive": false,
+        "allow_natural_person": false,
+        "required_cert_keys": [
+          "ca_account",
+          "license"
+        ],
+        "bonus_cert_keys": [
+          "iso",
+          "soft_copyright"
+        ],
+        "mandatory_list": [
+          "具备独立承担民事责任能力的法人或其他组织营业执照（经营范围含软件开发/信息技术服务；初创企业或个体工作室均可）",
+          "满足《政府采购法》第二十二条基本条件（良好商业信誉、依法缴税社保声明函，现行江浙沪政采普遍实行“信用承诺制”，免交繁琐原件）",
+          "开通上海政采云平台供应商账号（线上免费注册入库，全程电子化不见面投标）"
+        ],
+        "bonus_list": [
+          "软件著作权（1~3项相关软著在商务技术分通常可加 2~4 分，非强制门槛，无软著照样可投）",
+          "清晰的需求原型DEMO或实施方案（中小预算磋商标技术方案分占 50~60 分，用心做3页系统原型截图极易逆袭拿高分）",
+          "同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）"
+        ],
+        "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+      },
+      "attachments": [],
+      "requirement_detail": "",
+      "base_match_score": 27,
+      "score_breakdown": {
+        "geo": 28,
+        "barrier": 7,
+        "budget": 4,
+        "category": 10
+      },
+      "match_reasons": [
+        "崇启/沪苏通1小时跨江圈（距启东约 92km，交付极其便利）"
+      ],
+      "summary": "市体育局2027年数字化项目运维和综合保障 采购项目的潜在供应商应在 上海市政府采购网 获取采购文件，并于 2026年12月30日 13:30 （北京时间）前提交响应文件。",
+      "source_id": "shanghai_zfcg",
+      "source_name": "上海政府采购网（上海政采云）",
+      "source_url": "http://www.zfcg.sh.gov.cn/site/detail?parentId=600007&articleId=1t1D2m1/wRvr/2ZMGNW5qw%3D%3D",
+      "is_live_fetched": true,
+      "tender_intel": {
+        "disqualify_flags": [
+          "常规政府采购规则：营业执照经营范围匹配、无失信记录、按时完成文件递交"
+        ],
+        "scoring_hints": [
+          "中小预算磋商标技术方案通常占 50~60 分，准备 3~5 页真实系统原型界面截图可拉开差距",
+          "清晰区分资格硬条件与商务加分项（无软著/ISO通常仅少 2~5 分，完全可用方案与报价弥补）"
+        ],
+        "call_script": [
+          "您好！我们是启东本地软件团队，关注到上海市大数据中心的《市体育局2027年数字化项目运维和综合保障的》公告，想确认本项目是否欢迎本地中小微科技企业参与响应？",
+          "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
+          "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
+        ]
+      }
     },
     {
       "id": "JS-A1187DB662",
@@ -11643,6 +13319,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 27,
       "score_breakdown": {
         "geo": 30,
@@ -11672,8 +13350,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-ED893D7F40",
@@ -11738,6 +13415,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-087.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10007034726/202612/0f9730d5-e580-4263-aba5-a5e022b744b9.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 25,
       "score_breakdown": {
         "geo": 17,
@@ -11765,7 +13451,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "ZJ-79D7B62CE1",
+          "title": "关于舟山市集约运维改革市本级集约运维单位2027年度软件运维服务项目（第一项）的公开招标公告",
+          "source_name": "浙江政府采购网（浙江政采云）",
+          "notice_type": "招标/采购公告",
+          "publish_date": "2026-12-07",
+          "budget_text": "421.33 万元",
+          "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=AKHpG6MzukwPTeugZOToOw%3D%3D",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "ZJ-B4988BCE88",
@@ -11830,6 +13528,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-088.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10008674392/202612/3b8d2ac0-6fb2-4b51-8830-1071c5bccdcd.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 25,
       "score_breakdown": {
         "geo": 17,
@@ -11856,8 +13563,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-3AD0F58763",
@@ -11922,6 +13628,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-089.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10007034735/202612/6843474e-9a2d-414e-a92a-52ddde584faa.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 25,
       "score_breakdown": {
         "geo": 17,
@@ -11948,8 +13663,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     },
     {
       "id": "ZJ-79D7B62CE1",
@@ -12014,6 +13728,15 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [
+        {
+          "name": "ZSZFCG2026-ZB-087.docx",
+          "url": "https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1024FPA/330999/10007034726/202612/0f9730d5-e580-4263-aba5-a5e022b744b9.docx",
+          "ext": "docx",
+          "source_name": "浙江政府采购网（浙江政采云）"
+        }
+      ],
+      "requirement_detail": "",
       "base_match_score": 25,
       "score_breakdown": {
         "geo": 17,
@@ -12041,7 +13764,19 @@
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
       },
-      "attachments": []
+      "related_notices": [
+        {
+          "id": "ZJ-ED893D7F40",
+          "title": "关于舟山市集约运维改革市本级集约运维单位2027年度软件运维服务项目（第一项）的更正公告",
+          "source_name": "浙江政府采购网（浙江政采云）",
+          "notice_type": "更正/延期公告",
+          "publish_date": "2026-12-10",
+          "budget_text": "421.33 万元",
+          "source_url": "https://zfcg.czt.zj.gov.cn/site/detail?parentId=600007&articleId=oQvfrjP1o7MLGv0jFWX4Bw%3D%3D",
+          "attachments_count": 1
+        }
+      ],
+      "multi_source_count": 2
     },
     {
       "id": "JS-8CCFE87A7E",
@@ -12106,6 +13841,8 @@
         ],
         "startup_advice": "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
       },
+      "attachments": [],
+      "requirement_detail": "",
       "base_match_score": 18,
       "score_breakdown": {
         "geo": 17,
@@ -12132,8 +13869,7 @@
           "请问评审时更看重过往同类案例业绩，还是现场功能原型演示与后续本地运维响应速度？",
           "如果方便，我们想提前确认下项目核心业务痛点和交付工期要求，以便把响应方案做得更贴合实际使用。"
         ]
-      },
-      "attachments": []
+      }
     }
   ]
 }

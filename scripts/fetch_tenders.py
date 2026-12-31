@@ -936,12 +936,14 @@ def fetch_epoint_ggzy_site(
     results: List[Dict[str, Any]] = []
 
     def enrich_item(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        raw_html = ""
         detail_text = item["snippet"]
         try:
             rd = requests.get(item["url"], headers=HEADERS, timeout=(3, 5), verify=False)
             if rd.status_code == 200:
                 rd.encoding = rd.apparent_encoding or "utf-8"
-                parsed_txt = clean_html_to_text(rd.text)
+                raw_html = rd.text
+                parsed_txt = clean_html_to_text(raw_html)
                 if len(parsed_txt) > len(detail_text):
                     detail_text = parsed_txt
         except Exception:
@@ -961,6 +963,9 @@ def fetch_epoint_ggzy_site(
 
         notice_type, method, has_change, chg_type = classify_notice_and_method(title, item["jyfs"], detail_text)
         budget_wan, budget_text = extract_budget(detail_text)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan, site_name)
+        if budget_wan is None:
+            budget_wan, budget_text = extract_budget(detail_text)
         deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
         purchaser, agency = extract_contacts(detail_text)
         category = classify_category(title)
@@ -971,6 +976,7 @@ def fetch_epoint_ggzy_site(
         )
 
         tid = "JS-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:10].upper()
+        req_detail = extract_requirement_detail(detail_text, title)
         summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
 
         tags = [category, method]
@@ -1010,6 +1016,8 @@ def fetch_epoint_ggzy_site(
             "purchaser": purchaser,
             "agency": agency,
             "qualifications": qual,
+            "attachments": attachments,
+            "requirement_detail": req_detail,
             "base_match_score": score,
             "score_breakdown": breakdown,
             "match_reasons": reasons,
@@ -1108,13 +1116,24 @@ def extract_text_from_attachment(att: Dict[str, str]) -> str:
     return ""
 
 
-def enrich_text_with_attachments(raw_html: str, page_url: str, base_text: str, budget_wan: Optional[float]) -> Tuple[str, List[Dict[str, str]]]:
+def enrich_text_with_attachments(
+    raw_html: str,
+    page_url: str,
+    base_text: str,
+    budget_wan: Optional[float],
+    source_name: str = "",
+) -> Tuple[str, List[Dict[str, str]]]:
     atts = extract_attachments(raw_html, page_url)
     if not atts:
         return base_text, []
-    if len(base_text) >= 650 and budget_wan is not None:
+    if source_name:
+        for att in atts:
+            att["source_name"] = source_name
+    # 启东政府网询价/自采公告的真实功能需求常在 .docx/.pdf 附件里，强制解析第1个附件
+    force_parse = "qidong.gov.cn" in (page_url or "")
+    if not force_parse and len(base_text) >= 650 and budget_wan is not None:
         return base_text, atts
-    # 尝试解析第1个 PDF/DOCX 附件补充预算、截止时间和资格条款
+    # 尝试解析第1个 PDF/DOCX 附件补充需求正文、预算、截止时间和资格条款
     for att in atts:
         if att.get("ext") in ("pdf", "docx"):
             att_txt = extract_text_from_attachment(att)
@@ -1286,7 +1305,7 @@ def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List
         is_nt = True
 
         budget_wan, budget_text = extract_budget(detail_text)
-        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan, "南通各委办局及区县自采网")
         if budget_wan is None:
             budget_wan, budget_text = extract_budget(detail_text)
 
@@ -1302,6 +1321,7 @@ def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List
         )
 
         tid = "JS-NTB-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:8].upper()
+        req_detail = extract_requirement_detail(detail_text, title)
         summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
 
         tags = ["南通辖区", "部门自采", category]
@@ -1336,6 +1356,7 @@ def fetch_nantong_bureaus_self_procurement() -> Tuple[List[Dict[str, Any]], List
             "agency": agency,
             "qualifications": qual,
             "attachments": attachments,
+            "requirement_detail": req_detail,
             "tender_intel": intel,
             "base_match_score": score,
             "score_breakdown": breakdown,
@@ -1585,9 +1606,9 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
         except Exception as e:
             print(f"[WARN] 启东政府网栏目 {col_label} 抓取失败: {e}", file=sys.stderr)
 
-    # 2. 通过 TrueCMS 全文检索接口并发挖掘最近 45 天内启东自主采购/采购前询价中的全部软件项目
+    # 2. 通过 TrueCMS 全文检索接口并发挖掘最近 90 天内启东自主采购/采购前询价中的全部软件项目
     search_api = "http://www.qidong.gov.cn/truecms/searchController/getResult.do"
-    start_45d = (now_beijing() - dt.timedelta(days=45)).strftime("%Y-%m-%d")
+    start_45d = (now_beijing() - dt.timedelta(days=90)).strftime("%Y-%m-%d")
     qd_queries = ["软件", "信息系统", "管理平台", "云平台", "财务云", "系统改造", "开发", "网站", "小程序", "信息化", "数据接口"]
 
     def _run_qd_query(kw: str) -> List[Dict[str, str]]:
@@ -1672,8 +1693,9 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
             notice_type = "采购前询价公告"
             method = "询价采购"
 
+        src_label_qd = f"启东市人民政府网（{item['col_label']}）"
         budget_wan, budget_text = extract_budget(detail_text)
-        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan, src_label_qd)
         if budget_wan is None:
             budget_wan, budget_text = extract_budget(detail_text)
 
@@ -1688,6 +1710,7 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
         )
 
         tid = "JS-QD-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:8].upper()
+        req_detail = extract_requirement_detail(detail_text, title)
         summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
 
         tags = ["启东本地", item["col_label"], category]
@@ -1722,6 +1745,7 @@ def fetch_qidong_gov_portals() -> List[Dict[str, Any]]:
             "agency": agency,
             "qualifications": qual,
             "attachments": attachments,
+            "requirement_detail": req_detail,
             "tender_intel": intel,
             "base_match_score": score,
             "score_breakdown": breakdown,
@@ -1818,7 +1842,7 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
 
         notice_type, method, has_change, chg_type = classify_notice_and_method(title, "", detail_text)
         budget_wan, budget_text = extract_budget(detail_text)
-        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, item["url"], detail_text, budget_wan, "南通市公共资源交易平台（含启东分中心）")
         if budget_wan is None:
             budget_wan, budget_text = extract_budget(detail_text)
         deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
@@ -1832,6 +1856,7 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
         )
 
         tid = "JS-" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:10].upper()
+        req_detail = extract_requirement_detail(detail_text, title)
         summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
 
         tags = [category, method]
@@ -1872,6 +1897,7 @@ def fetch_nantong_realtime_api() -> List[Dict[str, Any]]:
             "agency": agency,
             "qualifications": qual,
             "attachments": attachments,
+            "requirement_detail": req_detail,
             "tender_intel": intel,
             "base_match_score": score,
             "score_breakdown": breakdown,
@@ -1972,13 +1998,15 @@ def fetch_zcy_portal(
         detail_url_api = f"{base_url}/portal/detail?articleId={urllib.parse.quote(aid)}&timestamp={int(time.time())}"
         web_url = f"{base_url}/site/detail?parentId=600007&articleId={urllib.parse.quote(aid)}"
 
+        raw_html = ""
         detail_text = ""
         budget_hint = row.get("budgetPrice")
         try:
             rd = requests.get(detail_url_api, headers=h, timeout=(3, 6), verify=False)
             if rd.status_code == 200:
                 d_obj = (rd.json().get("result") or {}).get("data") or {}
-                detail_text = clean_html_to_text(d_obj.get("content") or "")
+                raw_html = d_obj.get("content") or ""
+                detail_text = clean_html_to_text(raw_html)
         except Exception:
             pass
 
@@ -1988,6 +2016,9 @@ def fetch_zcy_portal(
 
         notice_type, method, has_change, chg_type = classify_notice_and_method(title, path_name, detail_text)
         budget_wan, budget_text = extract_budget(detail_text, budget_hint)
+        detail_text, attachments = enrich_text_with_attachments(raw_html, web_url, detail_text, budget_wan, source_name)
+        if budget_wan is None:
+            budget_wan, budget_text = extract_budget(detail_text, budget_hint)
         deadline_str, days_left = extract_deadline(detail_text, pub_dt, notice_type, title)
         purchaser, agency = extract_contacts(detail_text, purchaser_hint)
         category = classify_category(title)
@@ -1999,6 +2030,7 @@ def fetch_zcy_portal(
 
         prefix = "SH" if province == "上海" else "ZJ"
         tid = f"{prefix}-" + hashlib.md5(aid.encode("utf-8")).hexdigest()[:10].upper()
+        req_detail = extract_requirement_detail(detail_text, title)
         summary = extract_summary(detail_text, title, purchaser["name"], budget_text, method)
 
         tags = [category, method]
@@ -2036,6 +2068,8 @@ def fetch_zcy_portal(
             "purchaser": purchaser,
             "agency": agency,
             "qualifications": qual,
+            "attachments": attachments,
+            "requirement_detail": req_detail,
             "base_match_score": score,
             "score_breakdown": breakdown,
             "match_reasons": reasons,
@@ -2056,7 +2090,226 @@ def fetch_zcy_portal(
     return results
 
 
+def is_boilerplate_summary(text: str) -> bool:
+    s = (text or "").strip()
+    if len(s) < 28:
+        return True
+    has_real_biz = any(k in s for k in ("功能模块", "主要建设内容", "本项目为", "云平台综合服务", "提供通话", "一体化服务", "开发部署", "采购内容包括"))
+    if has_real_biz:
+        return False
+    if any(k in s for k in (
+        "详见磋商文件", "详见招标文件", "详见采购文件", "二、申请人的资格要求",
+        "潜在供应商应在", "潜在投标人应在", "累计次数", "字体：[", "我要打印",
+        "获取采购文件", "递交投标文件", "提交响应文件",
+    )):
+        return True
+    return False
+
+
+def extract_requirement_detail(text: str, title: str = "") -> str:
+    """从公告正文及已解析的 .docx/.pdf 附件中提取真实项目建设内容与业务需求描述。"""
+    if not text:
+        return ""
+    cleaned = re.sub(
+        r"【信息来源[^】]*】|阅读次数[：:\s]*\d*|累计次数[：:\s]*\d*\s*次?|字体[：:\s]*\[[^]]*\]|\[\s*字号[^]]*\]|【\s*我要打印\s*】|【\s*关闭\s*】|打印本页|关闭窗口",
+        " ",
+        text,
+    )
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+
+    # 优先从 .docx/询价公告典型的“项目概况及采购需求”/“主要建设内容”提取完整段落
+    markers = [
+        "一、项目概况及采购需求",
+        "项目概况及采购需求",
+        "（一）项目概况",
+        "（二）建设内容",
+        "主要建设内容",
+        "功能模块",
+        "二、采购需求",
+        "采购需求：",
+        "服务内容：",
+        "建设内容：",
+    ]
+    for mk in markers:
+        pos = cleaned.find(mk)
+        while pos != -1:
+            head_probe = cleaned[pos: pos + 40]
+            # 跳过“采购需求：详见磋商文件”这种空洞占位
+            if any(p in head_probe for p in ("详见磋商文件", "详见招标文件", "详见采购文件")):
+                pos = cleaned.find(mk, pos + len(mk))
+                continue
+            chunk = cleaned[pos: pos + 560].strip()
+            if not is_boilerplate_summary(chunk) and len(chunk) >= 45:
+                if len(chunk) > 420:
+                    cut = max(chunk.rfind("。", 180, 460), chunk.rfind("；", 180, 460))
+                    if cut > 160:
+                        chunk = chunk[: cut + 1]
+                    else:
+                        chunk = chunk[:460] + "…"
+                return chunk
+            pos = cleaned.find(mk, pos + len(mk))
+
+    # 兜底：若存在“本项目为...”且有实质业务描述
+    m_proj = re.search(r"(本项目(?:为|采用|包含|拟|旨在|主要)[^。]{15,380}。)", cleaned)
+    if m_proj and not is_boilerplate_summary(m_proj.group(1)):
+        return m_proj.group(1).strip()
+
+    return ""
+
+
+def normalize_project_core_key(city: str, title: str) -> str:
+    """将不同官网/阶段的同项目标题归一化为可匹配的核心项目名。"""
+    t = (title or "").strip()
+    t = re.sub(r"^\[[^\]]{1,6}\]\s*", "", t)
+    # 移除常见阶段、方式与重复后缀
+    suffix_patterns = [
+        r"(?:采购前市场询价公告|项目市场询价公告|市场询价公告|询价采购公告|询价文件|采购磋商文件|"
+        r"竞争性磋商公告|竞争性谈判公告|公开招标公告|招标计划公告|资格后审公告|更正公告|变更公告|"
+        r"延期公告|补充公告|终止公告|废标公告|流标公告|比选公告|比价公告|竞价公告|意见征询公示|"
+        r"单一来源采购公示|采购公告|招标公告|公告|公示|项目)$",
+        r"[（(](?:二次|第二次|重新采购|重新招标|二|三|第三次)[）)]\s*$",
+    ]
+    for _ in range(4):
+        prev = t
+        for pat in suffix_patterns:
+            t = re.sub(pat, "", t).strip()
+        if t == prev:
+            break
+    # 移除空白与标点
+    t_core = re.sub(r"[\s\(\)（）\[\]【】《》“”\"'、，。：:·\-—_]+", "", t).lower()
+    return f"{city.replace('市', '')}::{t_core}" if len(t_core) >= 8 else ""
+
+
+def merge_cross_source_projects(all_tenders: List[Dict[str, Any]]) -> int:
+    """将启东市政府网（询价/自采）与南通公共资源（正式招标/更正）中的同项目聚合互补。"""
+    groups: List[List[Dict[str, Any]]] = []
+    key_to_group: Dict[str, List[Dict[str, Any]]] = {}
+
+    for t in all_tenders:
+        city = t.get("city") or ""
+        norm_key = normalize_project_core_key(city, t.get("title", ""))
+        if not norm_key:
+            continue
+        if norm_key in key_to_group:
+            key_to_group[norm_key].append(t)
+        else:
+            # 模糊前缀合并：同城且核心名互相包含（>=12字）
+            matched_grp = None
+            city_p, core_str = norm_key.split("::", 1)
+            for ek, egrp in key_to_group.items():
+                ecity_p, ecore_str = ek.split("::", 1)
+                if ecity_p != city_p:
+                    continue
+                shorter, longer = (core_str, ecore_str) if len(core_str) <= len(ecore_str) else (ecore_str, core_str)
+                if len(shorter) >= 12 and shorter in longer:
+                    matched_grp = egrp
+                    break
+            if matched_grp is not None:
+                matched_grp.append(t)
+            else:
+                new_grp = [t]
+                key_to_group[norm_key] = new_grp
+                groups.append(new_grp)
+
+    merged_group_count = 0
+    for grp in groups:
+        if len(grp) < 2:
+            continue
+        # 去重 URL 确认确实存在多条不同官网/阶段公告
+        uniq_urls = {x.get("source_url") for x in grp if x.get("source_url")}
+        if len(uniq_urls) < 2:
+            continue
+        merged_group_count += 1
+
+        # 1. 收集全组去重附件（标注来源平台）
+        merged_atts: List[Dict[str, str]] = []
+        seen_att_urls = set()
+        for item in sorted(grp, key=lambda x: x.get("publish_date") or "", reverse=True):
+            src_name = item.get("source_name") or "官方公告"
+            for att in item.get("attachments") or []:
+                au = att.get("url") or ""
+                if au and au not in seen_att_urls:
+                    seen_att_urls.add(au)
+                    att_copy = dict(att)
+                    if not att_copy.get("source_name"):
+                        att_copy["source_name"] = src_name
+                    merged_atts.append(att_copy)
+
+        # 2. 选择全组信息质量最高、非套话的真实项目需求详情（优先来自 .docx/询价需求正文）
+        best_req = ""
+        best_req_src = ""
+        best_req_score = -1
+        for item in grp:
+            cand = (item.get("requirement_detail") or "").strip()
+            if not cand or is_boilerplate_summary(cand):
+                continue
+            q_score = len(cand)
+            if any(k in cand for k in ("功能模块", "主要建设内容", "项目概况及采购需求", "本项目为")):
+                q_score += 500
+            if "qidong.gov.cn" in (item.get("source_url") or ""):
+                q_score += 200
+            if q_score > best_req_score:
+                best_req_score = q_score
+                best_req = cand
+                best_req_src = item.get("source_name") or ""
+
+        # 3. 采购人单位互补（优先非占位名称）
+        best_purchaser_name = ""
+        best_purchaser_addr = ""
+        for item in grp:
+            p = item.get("purchaser") or {}
+            pn = p.get("name") or ""
+            if pn and "详见" not in pn and not best_purchaser_name:
+                best_purchaser_name = pn
+            pa = p.get("address") or ""
+            if pa and not best_purchaser_addr:
+                best_purchaser_addr = pa
+
+        # 4. 把聚合成果写回组内每条标讯（保证无论从哪个入口点开都能看到全貌）
+        for item in grp:
+            cur_url = item.get("source_url") or ""
+            related = []
+            for other in sorted(grp, key=lambda x: x.get("publish_date") or "", reverse=True):
+                if other.get("source_url") == cur_url:
+                    continue
+                related.append({
+                    "id": other.get("id") or "",
+                    "title": other.get("title") or "",
+                    "source_name": other.get("source_name") or "官方平台",
+                    "notice_type": other.get("notice_type") or "相关公告",
+                    "publish_date": other.get("publish_date") or "",
+                    "budget_text": other.get("budget_text") or "详见官网正文",
+                    "source_url": other.get("source_url") or "",
+                    "attachments_count": len(other.get("attachments") or []),
+                })
+            item["related_notices"] = related
+            item["multi_source_count"] = len(uniq_urls)
+
+            if merged_atts:
+                item["attachments"] = list(merged_atts)
+
+            if best_req:
+                cur_req = (item.get("requirement_detail") or "").strip()
+                if not cur_req or is_boilerplate_summary(cur_req) or (best_req_src and best_req_src != item.get("source_name")):
+                    item["requirement_detail"] = best_req
+                    if best_req_src and best_req_src != item.get("source_name"):
+                        item["requirement_source"] = best_req_src
+                if is_boilerplate_summary(item.get("summary") or ""):
+                    item["summary"] = best_req[:150].rstrip("，、；") + ("…" if len(best_req) > 150 else "")
+
+            p = item.setdefault("purchaser", {})
+            if (not p.get("name") or "详见" in p.get("name", "")) and best_purchaser_name:
+                p["name"] = best_purchaser_name
+            if not p.get("address") and best_purchaser_addr:
+                p["address"] = best_purchaser_addr
+
+    return merged_group_count
+
+
 def extract_summary(text: str, title: str, purchaser_name: str, budget_text: str, method: str) -> str:
+    req = extract_requirement_detail(text, title)
+    if req and len(req) >= 35:
+        return req[:155].rstrip("，、；") + ("…" if len(req) > 155 else "")
     if text:
         cleaned = text
         # 剔除官网头部面包屑、字号按钮、阅读次数等导航噪音
@@ -2450,7 +2703,7 @@ def main() -> int:
 
     all_tenders, changelog = build_changelog_and_merge(unique_fresh, prev_data)
 
-    # 统一补齐 tender_intel（确保历史保留记录及沪浙标讯均具备废标红线/评分提示/致电话术）
+    # 统一补齐 tender_intel / attachments / requirement_detail（确保历史保留记录及沪浙标讯字段齐备）
     for t in all_tenders:
         if not t.get("tender_intel"):
             t["tender_intel"] = build_tender_intel(
@@ -2464,6 +2717,12 @@ def main() -> int:
             )
         if "attachments" not in t:
             t["attachments"] = []
+        if "requirement_detail" not in t:
+            t["requirement_detail"] = ""
+
+    # 跨平台同项目聚合融合：汇聚启东市政府网需求附件/正文 + 南通公共资源预算/截止期
+    merged_groups = merge_cross_source_projects(all_tenders)
+    print(f" -> [跨源聚合] 已融合同项目多平台公告组: {merged_groups} 组", flush=True)
 
     print(" -> [情报库] 正在汇总 启东/南通/沪浙近期软件中标成交记录...", flush=True)
     awards = fetch_award_intelligence(nt_bureau_awards)

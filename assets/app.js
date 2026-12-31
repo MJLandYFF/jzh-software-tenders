@@ -880,6 +880,10 @@
       base_match_score: typeof raw.base_match_score === 'number' ? raw.base_match_score : 80,
       match_reasons: Array.isArray(raw.match_reasons) ? raw.match_reasons.map(stripEmojis).filter(Boolean) : [],
       attachments: Array.isArray(raw.attachments) ? raw.attachments : [],
+      requirement_detail: stripEmojis(raw.requirement_detail || ''),
+      requirement_source: stripEmojis(raw.requirement_source || ''),
+      related_notices: Array.isArray(raw.related_notices) ? raw.related_notices : [],
+      multi_source_count: Number(raw.multi_source_count) || 1,
       tender_intel: raw.tender_intel && typeof raw.tender_intel === 'object' ? raw.tender_intel : null,
       summary: cleanSummary,
       source_name: stripEmojis(raw.source_name || '官方招投标平台'),
@@ -1779,6 +1783,9 @@
                 (t.qualifications.sme_exclusive ? '<span class="badge badge-sme">专门面向中小微</span>' : '') +
                 (t.is_today_new ? '<span class="badge badge-new">今日新增</span>' : '') +
                 (t.has_change ? '<span class="badge badge-changed">' + ICONS.bolt + '<span>有更正/延期</span></span>' : '') +
+                ((t.related_notices && t.related_notices.length > 0)
+                  ? '<span class="badge badge-multisource">已聚合' + t.multi_source_count + '源' + ((t.attachments && t.attachments.length) ? (' · 含' + t.attachments.length + '份附件') : '') + '</span>'
+                  : '') +
                 buildOwnerChipHtml(lead) +
                 ((lv.matchedWatchwords && lv.matchedWatchwords.length)
                   ? '<span class="watchword-hit-badge">哨兵命中: ' + escapeHtml(lv.matchedWatchwords.slice(0, 2).join('/')) + '</span>'
@@ -1966,7 +1973,17 @@
           '</div>' +
         '</div>' +
 
-        (t.summary ? '<p style="margin:10px 0;font-size:0.85rem;color:#334155;line-height:1.6;"><strong>项目需求摘要：</strong>' + escapeHtml(t.summary) + '</p>' : '') +
+        (t.requirement_detail
+          ? ('<div class="requirement-detail-card">' +
+               '<div class="req-detail-head">' +
+                 '<span>项目建设内容与需求概要</span>' +
+                 (t.requirement_source ? '<span class="att-source-tag">需求来源：' + escapeHtml(t.requirement_source) + '</span>' : '') +
+               '</div>' +
+               '<p class="req-detail-body">' + escapeHtml(t.requirement_detail) + '</p>' +
+             '</div>')
+          : (t.summary ? '<p style="margin:10px 0;font-size:0.85rem;color:#334155;line-height:1.6;"><strong>项目需求摘要：</strong>' + escapeHtml(t.summary) + '</p>' : '')) +
+
+        buildRelatedNoticesHtml(t) +
 
         buildQualThreePartHtml(t) +
 
@@ -2352,17 +2369,51 @@
   function buildAttachmentsHtml(t) {
     if (!Array.isArray(t.attachments) || !t.attachments.length) return '';
     const rows = t.attachments.map(function (att) {
+      const srcTag = att.source_name
+        ? '<span class="att-source-tag">来自：' + escapeHtml(att.source_name) + '</span>'
+        : '';
       return (
         '<a class="attachment-link" href="' + escapeHtml(att.url || '#') + '" target="_blank" rel="noopener noreferrer">' +
-          '<span>' + escapeHtml(att.name || '采购文件附件') + '</span>' +
+          '<div class="att-link-main">' +
+            '<span>' + escapeHtml(att.name || '采购文件附件') + '</span>' +
+            srcTag +
+          '</div>' +
           '<span class="attachment-ext">' + escapeHtml(att.ext || 'file') + '</span>' +
         '</a>'
       );
     }).join('');
     return (
       '<div class="tactical-intel-card">' +
-        '<div class="tactical-intel-head"><h4>官网直达招标文件附件</h4></div>' +
+        '<div class="tactical-intel-head"><h4>官网直达招标 / 需求文件附件（' + t.attachments.length + ' 份）</h4></div>' +
         '<div class="attachments-list">' + rows + '</div>' +
+      '</div>'
+    );
+  }
+
+  function buildRelatedNoticesHtml(t) {
+    if (!Array.isArray(t.related_notices) || !t.related_notices.length) return '';
+    const rows = t.related_notices.map(function (n) {
+      const attBadge = n.attachments_count > 0
+        ? '<span class="att-source-tag is-emerald">含 ' + n.attachments_count + ' 份附件</span>'
+        : '';
+      return (
+        '<a class="related-notice-item" href="' + escapeHtml(n.source_url || '#') + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="related-notice-top">' +
+            '<span class="related-notice-source">' + escapeHtml(n.source_name || '官方平台') + '</span>' +
+            '<span class="related-notice-meta mono">' + escapeHtml(n.publish_date || '') + ' · ' + escapeHtml(n.notice_type || '相关公告') + '</span>' +
+          '</div>' +
+          '<div class="related-notice-title">' + escapeHtml(n.title || '查看关联公告原文') + '</div>' +
+          '<div class="related-notice-foot">' +
+            '<span>预算：' + escapeHtml(n.budget_text || '详见官网正文') + '</span>' +
+            attBadge +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+    return (
+      '<div class="related-notices-card">' +
+        '<div class="tactical-intel-head"><h4>同项目跨平台关联公告（含启东市政府网等原文）</h4></div>' +
+        '<div class="related-notices-list">' + rows + '</div>' +
       '</div>'
     );
   }

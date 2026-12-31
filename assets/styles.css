@@ -4394,6 +4394,139 @@ body.auth-locked {
   }
 }
 
+/* Multi-source cross-platform aggregation styles */
+.badge-multisource {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  font-weight: 700;
+}
+
+.requirement-detail-card {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 3px solid var(--navy-deep);
+}
+
+.req-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.req-detail-body {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #334155;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.att-link-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.att-source-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.att-source-tag.is-emerald {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #A7F3D0;
+}
+
+.related-notices-card {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--border-hairline);
+}
+
+.related-notices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.related-notice-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+
+.related-notice-item:hover {
+  border-color: #93C5FD;
+  background: #F0F9FF;
+}
+
+.related-notice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.related-notice-source {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1D4ED8;
+}
+
+.related-notice-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.related-notice-title {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.related-notice-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
