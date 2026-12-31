@@ -681,13 +681,15 @@ def diagnose_qualifications(
     is_nantong: bool,
     province: str,
 ) -> Dict[str, Any]:
-    """解析公告真实资格条款，为【启东初创/无专项资质团队】生成精准门槛诊断与投标攻略。"""
-    qual_sec = ""
-    idx = text.find("资格要求")
-    if idx != -1:
-        qual_sec = text[max(0, idx - 20): idx + 900]
-    else:
-        qual_sec = text[:1000]
+    """深度解析公告正文与附件资格条款，识别行业特许/运营商一票否决壁垒与常规重型门槛。"""
+    # 收集全文所有资格要求/禁止情形段落（不再只截第一次出现后的 900 字）
+    sec_parts: List[str] = []
+    for m in re.finditer(r"(?:特定资格要求|资格要求|合格投标人|投标人资格|禁止情形)", text):
+        sec_parts.append(text[max(0, m.start() - 30): m.end() + 1200])
+        if len(sec_parts) >= 6:
+            break
+    qual_sec = " ".join(sec_parts) if sec_parts else text[:2200]
+    full_probe = f"{title} {qual_sec} {text[:6000]}"
 
     sme_exclusive = bool(
         re.search(r"专门面向\s*(?:中小|小微)企业", qual_sec)
@@ -706,27 +708,48 @@ def diagnose_qualifications(
     platform_name = "江苏“苏采云”系统" if province == "江苏" else ("上海政采云平台" if province == "上海" else "浙江政采云平台")
     mandatory_list.append(f"开通{platform_name}供应商账号（线上免费注册入库，全程电子化不见面投标）")
 
-    if sm_exclusive_flag := sme_exclusive:
+    if sme_exclusive:
         mandatory_list.append("专项扶持：本项目【专门面向中小微企业】采购，只需填写标准《中小企业声明函》，大型软件企业不可参与竞争")
 
-    # 检测强制专项资质（仅在资格要求段落中检查，避免把正文技术描述误判为强制门槛）
-    heavy_reasons = []
-    if re.search(r"涉密信息系统|保密资格", qual_sec):
-        required_keys.append("cmmi")
-        heavy_reasons.append("要求涉密信息系统集成相关资质")
-    if re.search(r"电子与智能化工程专业承包|建筑智能化", qual_sec):
-        required_keys.append("cmmi")
-        heavy_reasons.append("要求电子与智能化工程专业承包资质（偏软硬件工程集成）")
-    if re.search(r"CMMI\s*[345三四五]", qual_sec, re.I):
-        required_keys.append("cmmi")
-        heavy_reasons.append("特定资格提及 CMMI 认证")
-    if re.search(r"ISO\s*9001|ISO\s*27001|质量管理体系", qual_sec, re.I):
-        required_keys.append("iso")
-        heavy_reasons.append("资格/商务项提及 ISO 体系认证")
-    if re.search(r"高新技术企业", qual_sec):
-        required_keys.append("high_tech")
-        heavy_reasons.append("提及高新技术企业资质")
+    # 一级：行业特许/运营商垄断硬壁垒（一票否决，小微软件公司无法通过常规渠道取得）
+    blocking_reasons: List[str] = []
+    if re.search(r"基础电信业务经营许可证|运营商分支机构", full_probe):
+        required_keys.append("special_license")
+        blocking_reasons.append("要求工信部《基础电信业务经营许可证》/ 运营商分支机构授权（三大运营商定向标，小微软件公司无法参与）")
+    if re.search(r"增值电信业务经营许可证|ICP许可证|ISP许可证|IDC许可证", qual_sec, re.I):
+        required_keys.append("special_license")
+        blocking_reasons.append("特定资格要求《增值电信业务经营许可证》（ISP/IDC/ICP 专项牌照，普通初创软件公司不具备）")
+    if re.search(r"涉密信息系统集成|军工涉密|国家秘密载体|保密资格", full_probe):
+        required_keys.append("special_license")
+        blocking_reasons.append("要求涉密信息系统集成 / 保密资质（高门槛特许资质，小微软件公司无法参与）")
+    if re.search(r"商用密码应用安全性评估|密评机构|等保测评机构|商用密码产品认证|商密建设", f"{title} {qual_sec}"):
+        required_keys.append("special_license")
+        blocking_reasons.append("涉及商用密码 / 密评专项合规资质要求（需具备国家密码管理局相关认证或商密产品资质）")
+    if re.search(r"电子与智能化工程专业承包|建筑智能化系统设计|安全技术防范系统设计施工维修|安防(?:工程)?[一二]级|测绘资质|医疗器械经营许可|医疗器械生产许可|广播电视节目制作经营", qual_sec):
+        required_keys.append("special_license")
+        blocking_reasons.append("要求工程承包 / 安防 / 测绘 / 医疗器械等行业特许资质（超出纯软件小微企业资质范围）")
 
+    # 二级：常规重型企业认证 / 商务硬门槛
+    heavy_reasons: List[str] = []
+    if re.search(r"CMMI\s*[345三四五]|ITSS|CS[345]|信息系统建设和服务能力评估", qual_sec, re.I):
+        required_keys.append("cmmi")
+        heavy_reasons.append("特定资格提及 CMMI / ITSS / CS 能力等级认证")
+    if re.search(r"ISO\s*9001|ISO\s*27001|ISO\s*20000|质量管理体系", qual_sec, re.I):
+        required_keys.append("iso")
+        heavy_reasons.append("资格项提及 ISO 体系认证")
+    if re.search(r"高新技术企业|专精特新", qual_sec):
+        required_keys.append("high_tech")
+        heavy_reasons.append("资格项提及高新技术企业 / 专精特新资质")
+    if re.search(r"原厂授权|原厂商授权|原厂售后服务承诺", qual_sec):
+        required_keys.append("cmmi")
+        heavy_reasons.append("要求软件原厂授权函或原厂商售后服务承诺")
+    if re.search(r"注册资本(?:不低于|不少于|达到)|实缴资本(?:不低于|不少于)", qual_sec):
+        required_keys.append("iso")
+        heavy_reasons.append("特定资格设有注册资本/实缴资本硬门槛")
+
+    # 将硬性阻断原因插在 mandatory_list 最顶部，确保用户一眼看到
+    for br in reversed(blocking_reasons):
+        mandatory_list.insert(0, f"【硬性阻断】{br}")
     for hr in heavy_reasons:
         mandatory_list.append(f"特定要求提示：{hr}")
 
@@ -744,8 +767,11 @@ def diagnose_qualifications(
             bonus_keys.append("iso")
             bonus_list.append("同类软件开发合同案例 1~2 份（初创期可先从 5万以下微标或企事业外包合同攒起业绩）")
 
-    # 门槛分级
-    if heavy_reasons or (budget_wan is not None and budget_wan > 120):
+    # 门槛分级（blocked > high > medium > low）
+    if blocking_reasons:
+        barrier_level = "blocked"
+        barrier_label = "特许壁垒 · 小微不可投"
+    elif heavy_reasons or (budget_wan is not None and budget_wan > 150):
         barrier_level = "high"
         barrier_label = "高门槛 · 需专项资质/大团队"
     elif (budget_wan is not None and budget_wan > 50) or (method == "公开招标" and (budget_wan or 0) > 45):
@@ -756,14 +782,19 @@ def diagnose_qualifications(
         barrier_label = "低门槛 · 初创直接可投"
 
     # 针对启东初创用户的定制行动建议
-    if is_qidong and barrier_level == "low":
+    if barrier_level == "blocked":
+        advice = (
+            "检测到行业特许/运营商硬壁垒（" + "；".join(blocking_reasons) +
+            "），普通小微软件公司不具备法定投标资格，建议直接跳过，避免浪费备标精力。"
+        )
+    elif is_qidong and barrier_level == "low":
         advice = (
             "启东家门口黄金标！无任何专项资质壁垒，免收保证金。建议直接电话联系采购人沟通具体业务痛点，"
             "在响应文件中重点突出“启东本地团队随时上门调研+驻场交付”，中标率极高。"
         )
     elif is_qidong:
         advice = (
-            "启东本地项目！虽预算或规模偏大，建议致电采购人或代理机构了解后续是否有子模块分包、运维延续标，或联合本地具备资质伙伴合作承接。"
+            "启东本地项目！但预算规模偏大或含特定企业资质门槛，建议致电了解后续是否有子模块分包/运维延续机会，或暂作需求参考。"
         )
     elif barrier_level == "low" and (budget_wan is None or budget_wan <= 50):
         advice = (
@@ -772,11 +803,12 @@ def diagnose_qualifications(
     elif barrier_level == "medium":
         advice = "预算处于成长期区间，无硬性行政许可壁垒，但公开招标商务分通常看重过往合同业绩，建议先积累2~3个小项目合同后重点攻坚。"
     else:
-        advice = "预算较大或含专项资质要求，现阶段可作为行业标杆与采购人需求风向参考，待团队后期补齐 ISO/软著/业绩后再切入。"
+        advice = "预算较大（>150万）或含专项资质要求，现阶段建议作为行业风向参考，优先把精力放在 5~50万 低门槛项目上。"
 
     return {
         "barrier_level": barrier_level,
         "barrier_label": barrier_label,
+        "blocking_reasons": blocking_reasons,
         "sme_exclusive": sme_exclusive,
         "allow_natural_person": allow_natural,
         "required_cert_keys": sorted(list(set(required_keys))),
@@ -798,6 +830,10 @@ def score_tender_for_qidong_startup(
     notice_type: str,
 ) -> Tuple[int, Dict[str, int], List[str]]:
     reasons: List[str] = []
+    barrier_level = qual.get("barrier_level", "low")
+    blocking_reasons = qual.get("blocking_reasons") or []
+    req_certs = set(qual.get("required_cert_keys") or [])
+    has_hard_cert = bool(req_certs & {"special_license", "cmmi", "iso", "high_tech"})
 
     # 1. 地理优势分 (0 - 35)
     if geo_ring == "qidong":
@@ -816,21 +852,25 @@ def score_tender_for_qidong_startup(
         geo_score = 17
 
     # 2. 资质门槛友好度 (0 - 35)
-    if qual["barrier_level"] == "low":
-        barrier_score = 33 if qual["sme_exclusive"] else 30
-        if qual["sme_exclusive"]:
+    if barrier_level == "blocked":
+        barrier_score = 0
+        if blocking_reasons:
+            reasons.insert(0, f"硬性阻断：{blocking_reasons[0]}")
+    elif barrier_level == "low":
+        barrier_score = 33 if qual.get("sme_exclusive") else 30
+        if qual.get("sme_exclusive"):
             reasons.append("专门面向中小微企业 + 零专项资质门槛（大厂不可投）")
         else:
             reasons.append("零专项资质壁垒（无需CMMI/ISO/高企，初创执照即可投）")
-    elif qual["barrier_level"] == "medium":
+    elif barrier_level == "medium":
         barrier_score = 19
         reasons.append("无强制行政许可，但建议具备基础业绩与软著加分")
     else:
-        barrier_score = 7
+        barrier_score = 6
 
-    # 3. 预算匹配分 (0 - 20)：用户明确 5万以下 + 5~50万 都做
+    # 3. 预算匹配分 (0 - 20)：明确 ≤50万 最优，预算未知仅 11 分，>150万 严重超纲仅 2 分
     if budget_wan is None:
-        budget_score = 15
+        budget_score = 11
     elif budget_wan <= 5.0:
         budget_score = 20
         reasons.append(f"预算 {budget_wan:.2f} 万（5万以下轻量快单，决策快、周期短）")
@@ -838,11 +878,11 @@ def score_tender_for_qidong_startup(
         budget_score = 20
         reasons.append(f"预算 {budget_wan:.2f} 万精准命中您设定的 5~50万 主力区间")
     elif budget_wan <= 80.0:
-        budget_score = 13
+        budget_score = 11
     elif budget_wan <= 150.0:
-        budget_score = 8
+        budget_score = 6
     else:
-        budget_score = 4
+        budget_score = 2
 
     # 4. 品类与时效分 (0 - 10)
     cat_score = 9 if category in ("小程序·APP·H5", "软件定制开发", "网站与政务轻应用", "信息化运维服务") else 8
@@ -850,12 +890,22 @@ def score_tender_for_qidong_startup(
         cat_score = min(10, cat_score + 1)
 
     total = geo_score + barrier_score + budget_score + cat_score
-    if any(k in notice_type for k in ["成交/结果", "终止", "流标"]) or method == "单一来源":
-        total = max(18, total - 38)
-    elif days_left < 0:
-        total = max(25, total - 22)
 
-    total = max(10, min(99, total))
+    # 资格一票否决与梯级封顶（防止启东地理分 35 把不可投项目抬成高分）
+    if barrier_level == "blocked":
+        total = min(total, 22)
+    elif barrier_level == "high":
+        if has_hard_cert:
+            total = min(total, 45)
+        elif budget_wan is not None and budget_wan > 150:
+            total = min(total, 52)
+
+    if any(k in notice_type for k in ["成交/结果", "终止", "流标"]) or method == "单一来源":
+        total = min(total, 28)
+    elif days_left < 0:
+        total = max(18, total - 22)
+
+    total = max(8, min(99, total))
     return total, {"geo": geo_score, "barrier": barrier_score, "budget": budget_score, "category": cat_score}, reasons[:3]
 
 
@@ -1069,7 +1119,7 @@ def extract_attachments(raw_html: str, page_url: str) -> List[Dict[str, str]]:
 
 def extract_text_from_attachment(att: Dict[str, str]) -> str:
     ext = att.get("ext", "")
-    if ext not in ("pdf", "docx"):
+    if ext not in ("pdf", "docx", "doc"):
         return ""
     url = att.get("url", "")
     if not url:
@@ -1098,17 +1148,24 @@ def extract_text_from_attachment(att: Dict[str, str]) -> str:
                         xml_bytes = zf.read("word/document.xml")
                         root = ET.fromstring(xml_bytes)
                         texts = [el.text for el in root.iter() if el.tag.endswith("}t") and el.text]
-                        return re.sub(r"\s+", " ", " ".join(texts)).strip()[:12000]
+                        return re.sub(r"\s+", " ", " ".join(texts)).strip()[:16000]
             except Exception:
                 return ""
         if (ext == "pdf" or data[:4] == b"%PDF") and _pymupdf is not None:
             try:
                 doc = _pymupdf.open(stream=data, filetype="pdf")
                 parts = []
-                for idx in range(min(8, len(doc))):
+                for idx in range(min(10, len(doc))):
                     parts.append(doc[idx].get_text("text"))
                 doc.close()
-                return re.sub(r"\s+", " ", " ".join(parts)).strip()[:12000]
+                return re.sub(r"\s+", " ", " ".join(parts)).strip()[:16000]
+            except Exception:
+                return ""
+        if ext == "doc" or data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+            try:
+                decoded = data.decode("utf-16le", errors="ignore")
+                cleaned = re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9，。；：、（）()《》“”\-\.\s]+", " ", decoded)
+                return re.sub(r"\s+", " ", cleaned).strip()[:16000]
             except Exception:
                 return ""
     except Exception:
@@ -1129,16 +1186,22 @@ def enrich_text_with_attachments(
     if source_name:
         for att in atts:
             att["source_name"] = source_name
-    # 启东政府网询价/自采公告的真实功能需求常在 .docx/.pdf 附件里，强制解析第1个附件
+    # 启东政府网询价/自采公告的真实需求与特定资格常在 .doc/.docx/.pdf 附件里，强制解析前 2 个附件
     force_parse = "qidong.gov.cn" in (page_url or "")
     if not force_parse and len(base_text) >= 650 and budget_wan is not None:
         return base_text, atts
-    # 尝试解析第1个 PDF/DOCX 附件补充需求正文、预算、截止时间和资格条款
+    extra_texts: List[str] = []
+    parsed_cnt = 0
     for att in atts:
-        if att.get("ext") in ("pdf", "docx"):
+        if att.get("ext") in ("pdf", "docx", "doc"):
             att_txt = extract_text_from_attachment(att)
             if len(att_txt) > 60:
-                return f"{base_text} {att_txt}", atts
+                extra_texts.append(att_txt)
+                parsed_cnt += 1
+                if parsed_cnt >= (2 if force_parse else 1):
+                    break
+    if extra_texts:
+        return base_text + " " + " ".join(extra_texts), atts
     return base_text, atts
 
 
@@ -2253,9 +2316,15 @@ def merge_cross_source_projects(all_tenders: List[Dict[str, Any]]) -> int:
                 best_req = cand
                 best_req_src = item.get("source_name") or ""
 
-        # 3. 采购人单位互补（优先非占位名称）
+        # 3. 采购人单位互补 + 最严资格与真实预算跨源同步
         best_purchaser_name = ""
         best_purchaser_addr = ""
+        best_budget_wan: Optional[float] = None
+        best_budget_text = ""
+        barrier_rank = {"low": 0, "medium": 1, "high": 2, "blocked": 3}
+        strictest_qual: Optional[Dict[str, Any]] = None
+        strictest_key = (-1, -1)
+
         for item in grp:
             p = item.get("purchaser") or {}
             pn = p.get("name") or ""
@@ -2265,7 +2334,19 @@ def merge_cross_source_projects(all_tenders: List[Dict[str, Any]]) -> int:
             if pa and not best_purchaser_addr:
                 best_purchaser_addr = pa
 
-        # 4. 把聚合成果写回组内每条标讯（保证无论从哪个入口点开都能看到全貌）
+            bw = item.get("budget_wan")
+            if isinstance(bw, (int, float)) and bw > 0:
+                if best_budget_wan is None or item.get("publish_date", "") >= "":
+                    best_budget_wan = float(bw)
+                    best_budget_text = item.get("budget_text") or f"{bw:.2f} 万元"
+
+            q = item.get("qualifications") or {}
+            rk = (barrier_rank.get(q.get("barrier_level", "low"), 0), len(q.get("blocking_reasons") or []))
+            if rk > strictest_key:
+                strictest_key = rk
+                strictest_qual = q
+
+        # 4. 把聚合成果写回组内每条标讯（保证无论从哪个入口点开都能看到全貌与最严资格）
         for item in grp:
             cur_url = item.get("source_url") or ""
             related = []
@@ -2302,6 +2383,62 @@ def merge_cross_source_projects(all_tenders: List[Dict[str, Any]]) -> int:
                 p["name"] = best_purchaser_name
             if not p.get("address") and best_purchaser_addr:
                 p["address"] = best_purchaser_addr
+
+            # 同步明确预算
+            budget_updated = False
+            if (item.get("budget_wan") is None or item.get("budget_wan", 0) <= 0) and best_budget_wan is not None:
+                item["budget_wan"] = best_budget_wan
+                item["budget_text"] = best_budget_text
+                budget_updated = True
+
+            # 同步最严资格壁垒（防止询价页漏写特许资质而虚高为 90 分）
+            cur_q = item.setdefault("qualifications", {})
+            qual_updated = False
+            if strictest_qual is not None:
+                cur_rank = (barrier_rank.get(cur_q.get("barrier_level", "low"), 0), len(cur_q.get("blocking_reasons") or []))
+                if strictest_key > cur_rank:
+                    cur_q["barrier_level"] = strictest_qual.get("barrier_level", cur_q.get("barrier_level", "low"))
+                    cur_q["barrier_label"] = strictest_qual.get("barrier_label", cur_q.get("barrier_label", ""))
+                    s_blocks = list(strictest_qual.get("blocking_reasons") or [])
+                    if s_blocks:
+                        cur_q["blocking_reasons"] = s_blocks
+                        cur_m = list(cur_q.get("mandatory_list") or [])
+                        for br in reversed(s_blocks):
+                            tag_line = f"【硬性阻断】{br}"
+                            if tag_line not in cur_m:
+                                cur_m.insert(0, tag_line)
+                        cur_q["mandatory_list"] = cur_m
+                    req_merged = sorted(list(set(list(cur_q.get("required_cert_keys") or []) + list(strictest_qual.get("required_cert_keys") or []))))
+                    cur_q["required_cert_keys"] = req_merged
+                    cur_q["startup_advice"] = strictest_qual.get("startup_advice", cur_q.get("startup_advice", ""))
+                    qual_updated = True
+
+            # 同步将阻断原因写入 tender_intel.disqualify_flags 首位
+            blocks_now = cur_q.get("blocking_reasons") or []
+            if blocks_now:
+                intel = item.setdefault("tender_intel", {"disqualify_flags": [], "scoring_hints": [], "call_script": []})
+                flags = list(intel.get("disqualify_flags") or [])
+                for br in reversed(blocks_now):
+                    msg = f"【硬性阻断】{br}"
+                    if msg not in flags:
+                        flags.insert(0, msg)
+                intel["disqualify_flags"] = flags[:6]
+
+            # 若预算或资格发生跨源升级，立即重算匹配分
+            if budget_updated or qual_updated:
+                sc, bd, rs = score_tender_for_qidong_startup(
+                    item.get("geo_ring", "jzh_other"),
+                    int(item.get("distance_km") or 200),
+                    item.get("budget_wan"),
+                    cur_q,
+                    item.get("category", "软件定制开发"),
+                    item.get("procurement_method", ""),
+                    int(item.get("days_left") if item.get("days_left") is not None else 5),
+                    item.get("notice_type", ""),
+                )
+                item["base_match_score"] = sc
+                item["score_breakdown"] = bd
+                item["match_reasons"] = rs
 
     return merged_group_count
 

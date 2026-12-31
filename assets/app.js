@@ -85,6 +85,14 @@
       short: 'CMMI3/ITSS',
       easy: false,
       guide: '大型政务项目常见门槛，评估费用高；初创期建议直接避开强制要求该项的公开招标'
+    },
+    special_license: {
+      key: 'special_license',
+      label: '行业特许 / 基础电信业务经营许可证',
+      short: '特许/电信牌照',
+      easy: false,
+      unobtainable: true,
+      guide: '三大运营商基础电信许可、涉密/商密、安防测绘、医疗器械等行业特许牌照，普通小微软件公司无法取得，建议直接跳过'
     }
   };
 
@@ -864,7 +872,8 @@
       },
       qualifications: {
         barrier_level: quals.barrier_level || 'low',
-        barrier_label: stripEmojis(quals.barrier_label || (quals.barrier_level === 'high' ? '有专项资质要求' : '低门槛 · 初创可投')),
+        barrier_label: stripEmojis(quals.barrier_label || (quals.barrier_level === 'blocked' ? '特许壁垒 · 小微不可投' : (quals.barrier_level === 'high' ? '有专项资质要求' : '低门槛 · 初创可投'))),
+        blocking_reasons: Array.isArray(quals.blocking_reasons) ? quals.blocking_reasons.map(stripEmojis).filter(Boolean) : [],
         sme_exclusive: Boolean(quals.sme_exclusive),
         allow_natural_person: Boolean(quals.allow_natural_person),
         required_cert_keys: reqKeys,
@@ -980,6 +989,10 @@
       else missingBonus.push(key);
     });
 
+    const isBlocked = q.barrier_level === 'blocked' ||
+      (Array.isArray(q.blocking_reasons) && q.blocking_reasons.length > 0) ||
+      q.required_cert_keys.indexOf('special_license') !== -1;
+
     let qualScore = 30;
     let readinessStatus = 'direct_ready';
     let readinessTone = 'emerald';
@@ -990,6 +1003,11 @@
       readinessTone = 'slate';
       readinessText = t.non_biddable_label || '不可投标公告';
       qualScore = 10;
+    } else if (isBlocked) {
+      readinessStatus = 'blocked';
+      readinessTone = 'vermilion';
+      readinessText = '特许壁垒 · 小微不可投';
+      qualScore = 0;
     } else if (missingHard.length === 0 && missingEasy.length === 0) {
       const bonusPts = Math.min(5, ownedBonus.length * 3 + (q.sme_exclusive ? 2 : 1));
       qualScore = Math.min(35, 30 + bonusPts);
@@ -1017,25 +1035,26 @@
       readinessText = '暂缺专项门槛：' + hardNames;
     }
 
-    // 3. Budget Fit Score (0 - 20)
+    // 3. Budget Fit Score (0 - 20): 明确命中目标区间 20分，预算未知 11分，严重超纲(>150万) 2分
     const b = t.budget_wan;
-    let budgetScore = 14;
+    let budgetScore = 11;
+    let isBudgetOversized = false;
     if (b !== null && b > 0) {
       if (budgetMode === 'startup_50') {
         if (b <= 50) budgetScore = 20;
-        else if (b <= 80) budgetScore = 12;
-        else if (b <= 160) budgetScore = 7;
-        else budgetScore = 4;
+        else if (b <= 80) budgetScore = 11;
+        else if (b <= 150) budgetScore = 6;
+        else { budgetScore = 2; isBudgetOversized = true; }
       } else if (budgetMode === 'under_5') {
         if (b <= 5.5) budgetScore = 20;
-        else if (b <= 15) budgetScore = 13;
-        else if (b <= 50) budgetScore = 8;
-        else budgetScore = 3;
+        else if (b <= 15) budgetScore = 12;
+        else if (b <= 50) budgetScore = 7;
+        else { budgetScore = 2; isBudgetOversized = b > 80; }
       } else if (budgetMode === 'growth_200') {
         if (b >= 45 && b <= 200) budgetScore = 20;
         else if (b >= 18 && b < 45) budgetScore = 14;
-        else if (b > 200 && b <= 350) budgetScore = 11;
-        else budgetScore = 6;
+        else if (b > 200 && b <= 350) budgetScore = 10;
+        else { budgetScore = 5; isBudgetOversized = b > 350; }
       } else {
         budgetScore = 18;
       }
@@ -1052,16 +1071,22 @@
       freshScore = Math.min(10, freshScore);
     }
 
-    // Custom Watchword Sentinel Boost (+8 pts if matched)
+    // Custom Watchword Sentinel Boost (+8 pts if matched, blocked 不可投不加分)
     const haystackForWatch = [t.title, t.summary, t.category, (t.tags || []).join(' ')].join(' ').toLowerCase();
     const matchedWatchwords = state.watchwords.filter(function (kw) {
       return kw && haystackForWatch.indexOf(kw.toLowerCase()) !== -1;
     });
-    const watchBoost = (t.is_biddable && matchedWatchwords.length > 0) ? 8 : 0;
+    const watchBoost = (t.is_biddable && !isBlocked && matchedWatchwords.length > 0) ? 8 : 0;
 
-    const rawTotal = geoScore + qualScore + budgetScore + freshScore + watchBoost;
+    let rawTotal = geoScore + qualScore + budgetScore + freshScore + watchBoost;
+    // 资格一票否决与梯级封顶：彻底消除地理分把不可投标抬成高分的现象
+    if (t.is_biddable) {
+      if (isBlocked) rawTotal = Math.min(rawTotal, 22);
+      else if (readinessStatus === 'hard_barrier') rawTotal = Math.min(rawTotal, 45);
+      else if (isBudgetOversized) rawTotal = Math.min(rawTotal, 52);
+    }
     const liveScore = t.is_biddable
-      ? Math.max(12, Math.min(99, Math.round(rawTotal)))
+      ? Math.max(8, Math.min(99, Math.round(rawTotal)))
       : Math.max(8, Math.min(35, Math.round(rawTotal)));
 
     let scoreTier = 'tier-low';
@@ -1071,10 +1096,19 @@
       if (t.lifecycle === 'single_source') scoreTierLabel = '单一来源';
       else if (t.lifecycle === 'hardware') scoreTierLabel = '硬件设备';
       else scoreTierLabel = '已结束';
-    } else if (liveScore >= 86 && readinessStatus !== 'hard_barrier') {
+    } else if (isBlocked) {
+      scoreTier = 'tier-blocked';
+      scoreTierLabel = '不可投';
+    } else if (readinessStatus === 'hard_barrier') {
+      scoreTier = 'tier-low';
+      scoreTierLabel = '门槛过高';
+    } else if (isBudgetOversized) {
+      scoreTier = 'tier-low';
+      scoreTierLabel = '预算超纲';
+    } else if (liveScore >= 86) {
       scoreTier = 'tier-excellent';
       scoreTierLabel = '极度匹配';
-    } else if (liveScore >= 73 && readinessStatus !== 'hard_barrier') {
+    } else if (liveScore >= 73) {
       scoreTier = 'tier-good';
       scoreTierLabel = '非常适合';
     } else if (liveScore >= 58) {
@@ -1084,6 +1118,9 @@
 
     // Dynamic Structured Live Match Reasons (iconType + clean text, zero emojis)
     const liveReasons = [];
+    if (isBlocked && q.blocking_reasons && q.blocking_reasons.length) {
+      liveReasons.push({ icon: 'alert', text: '硬性阻断：' + q.blocking_reasons[0] });
+    }
     if (t.is_qidong) {
       liveReasons.push({ icon: 'pin', text: '启东本地主场项目（0km，本地驻场与沟通满分优势）' });
     } else if (t.is_nantong) {
@@ -1096,6 +1133,8 @@
 
     if (!t.is_biddable) {
       liveReasons.push({ icon: 'alert', text: t.non_biddable_label + '（仅作历史参考或甲方联系方式存档）' });
+    } else if (isBlocked) {
+      // 已在首条插入具体阻断原因
     } else if (readinessStatus === 'direct_ready') {
       liveReasons.push({ icon: 'shield', text: '您的当前资质已100%满足法定投标门槛' + (ownedBonus.length ? '（且具备加分证书）' : '') });
     } else if (readinessStatus === 'quick_fix') {
@@ -1110,7 +1149,7 @@
       if ((budgetMode === 'startup_50' && b <= 50) || (budgetMode === 'under_5' && b <= 5.5) || (budgetMode === 'growth_200' && b >= 45 && b <= 200)) {
         liveReasons.push({ icon: 'currency', text: '预算 ' + t.budget_text + ' 精准命中您设定的目标区间' });
       } else {
-        liveReasons.push({ icon: 'currency', text: '项目预算 ' + t.budget_text });
+        liveReasons.push({ icon: 'currency', text: '项目预算 ' + t.budget_text + (isBudgetOversized ? '（超出当前目标档位）' : '') });
       }
     }
 
@@ -1118,6 +1157,9 @@
     let dynamicGapAdvice = '';
     if (!t.is_biddable) {
       dynamicGapAdvice = '该项目当前处于「' + t.non_biddable_label + '」状态，无需准备投标文件；您可记录采购人联系方式用于后续二期或运维需求摸排。';
+    } else if (isBlocked) {
+      const blockStr = (q.blocking_reasons && q.blocking_reasons.length) ? q.blocking_reasons.join('；') : '要求特定行业特许经营许可牌照';
+      dynamicGapAdvice = '【硬性阻断 · 建议跳过】检测到行业特许/运营商壁垒：' + blockStr + '。普通小微软件公司无法满足法定投标资格，无需投入备标精力。';
     } else if (readinessStatus === 'direct_ready') {
       dynamicGapAdvice = '您当前勾选的资质可直接报名获取采购文件！';
       if (missingBonus.length > 0) {
@@ -1346,7 +1388,7 @@
     if (f.devOnly && isPureOpsTender(t)) return false;
 
     if (f.barrier === 'low_only') {
-      if (t._live.readinessStatus === 'hard_barrier' || t._live.readinessStatus === 'non_biddable' || t.qualifications.barrier_level === 'high') return false;
+      if (t._live.readinessStatus === 'blocked' || t._live.readinessStatus === 'hard_barrier' || t._live.readinessStatus === 'non_biddable' || t.qualifications.barrier_level === 'high' || t.qualifications.barrier_level === 'blocked') return false;
     } else if (f.barrier === 'direct_ready') {
       if (t._live.readinessStatus !== 'direct_ready') return false;
     } else if (f.barrier === 'sme_only') {
@@ -1709,6 +1751,7 @@
 
     let readyBadgeClass = 'badge-ready';
     if (lv.readinessStatus === 'quick_fix') readyBadgeClass = 'badge-quickfix';
+    else if (lv.readinessStatus === 'blocked') readyBadgeClass = 'badge-blocked';
     else if (lv.readinessStatus === 'hard_barrier') readyBadgeClass = 'badge-barrier';
     else if (lv.readinessStatus === 'non_biddable') readyBadgeClass = 'badge-closed';
 
@@ -1782,7 +1825,11 @@
                 '<span class="badge badge-cat">' + escapeHtml(t.category) + '</span>' +
                 (t.qualifications.sme_exclusive ? '<span class="badge badge-sme">专门面向中小微</span>' : '') +
                 (t.is_today_new ? '<span class="badge badge-new">今日新增</span>' : '') +
-                (t.has_change ? '<span class="badge badge-changed">' + ICONS.bolt + '<span>有更正/延期</span></span>' : '') +
+                (lv.readinessStatus === 'blocked' && t.qualifications.blocking_reasons && t.qualifications.blocking_reasons.length
+          ? '<div class="blocked-callout" style="margin-bottom:10px;">' + ICONS.alert + '<div><strong>特许壁垒 · 小微不可投：</strong>' + escapeHtml(t.qualifications.blocking_reasons.join('；')) + '</div></div>'
+          : '') +
+
+        (t.has_change ? '<span class="badge badge-changed">' + ICONS.bolt + '<span>有更正/延期</span></span>' : '') +
                 ((t.related_notices && t.related_notices.length > 0)
                   ? '<span class="badge badge-multisource">已聚合' + t.multi_source_count + '源' + ((t.attachments && t.attachments.length) ? (' · 含' + t.attachments.length + '份附件') : '') + '</span>'
                   : '') +
@@ -1805,6 +1852,10 @@
             '<span class="deadline-sub mono">' + (t.deadline_date ? ('截止 ' + escapeHtml(t.deadline_date)) : ('发布 ' + escapeHtml(t.publish_date))) + '</span>' +
           '</div>' +
         '</div>' +
+
+        (lv.readinessStatus === 'blocked' && t.qualifications.blocking_reasons && t.qualifications.blocking_reasons.length
+          ? '<div class="blocked-callout">' + ICONS.alert + '<div><strong>特许壁垒 · 小微不可投：</strong>' + escapeHtml(t.qualifications.blocking_reasons.join('；')) + '</div></div>'
+          : '') +
 
         changeBanner +
 
@@ -1949,6 +2000,10 @@
         '</div>' +
 
         '<h2 class="detail-title" ' + (isSheet ? 'id="detail-sheet-title"' : '') + '>' + escapeHtml(t.title) + '</h2>' +
+
+        (lv.readinessStatus === 'blocked' && t.qualifications.blocking_reasons && t.qualifications.blocking_reasons.length
+          ? '<div class="blocked-callout" style="margin-bottom:10px;">' + ICONS.alert + '<div><strong>特许壁垒 · 小微不可投：</strong>' + escapeHtml(t.qualifications.blocking_reasons.join('；')) + '</div></div>'
+          : '') +
 
         (t.has_change
           ? '<div class="tcard-change-callout" style="margin-bottom:10px;"><div>' + ICONS.bolt + ' <strong>变更提示：</strong>' + escapeHtml(t.change_summary || '该项目近期发布过更正/延期公告') + '</div></div>'

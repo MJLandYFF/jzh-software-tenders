@@ -4527,6 +4527,45 @@ body.auth-locked {
   color: var(--ink-secondary);
 }
 
+/* Hard blocking / franchise license warning styles */
+.badge-blocked {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  font-weight: 700;
+}
+
+.score-gauge.tier-blocked {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.score-gauge.tier-blocked .score-num {
+  color: #B91C1C;
+}
+
+.blocked-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 3px solid #DC2626;
+  color: #7F1D1D;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.blocked-callout .svg-ic {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #DC2626;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
